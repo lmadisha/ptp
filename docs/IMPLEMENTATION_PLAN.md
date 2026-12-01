@@ -126,6 +126,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 - [ ] Onboarding: pair the watch, ask permissions one at a time with a reason each, ask for 1–3 risky regulars, run a test alarm.
 - [ ] "Export diagnostics": save the alarm log as a file the user can share.
 - [ ] Bluetooth-only mode for devices without UWB, labelled as less precise.
+  - Built (#100): automatic when either device has no UWB or Nearby Interaction is refused; detection is ADR-0009's signal-strength path, labelled on both screens (ADR-0018). Not ticked until the owner's drill.
 
 ### Gate 2
 | Check | Pass |

@@ -8,6 +8,8 @@ import PTPCore
 final class Ranging: NSObject, NISessionDelegate {
     private(set) var distanceMeters: Float?
     private(set) var state = "Waiting to range…"
+    /// No UWB on this device, or Nearby Interaction refused: PTP runs on Bluetooth only (ADR-0018).
+    private(set) var isUnavailable = false
     var onChange: (@MainActor (String, Float?) -> Void)?
     var onSample: (@MainActor (Float?) -> Void)?
 
@@ -19,7 +21,14 @@ final class Ranging: NSObject, NISessionDelegate {
 
     func start(exchange: TokenExchange) {
         guard session == nil else { return }
-        guard NISession.deviceCapabilities.supportsPreciseDistanceMeasurement else {
+        #if DEBUG
+        // Simulator evidence only: the Simulator reports UWB support, so `-demoBluetoothOnly` shows the mode.
+        let demoBluetoothOnly = ProcessInfo.processInfo.arguments.contains("-demoBluetoothOnly")
+        #else
+        let demoBluetoothOnly = false
+        #endif
+        guard !demoBluetoothOnly, NISession.deviceCapabilities.supportsPreciseDistanceMeasurement else {
+            isUnavailable = true
             setReading(state: "Nearby Interaction not available on this device", distance: nil)
             return
         }
@@ -123,8 +132,10 @@ final class Ranging: NSObject, NISessionDelegate {
             isSuspended = false
             switch code {
             case .userDidNotAllow:
+                isUnavailable = true
                 setReading(state: "Nearby Interaction not allowed. Turn it on in Settings.", distance: nil)
             case .unsupportedPlatform:
+                isUnavailable = true
                 setReading(state: "Nearby Interaction not available on this device", distance: nil)
             case .invalidConfiguration:
                 // The peer token was rejected: drop it and wait for a fresh one instead of rerunning it.

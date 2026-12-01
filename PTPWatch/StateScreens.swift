@@ -23,6 +23,8 @@ struct DisarmedView: View {
 
 struct ArmedView: View {
     let session: WatchSession
+    /// No UWB on either device: there is no distance to show, only signal strength (ADR-0018).
+    var bluetoothOnly = false
 
     var body: some View {
         let distance = session.distanceMeters
@@ -36,16 +38,22 @@ struct ArmedView: View {
                     let time = end.formatted(date: .omitted, time: .shortened)
                     Text("Event · ends \(time)").font(.footnote).accessibilityLabel("Event ends at \(time)")
                 }
-                Text(distanceText ?? "—")
-                    .accessibilityLabel("Distance")
-                    .accessibilityValue(Text(distanceText ?? "Unavailable"))
-                if distance == nil {
-                    // Without a distance the watch judges by the heartbeat's signal strength (ADR-0009).
-                    Text(session.rssi.map { "No distance. Signal \($0) dBm" } ?? "No distance reading").font(.footnote)
+                if bluetoothOnly {
+                    Text("Bluetooth only · less precise").font(.footnote).foregroundStyle(.orange)
+                    Text(session.rssi.map { "Signal \($0) dBm" } ?? "No signal reading yet").font(.footnote)
+                } else {
+                    Text(distanceText ?? "—")
+                        .accessibilityLabel("Distance")
+                        .accessibilityValue(Text(distanceText ?? "Unavailable"))
+                    if distance == nil {
+                        // Without a distance the watch judges by the heartbeat's signal strength (ADR-0009).
+                        Text(session.rssi.map { "No distance. Signal \($0) dBm" } ?? "No distance reading")
+                            .font(.footnote)
+                    }
+                    ProgressView(value: progress)
+                        .accessibilityLabel("Distance relative to alert threshold")
+                        .accessibilityValue(Text(progress.formatted(.percent.precision(.fractionLength(0)))))
                 }
-                ProgressView(value: progress)
-                    .accessibilityLabel("Distance relative to alert threshold")
-                    .accessibilityValue(Text(progress.formatted(.percent.precision(.fractionLength(0)))))
                 if session.isUnprotected {
                     Text("Not protected. Keep PTP open.").font(.footnote).foregroundStyle(.orange)
                 }

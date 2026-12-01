@@ -24,7 +24,7 @@ struct ContentView: View {
                     )
                 )
             case .armed:
-                ArmedView(session: session)
+                ArmedView(session: session, bluetoothOnly: ranging.isUnavailable || exchange.peerIsBluetoothOnly)
             case .warning:
                 WarningView(session: session)
             case .alarm:

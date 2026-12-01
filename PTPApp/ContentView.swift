@@ -38,6 +38,10 @@ struct ContentView: View {
                 .multilineTextAlignment(.center)
             Text(exchange.linkStatus).font(.footnote)
             Text(ranging.state).font(.footnote)
+            if ranging.isUnavailable {
+                Text("Bluetooth only · less precise. PTP judges by signal strength, so it may warn later, or while the phone is close.")
+                    .font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center)
+            }
             Text(ranging.distanceMeters.map { String(format: "%.1f m", $0) } ?? "—")
             Text(heartbeat.state).font(.footnote)
             Text("Watch: \(Self.watchState(exchange)?.capitalized ?? "no state received")").font(.footnote)
@@ -106,6 +110,7 @@ struct ContentView: View {
             exchange.start()
             heartbeat.start()
         }
+        .onChange(of: ranging.isUnavailable, initial: true) { exchange.publishBluetoothOnly(ranging.isUnavailable) }
         .onChange(of: scenePhase, initial: true) {
             guard scenePhase == .active else { return }
             liveActivity.start()
