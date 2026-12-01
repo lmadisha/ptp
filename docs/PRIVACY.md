@@ -5,7 +5,7 @@
 ## Data the app stores
 | Data | Why | Where | How long |
 |---|---|---|---|
-| Settings | To work the way you set it up | iPhone + watch | Until you delete the app |
+| Settings: the two alert distances and whether PTP asks to arm in new areas and at risky places. No location | To work the way you set it up | iPhone app storage; the watch keeps a copy of the alert distances, sent over the WatchConnectivity link (ADR-0016) | Until you delete the app |
 | Whether you finished onboarding (one yes/no flag) | So the setup pages show only once | UserDefaults on the iPhone | Until you delete the app |
 | Arm mode on the watch (normal or event) | So the watch stays armed and can alarm without the phone if the app restarts | UserDefaults on the watch | Until disarm or marking the phone as lost |
 | The watch's state (one word: disarmed, armed, warning, alarm or lost) | So the iPhone can show what the watch is doing | Handed to the system's WatchConnectivity link, which keeps the latest value on your iPhone and watch | Replaced on every state change; removed from each device when you delete PTP on that device |
@@ -31,6 +31,7 @@
 ## Sharing
 - Nothing is shared automatically.
 - **Export diagnostics** saves a file on your phone. It goes to the developer only if you choose to send it.
+- **Export alarm log** (iPhone) opens the share sheet with `ptp-alarm-log.csv`: the alarm history's times (UTC) and words, nothing else. PTP sends it nowhere; where it goes is your choice in the share sheet. A copy you save or send is outside PTP's 30-day deletion.
 
 ## Your control
 - Delete all learned places with "Delete learned places" on the iPhone (Settings › Places once settings exist).
