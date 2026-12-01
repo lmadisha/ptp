@@ -1,3 +1,4 @@
+import NearbyInteraction
 import PTPCore
 import SwiftUI
 import UserNotifications
@@ -57,6 +58,14 @@ struct OnboardingView: View {
                 "Your iPhone sends a signal to your watch every second. If it stops, the watch alarms, even when the distance can't be measured.")
             primary("Allow Bluetooth") {
                 startBluetooth()
+                next()
+            }
+        case .nearby where !NISession.deviceCapabilities.supportsPreciseDistanceMeasurement:
+            card(
+                "dot.radiowaves.left.and.right", "Bluetooth only",
+                "This iPhone can't measure distance. PTP uses Bluetooth only, which is less precise: it judges by signal strength.")
+            primary("Continue") {
+                startRanging()  // no prompt without UWB; it only records that this phone is Bluetooth-only
                 next()
             }
         case .nearby:
