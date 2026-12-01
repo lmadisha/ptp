@@ -41,6 +41,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - iPhone Settings screen: normal and Event mode alert distances (sent to the watch, applied at its next arm, clamped to `DetectionConfig` ranges), toggles for the new-area and risky-place prompts, and the place controls (ADR-0016, #96).
 - First-launch onboarding on the iPhone: watch pairing, then Bluetooth, Nearby Interaction, notifications and location, each asked after a page that gives the reason, up to 3 risky places, and a walk-away test alarm. Bluetooth and ranging start only once onboarding has run, and the risky-place monitor no longer makes iOS ask for location at launch (ADR-0017, #98).
 - "I have it" is logged for tuning: the watch queues each tap that ends a Warning or an Alarm, and the iPhone writes an `ihaveit` row to the alarm log (ADR-0015, #92).
+- Bluetooth-only mode: when the iPhone or watch has no UWB, or Nearby Interaction is refused, both apps say "Bluetooth only · less precise" and the watch shows signal strength instead of a distance. Detection is unchanged: signal strength already decides without a distance (ADR-0018, #100).
 
 ### Changed
 - Gate 0 is recorded as passed on the owner's device check, with the 4-hour battery figure and the trace files still unrecorded (`docs/IMPLEMENTATION_PLAN.md`, #54).

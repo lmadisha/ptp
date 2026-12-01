@@ -131,6 +131,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 - [ ] "Export diagnostics": save the alarm log as a file the user can share.
   - Built (#94): "Export alarm log" on the iPhone opens the share sheet with `ptp-alarm-log.csv`. The reading logs still go through Files. Not ticked until the owner's drill.
 - [ ] Bluetooth-only mode for devices without UWB, labelled as less precise.
+  - Built (#100): automatic when either device has no UWB or Nearby Interaction is refused; detection is ADR-0009's signal-strength path, labelled on both screens (ADR-0018). Not ticked until the owner's drill.
 
 ### Gate 2
 | Check | Pass |

@@ -51,6 +51,15 @@ Scope: `iHaveIt()` in `PTPWatch/WatchSession.swift`, `logIHaveIt` and `didReceiv
 | `yagni` | A log-event type with a kind field, for words beyond `ihaveit`. | `applied`: not built. One key holding the time; add a kind when a second event needs the channel. |
 | `native` | Sending the tap in the application context or with `sendMessage`. | `applied`: `transferUserInfo`, the system's queue, delivers every tap in order without retry code. |
 | `shrink` | `AlarmHistory` wrote to the log in two places. | `applied`: one private `record(_:at:)`. |
+## 2026-12-01 · #100 Bluetooth-only mode
+
+Scope: `Shared/Ranging.swift`, `Shared/TokenExchange.swift`, the labels in `PTPApp/ContentView.swift` and `PTPWatch/StateScreens.swift`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Considered a separate Bluetooth-only detection path with its own thresholds. | `wontfix`: ADR-0009's signal-strength rule already decides when there is no distance; this change only detects and labels it. |
+| `yagni` | Considered an owner toggle to force Bluetooth-only. | `wontfix` until Gate 0's battery check fails (ADR-0018). |
+| `shrink` | The context flag is sent only when true. | `applied`: an absent key reads as false, so phones with UWB send nothing new. |
 
 ## 2026-11-25 · #82 shared store-file setup
 

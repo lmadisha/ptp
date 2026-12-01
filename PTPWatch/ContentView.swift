@@ -24,7 +24,7 @@ struct ContentView: View {
                     )
                 )
             case .armed:
-                ArmedView(session: session)
+                ArmedView(session: session, bluetoothOnly: ranging.isUnavailable || exchange.peerIsBluetoothOnly)
             case .warning:
                 WarningView(session: session)
             case .alarm:
@@ -33,6 +33,7 @@ struct ContentView: View {
                 LostView(session: session)
             }
         }
+        .onChange(of: ranging.isUnavailable, initial: true) { exchange.publishBluetoothOnly(ranging.isUnavailable) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { session.appBecameActive() }
         }

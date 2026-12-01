@@ -9,6 +9,7 @@ import WatchConnectivity
 final class TokenExchange: NSObject {
     private nonisolated static let tokenKey = "niDiscoveryToken"
     private nonisolated static let heartbeatIDKey = "heartbeatID"
+    private nonisolated static let bluetoothOnlyKey = "bluetoothOnly"
     private nonisolated static let watchStateKey = "watchState"
     private nonisolated static let armEventKey = "armEventSeconds"
     private nonisolated static let iHaveItKey = "iHaveItAt"
@@ -43,6 +44,9 @@ final class TokenExchange: NSObject {
 
     private var pendingToken: Data?
     private var pendingHeartbeatID: Data?
+    private var pendingBluetoothOnly = false
+    /// The other device can't range, so there will be no distance (ADR-0018). A label, never needed to alarm.
+    private(set) var peerIsBluetoothOnly = false
     private var pendingState: String?
     private var pendingDistances: [Double]?
     private var lastPeerToken: Data?
@@ -130,6 +134,15 @@ final class TokenExchange: NSObject {
         sendContext()
     }
 
+    /// Tells the other device that this one can't measure distance (ADR-0018).
+    func publishBluetoothOnly(_ value: Bool) {
+        if pendingBluetoothOnly != value {
+            pendingBluetoothOnly = value
+            contextPublished = false
+        }
+        sendContext()
+    }
+
     func publishHeartbeatID(_ id: UUID) {
         let data = Heartbeat.encodeID(id)
         if pendingHeartbeatID != data {
@@ -162,6 +175,7 @@ final class TokenExchange: NSObject {
         var context: [String: Any] = [:]
         context[Self.tokenKey] = pendingToken
         context[Self.heartbeatIDKey] = pendingHeartbeatID
+        if pendingBluetoothOnly { context[Self.bluetoothOnlyKey] = true }
         context[Self.watchStateKey] = pendingState
         context[Self.alertDistanceKey] = pendingDistances?[0]
         context[Self.eventAlertDistanceKey] = pendingDistances?[1]
@@ -228,8 +242,10 @@ extension TokenExchange: WCSessionDelegate {
         let token = context[Self.tokenKey] as? Data
         let heartbeatID = context[Self.heartbeatIDKey] as? Data
         let state = context[Self.watchStateKey] as? String
+        let bluetoothOnly = context[Self.bluetoothOnlyKey] as? Bool ?? false
         let distances = [context[Self.alertDistanceKey] as? Double, context[Self.eventAlertDistanceKey] as? Double]
         Task { @MainActor in
+            peerIsBluetoothOnly = bluetoothOnly
             updateLinkStatus(reachable: reachable)
             guard activated else {
                 linkStatus += " · activation failed"
@@ -254,10 +270,14 @@ extension TokenExchange: WCSessionDelegate {
         let token = applicationContext[Self.tokenKey] as? Data
         let heartbeatID = applicationContext[Self.heartbeatIDKey] as? Data
         let state = applicationContext[Self.watchStateKey] as? String
+        let bluetoothOnly = applicationContext[Self.bluetoothOnlyKey] as? Bool ?? false
         let distances = [
             applicationContext[Self.alertDistanceKey] as? Double, applicationContext[Self.eventAlertDistanceKey] as? Double,
         ]
-        Task { @MainActor in receiveContext(token: token, heartbeatID: heartbeatID, state: state, distances: distances) }
+        Task { @MainActor in
+            peerIsBluetoothOnly = bluetoothOnly
+            receiveContext(token: token, heartbeatID: heartbeatID, state: state, distances: distances)
+        }
     }
 
     #if os(iOS)
