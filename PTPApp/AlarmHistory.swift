@@ -30,7 +30,8 @@ final class AlarmHistory {
 
     /// The owner's "I have it" on the watch, timed by the watch: a Warning or an Alarm they say was false.
     func iHaveIt(at time: Date) {
-        record("ihaveit", at: time)
+        // The log also expires rows against this time, so a watch clock ahead of the phone's must not move it on.
+        record("ihaveit", at: min(time, .now))
     }
 
     private func record(_ kind: String, at time: Date) {
