@@ -34,11 +34,13 @@ public final class AlarmLog {
         try deleteExpired(now: now)
     }
 
-    public func record(_ kind: String, at time: Date) throws {
+    /// `now` is this device's clock, for cleanup. It defaults to `time`, but an event timed by another device
+    /// (the watch's "I have it") must pass it, so a clock far off can't delete current rows.
+    public func record(_ kind: String, at time: Date, now: Date? = nil) throws {
         try database.run(
             "INSERT INTO alarm_event (created_at, kind) VALUES (?, ?)",
             [.real(time.timeIntervalSince1970), .text(kind)])
-        try deleteExpired(now: time)
+        try deleteExpired(now: now ?? time)
     }
 
     /// Newest first.

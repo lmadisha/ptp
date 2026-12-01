@@ -108,3 +108,12 @@ private func temporaryPath() -> String {
     let database = try Database(path: ":memory:")
     #expect(throws: StoreError.self) { try database.run("CREATE TABLE a (x); CREATE TABLE b (x)") }
 }
+
+@Test func anEventTimedByAnotherClockDoesNotMoveCleanup() throws {
+    let log = try AlarmLog(path: ":memory:", now: start)
+    try log.record("alarm", at: start)
+    // A watch clock 31 days behind, or ahead: the current row stays, because cleanup uses this device's clock.
+    try log.record("ihaveit", at: start - 31 * day, now: start)
+    try log.record("ihaveit", at: start + 31 * day, now: start)
+    #expect(try log.events().map(\.kind).contains("alarm"))
+}
