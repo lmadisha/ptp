@@ -117,3 +117,12 @@ private func temporaryPath() -> String {
     try log.record("ihaveit", at: start + 31 * day, now: start)
     #expect(try log.events().map(\.kind).contains("alarm"))
 }
+
+@Test func theExportListsEventsOldestFirstInUTC() {
+    let csv = AlarmLog.csv([AlarmEvent(time: start + 5, kind: "armed"), AlarmEvent(time: start, kind: "alarm")])
+    #expect(csv == "time,event\n2027-01-15T08:00:00Z,alarm\n2027-01-15T08:00:05Z,armed\n")
+}
+
+@Test func anEmptyExportHasOnlyTheHeader() {
+    #expect(AlarmLog.csv([]) == "time,event\n")
+}

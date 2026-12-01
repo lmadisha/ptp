@@ -10,8 +10,11 @@ final class WatchSession {
     private static let armModeKey = "armMode"
     private static let latchedKey = "latchedState"
     private static let eventEndKey = "eventEndsAt"
+    private static let alertDistanceKey = "alertDistance"
+    private static let eventAlertDistanceKey = "eventAlertDistance"
 
-    private let config = DetectionConfig.standard
+    /// Read again at every arm, so new alert distances from the phone apply from the next session.
+    private var config = DetectionConfig.standard
     private var machine = PTPStateMachine(config: .standard)
     private let clock = ContinuousClock()
     private var armedAt: ContinuousClock.Instant?
@@ -56,8 +59,23 @@ final class WatchSession {
         arm(.event)
     }
 
-    func arm(_ mode: ArmMode) {
+    /// The owner's alert distances from the phone, kept so the watch arms with them without the phone (ADR-0016).
+    func storeAlertDistances(alert: Double?, event: Double?) {
+        if let alert { UserDefaults.standard.set(alert, forKey: Self.alertDistanceKey) }
+        if let event { UserDefaults.standard.set(event, forKey: Self.eventAlertDistanceKey) }
+    }
+
+    func arm(_ mode: ArmMode, restoring: Bool = false) {
         guard state == .disarmed else { return }
+        let defaults = UserDefaults.standard
+        // A new session copies the owner's latest distances; a restart keeps the copy the session armed with.
+        let distanceKeys = [Self.alertDistanceKey, Self.eventAlertDistanceKey]
+        if !restoring {
+            for key in distanceKeys { defaults.set(defaults.object(forKey: key), forKey: "session." + key) }
+        }
+        let session = distanceKeys.map { (defaults.object(forKey: "session." + $0) as? Double).map(Float.init) }
+        config = DetectionConfig.standard.withOwnerDistances(alert: session[0], event: session[1])
+        machine = PTPStateMachine(config: config)
         armedAt = clock.now
         lastActive = .zero
         machine.handle(.arm(mode), at: .zero)
@@ -153,7 +171,7 @@ final class WatchSession {
             if let eventEndsAt, Date.now.timeIntervalSince(eventEndsAt) > eventEndGrace, latched != "alarm" {
                 endSession()
             } else {
-                arm(mode)
+                arm(mode, restoring: true)
             }
         }
         guard latched == "alarm" else { return }

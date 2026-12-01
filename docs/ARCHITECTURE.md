@@ -36,8 +36,9 @@ WC = WatchConnectivity. BLE = Bluetooth Low Energy heartbeat.
 | `PlaceStore` | iOS | SQLite store of place visits: a rounded grid cell and the arrival day, deleted after `StoreConfig.placeRetention` (60 days) (`Packages/PTPStore`, ADR-0005, ADR-0010). `VisitLearner` in the app, created at launch, feeds it from iOS visit monitoring. On an arrival in an area with fewer than `StoreConfig.newAreaMinVisits` (3) visit days, `VisitLearner` posts the new-area notification; the watch's `NewAreaPrompt` handles its "Arm" action and arms on the watch (ADR-0011) |
 | `PlaceWatcher` | iOS | Risky and safe places the owner marks where they stand, stored rounded in `PTPStore.ChosenPlaceStore` and watched with `CLMonitor`. Entering a risky place posts "Risky place · Arm PTP on your watch?" in the `NEW_AREA` category; safe places post nothing and silence the new-area prompt (ADR-0012) |
 | `PTPWatchWidget` | watchOS | The quick-arm complication. It shows a fixed icon and links to `ptp://arm`; the watch app restores its saved state and arms in normal mode if Disarmed. No phone involved |
+| `OnboardingView` | iOS | First-launch pages: watch pairing, then Bluetooth, Nearby Interaction, notifications and location, each asked after its reason, risky places and a walk-away test alarm. Bluetooth and ranging start only once it has run (ADR-0017) |
 | `SirenService` | iOS | Audio session and full-screen alarm |
-| `EventLog` | iOS | Local alarm history and diagnostics export. The store is `PTPStore.AlarmLog`: a SQLite log of alarm events (a time and one word), deleted after `StoreConfig.alarmLogRetention` (30 days). `AlarmHistory` in the app writes an entry when the watch reports an Alarm and when the Alarm ends (ADR-0005), and an `ihaveit` entry for each "I have it" the watch queues with `transferUserInfo` (ADR-0015) |
+| `EventLog` | iOS | Local alarm history and diagnostics export. The store is `PTPStore.AlarmLog`: a SQLite log of alarm events (a time and one word), deleted after `StoreConfig.alarmLogRetention` (30 days). `AlarmHistory` in the app writes an entry when the watch reports an Alarm and when the Alarm ends (ADR-0005), and an `ihaveit` entry for each "I have it" the watch queues with `transferUserInfo` (ADR-0015). "Export alarm log" shares it as `ptp-alarm-log.csv` (`AlarmLog.csv`) |
 
 ## State machine
 
@@ -57,9 +58,9 @@ Rules the table doesn't show ([ADR-0007](adr/0007-state-machine-signal-rules.md)
 - Alarm latches: coming back in range doesn't cancel it.
 - Lost is final for a session.
 
-Defaults:
-- Normal alert distance: 8 m
-- Event mode alert distance: 4 m
+Defaults (the owner can change them in Settings, ADR-0016):
+- Normal alert distance: 8 m, settable 5–15 m
+- Event mode alert distance: 4 m, settable 2–8 m
 
 ## Design rules
 1. **`PTPCore` has no Apple UI or device framework imports.** All logic is tested by replaying recorded traces.

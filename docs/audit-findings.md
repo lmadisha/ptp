@@ -3,6 +3,45 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-11-26 · #90 Mark as Lost hand-off
+
+Scope: `LostView` in `PTPWatch/StateScreens.swift`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `delete` | Trying undocumented Find My URL schemes before showing the steps. | `applied`: not built. Unsupported, can break silently, against the spirit of hard rule 2 (ADR-0014). |
+| `yagni` | A debug argument to open the Lost screen for evidence. | `applied`: not added. The existing `latchedState` restore takes a launch argument (`-latchedState lost`). |
+
+## 2026-11-26 · #94 export alarm log
+
+Scope: `AlarmLog.csv` in `PTPStore`, `AlarmLogExport` in `PTPApp/AlarmHistory.swift`, the share button.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `native` | Writing a temporary file and handing its URL to a share sheet. | `applied`: a `Transferable` with `.suggestedFileName`; `ShareLink` makes the file, and nothing lingers in tmp. |
+| `shrink` | Reading the log into the view on every render to build the share item. | `applied`: the export reads the log only when the owner shares. |
+| `yagni` | Bundling the reading logs into the same export. | `applied`: not built. They're in Files already; add when "Export diagnostics" needs one file. |
+## 2026-11-26 · #96 settings screen
+
+Scope: `SettingsView`, `DetectionConfig.withOwnerDistances`, the distance sync in `TokenExchange`, `WatchSession.arm`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A settings model object and a settings store type. | `applied`: `@AppStorage` on the phone, two `UserDefaults` keys on the watch. |
+| `native` | App-group storage for settings (ADR-0002). | `applied`: the app's own `UserDefaults`; no extension reads them (ADR-0016). |
+| `shrink` | A wrapper type to pass the received context to the main actor. | `applied`: reverted. Two more values are extracted the way the others are; it also keeps the diff off #89's lines. |
+| `yagni` | Applying a new distance mid-session. | `applied`: not built. The watch reads the distances at arm, so the machine never changes threshold under a running verdict. |
+## 2026-11-26 · #98 onboarding
+
+Scope: `PTPApp/OnboardingView.swift`, the onboarding hooks in `PTPApp/ContentView.swift`, and the pairing flags in `Shared/TokenExchange.swift`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `shrink` | First draft moved the whole launch `.task` into a new wrapper view to switch between onboarding and the main screen. | `applied`: a `fullScreenCover` on the existing view; the launch code stays put, two starts gained an `if`. |
+| `shrink` | `PlaceWatcher` created its `CLMonitor` at launch, which made iOS ask for location before onboarding's page. | `applied`: the existing startup moved into `startMonitor()`, run at launch once location is answered or at the first mark. |
+| `reuse` | Risky-place marking during onboarding. | `applied`: calls `PlaceWatcher.mark(.risky)`; no second marking path. |
+| `yagni` | Considered saving the current page so a relaunch mid-onboarding resumes. | `wontfix`: eight short pages; starting over costs seconds, and iOS remembers answered prompts. |
+| `yagni` | Considered a simulated test alarm triggered from the phone. | `wontfix`: a real walk-away alarm tests the whole path and needs no new message (ADR-0017). |
 ## 2026-11-26 · #92 log "I have it"
 
 Scope: `iHaveIt()` in `PTPWatch/WatchSession.swift`, `logIHaveIt` and `didReceiveUserInfo` in `Shared/TokenExchange.swift`, `AlarmHistory`.
