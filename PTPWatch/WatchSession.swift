@@ -63,12 +63,16 @@ final class WatchSession {
         if let event { UserDefaults.standard.set(event, forKey: Self.eventAlertDistanceKey) }
     }
 
-    func arm(_ mode: ArmMode) {
+    func arm(_ mode: ArmMode, restoring: Bool = false) {
         guard state == .disarmed else { return }
         let defaults = UserDefaults.standard
-        config = DetectionConfig.standard.withOwnerDistances(
-            alert: (defaults.object(forKey: Self.alertDistanceKey) as? Double).map(Float.init),
-            event: (defaults.object(forKey: Self.eventAlertDistanceKey) as? Double).map(Float.init))
+        // A new session copies the owner's latest distances; a restart keeps the copy the session armed with.
+        let distanceKeys = [Self.alertDistanceKey, Self.eventAlertDistanceKey]
+        if !restoring {
+            for key in distanceKeys { defaults.set(defaults.object(forKey: key), forKey: "session." + key) }
+        }
+        let session = distanceKeys.map { (defaults.object(forKey: "session." + $0) as? Double).map(Float.init) }
+        config = DetectionConfig.standard.withOwnerDistances(alert: session[0], event: session[1])
         machine = PTPStateMachine(config: config)
         armedAt = clock.now
         lastActive = .zero
@@ -163,7 +167,7 @@ final class WatchSession {
             if let eventEndsAt, Date.now.timeIntervalSince(eventEndsAt) > eventEndGrace, latched != "alarm" {
                 endSession()
             } else {
-                arm(mode)
+                arm(mode, restoring: true)
             }
         }
         guard latched == "alarm" else { return }

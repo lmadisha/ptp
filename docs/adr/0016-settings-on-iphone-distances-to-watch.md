@@ -15,6 +15,7 @@ Plan 2.3 asks for a settings screen: alert distance, arming triggers, risky regu
    - The phone adds both distances to the application context it already publishes.
    - The watch stores its own copy and builds its config at every arm with `withOwnerDistances`, which clamps to the ranges and ignores missing or invalid values.
    - A change applies from the next arm, never mid-session, so a session keeps one threshold.
+   - Arming copies the distances for that session, and a watch app restart restores the copy, so a change made while armed doesn't apply early after a restart.
    - Without the phone, the watch uses its last copy, or the standard values.
 4. **Arming prompts:** "In new areas" and "At risky places" toggles, both on by default, gate the two notifications. These are phone-only, since the phone posts them.
 5. **Places:** the learn, mark and remove controls move into Settings, unchanged.
