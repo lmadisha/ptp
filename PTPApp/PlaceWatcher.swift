@@ -35,7 +35,12 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
             serviceSession = CLServiceSession(authorization: .always)
         }
         refreshCounts()
+        // A CLMonitor makes iOS ask for location, so before the owner has answered it waits for the first mark
+        // (onboarding asks after its reason, ADR-0017). Without permission there are no places to watch.
+        if manager.authorizationStatus != .notDetermined { startMonitor() }
+    }
 
+    private func startMonitor() {
         let startup = Task { [weak self] in
             let monitor = await CLMonitor("PTPPlaces")  // Letters only: CLMonitor rejects "ptp-places" at launch.
             guard let self else { return }
@@ -60,7 +65,8 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
                     guard let self else { return }
                     guard !isRemoving, event.identifier.hasPrefix("risky-"), event.state == .satisfied,
                         let places = try? store?.places(),
-                        places.contains(where: { identifier(for: $0) == event.identifier })
+                        places.contains(where: { identifier(for: $0) == event.identifier }),
+                        SettingsView.isOn(SettingsView.promptRiskyPlacesKey)
                     else { continue }
                     postRiskyPlacePrompt()
                 }
@@ -73,6 +79,7 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     func mark(_ kind: ChosenPlaceKind) {
         guard !isLocating, !isRemoving, manager.authorizationStatus == .authorizedAlways else { return }
         if serviceSession == nil { serviceSession = CLServiceSession(authorization: .always) }
+        if monitorStartup == nil { startMonitor() }
         pendingKind = kind
         markProblem = nil
         isLocating = true
