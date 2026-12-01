@@ -38,6 +38,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Quick-arm complication (`PTPWatchWidget`): an "Arm PTP" complication for the circular, corner and inline slots. Tapping it opens PTP on the watch and arms in normal mode when Disarmed; otherwise it leaves the state alone (#83).
 - Mark as Lost hand-off: the watch's Lost screen shows four numbered steps to Mark As Lost in Find Devices, then the icloud.com/find fallback. watchOS has no supported way to open Find Devices from another app (ADR-0014, #90).
 - "Export alarm log" on the iPhone: shares the alarm log as `ptp-alarm-log.csv`, with UTC times and one word per event (#94).
+- iPhone Settings screen: normal and Event mode alert distances (sent to the watch, applied at its next arm, clamped to `DetectionConfig` ranges), toggles for the new-area and risky-place prompts, and the place controls (ADR-0016, #96).
 
 ### Changed
 - Gate 0 is recorded as passed on the owner's device check, with the 4-hour battery figure and the trace files still unrecorded (`docs/IMPLEMENTATION_PLAN.md`, #54).

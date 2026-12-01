@@ -21,6 +21,16 @@ Scope: `AlarmLog.csv` in `PTPStore`, `AlarmLogExport` in `PTPApp/AlarmHistory.sw
 | `native` | Writing a temporary file and handing its URL to a share sheet. | `applied`: a `Transferable` with `.suggestedFileName`; `ShareLink` makes the file, and nothing lingers in tmp. |
 | `shrink` | Reading the log into the view on every render to build the share item. | `applied`: the export reads the log only when the owner shares. |
 | `yagni` | Bundling the reading logs into the same export. | `applied`: not built. They're in Files already; add when "Export diagnostics" needs one file. |
+## 2026-11-26 · #96 settings screen
+
+Scope: `SettingsView`, `DetectionConfig.withOwnerDistances`, the distance sync in `TokenExchange`, `WatchSession.arm`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A settings model object and a settings store type. | `applied`: `@AppStorage` on the phone, two `UserDefaults` keys on the watch. |
+| `native` | App-group storage for settings (ADR-0002). | `applied`: the app's own `UserDefaults`; no extension reads them (ADR-0016). |
+| `shrink` | A wrapper type to pass the received context to the main actor. | `applied`: reverted. Two more values are extracted the way the others are; it also keeps the diff off #89's lines. |
+| `yagni` | Applying a new distance mid-session. | `applied`: not built. The watch reads the distances at arm, so the machine never changes threshold under a running verdict. |
 
 ## 2026-11-25 · #82 shared store-file setup
 
