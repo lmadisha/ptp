@@ -22,7 +22,10 @@ final class TokenExchange: NSObject {
     private(set) var eventRequestFailed = false
     /// Watch only: the phone asks for an event of this length. The watch decides (ADR-0008).
     var onArmEventRequest: (@MainActor (Duration) -> Void)?
-    var onPeerToken: (@MainActor (NIDiscoveryToken) -> Void)?
+    /// A token that arrived before this was set (the phone starts ranging after onboarding) is replayed to it.
+    var onPeerToken: (@MainActor (NIDiscoveryToken) -> Void)? {
+        didSet { if let lastPeerToken { receiveToken(lastPeerToken) } }
+    }
     var onHeartbeatID: (@MainActor (UUID) -> Void)?
     /// The watch owns the session (ADR-0008). This is the last state it reported, which may be stale.
     private(set) var watchState: PTPState? {

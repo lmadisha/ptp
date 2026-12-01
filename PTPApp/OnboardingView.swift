@@ -80,8 +80,12 @@ struct OnboardingView: View {
             card(
                 "location", "Location",
                 "PTP learns the areas you visit often, so it can ask to arm somewhere new, and watches the risky places you mark. Areas are rounded and stay on your iPhone. Choose “Always” when iOS asks.")
-            primary(visitLearner.isLearning ? "Continue" : "Allow location") {
-                if !visitLearner.isLearning, !visitLearner.needsSettings { visitLearner.start() }
+            primary(
+                visitLearner.isLearning
+                    ? "Continue" : visitLearner.needsSettings ? "Allow “Always” in Settings" : "Allow location"
+            ) {
+                // After an earlier answer iOS won't ask again; start() opens PTP's Settings page instead.
+                if !visitLearner.isLearning { visitLearner.start() }
                 next()
             }
             if !visitLearner.isLearning { secondary("Not now") { next() } }

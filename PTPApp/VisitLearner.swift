@@ -95,8 +95,11 @@ final class VisitLearner: NSObject, CLLocationManagerDelegate {
         guard authorized != isLearning else { return }
         if authorized {
             manager.startMonitoringVisits()
-            // Asked once learning runs, also for owners who allowed location before the prompt existed.
-            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+            // Onboarding asks on its own page and "Not now" holds while it runs (ADR-0017); afterwards an owner who
+            // skipped is asked again once learning runs.
+            if UserDefaults.standard.bool(forKey: OnboardingView.finishedKey) {
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+            }
         } else {
             manager.stopMonitoringVisits()
         }
