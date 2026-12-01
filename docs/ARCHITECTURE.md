@@ -38,7 +38,7 @@ WC = WatchConnectivity. BLE = Bluetooth Low Energy heartbeat.
 | `PTPWatchWidget` | watchOS | The quick-arm complication. It shows a fixed icon and links to `ptp://arm`; the watch app restores its saved state and arms in normal mode if Disarmed. No phone involved |
 | `OnboardingView` | iOS | First-launch pages: watch pairing, then Bluetooth, Nearby Interaction, notifications and location, each asked after its reason, risky places and a walk-away test alarm. Bluetooth and ranging start only once it has run (ADR-0017) |
 | `SirenService` | iOS | Audio session and full-screen alarm |
-| `EventLog` | iOS | Local alarm history and diagnostics export. The store is `PTPStore.AlarmLog`: a SQLite log of alarm events (a time and one word), deleted after `StoreConfig.alarmLogRetention` (30 days). `AlarmHistory` in the app writes an entry when the watch reports an Alarm and when the Alarm ends (ADR-0005). "Export alarm log" shares it as `ptp-alarm-log.csv` (`AlarmLog.csv`) |
+| `EventLog` | iOS | Local alarm history and diagnostics export. The store is `PTPStore.AlarmLog`: a SQLite log of alarm events (a time and one word), deleted after `StoreConfig.alarmLogRetention` (30 days). `AlarmHistory` in the app writes an entry when the watch reports an Alarm and when the Alarm ends (ADR-0005), and an `ihaveit` entry for each "I have it" the watch queues with `transferUserInfo` (ADR-0015). "Export alarm log" shares it as `ptp-alarm-log.csv` (`AlarmLog.csv`) |
 
 ## State machine
 

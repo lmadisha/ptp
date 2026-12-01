@@ -121,6 +121,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 - [ ] Mark as Lost hand-off: open Find Devices on the watch, with a fallback instruction to use icloud.com/find on another device.
   - Built (#90): watchOS lets no third-party app open Find Devices, so the Lost screen shows four numbered steps to Mark As Lost, then the icloud.com/find fallback (ADR-0014). Not ticked until the owner's drill times it against the 15 s Gate 2 target.
 - [ ] "I have it" stops the alarm and logs the event for tuning.
+  - Built (#92): the watch queues each tap that ends a Warning or an Alarm (`transferUserInfo`) and the iPhone logs `ihaveit` (ADR-0015). Not ticked until the owner's drill shows the rows arriving.
 
 ### 2.3 Settings and onboarding
 - [ ] Settings screen: alert distance, arming triggers, risky regulars, safe places, siren on/off, Event mode defaults.

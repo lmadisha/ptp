@@ -42,6 +42,15 @@ Scope: `PTPApp/OnboardingView.swift`, the onboarding hooks in `PTPApp/ContentVie
 | `reuse` | Risky-place marking during onboarding. | `applied`: calls `PlaceWatcher.mark(.risky)`; no second marking path. |
 | `yagni` | Considered saving the current page so a relaunch mid-onboarding resumes. | `wontfix`: eight short pages; starting over costs seconds, and iOS remembers answered prompts. |
 | `yagni` | Considered a simulated test alarm triggered from the phone. | `wontfix`: a real walk-away alarm tests the whole path and needs no new message (ADR-0017). |
+## 2026-11-26 · #92 log "I have it"
+
+Scope: `iHaveIt()` in `PTPWatch/WatchSession.swift`, `logIHaveIt` and `didReceiveUserInfo` in `Shared/TokenExchange.swift`, `AlarmHistory`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A log-event type with a kind field, for words beyond `ihaveit`. | `applied`: not built. One key holding the time; add a kind when a second event needs the channel. |
+| `native` | Sending the tap in the application context or with `sendMessage`. | `applied`: `transferUserInfo`, the system's queue, delivers every tap in order without retry code. |
+| `shrink` | `AlarmHistory` wrote to the log in two places. | `applied`: one private `record(_:at:)`. |
 
 ## 2026-11-25 · #82 shared store-file setup
 
