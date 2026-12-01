@@ -38,7 +38,7 @@ struct ContentView: View {
                 .multilineTextAlignment(.center)
             Text(exchange.linkStatus).font(.footnote)
             Text(ranging.state).font(.footnote)
-            if ranging.isUnavailable {
+            if ranging.isUnavailable || exchange.peerIsBluetoothOnly {
                 Text("Bluetooth only · less precise. PTP judges by signal strength, so it may warn later, or while the phone is close.")
                     .font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center)
             }

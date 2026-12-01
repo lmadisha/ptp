@@ -33,7 +33,7 @@ final class TokenExchange: NSObject {
     private var pendingToken: Data?
     private var pendingHeartbeatID: Data?
     private var pendingBluetoothOnly = false
-    /// Watch only: the phone can't range, so there will be no distance (ADR-0018). A label, never needed to alarm.
+    /// The other device can't range, so there will be no distance (ADR-0018). A label, never needed to alarm.
     private(set) var peerIsBluetoothOnly = false
     private var pendingState: String?
     private var lastPeerToken: Data?
@@ -104,7 +104,7 @@ final class TokenExchange: NSObject {
         sendContext()
     }
 
-    /// Phone only: tells the watch that this phone can't measure distance (ADR-0018).
+    /// Tells the other device that this one can't measure distance (ADR-0018).
     func publishBluetoothOnly(_ value: Bool) {
         if pendingBluetoothOnly != value {
             pendingBluetoothOnly = value
