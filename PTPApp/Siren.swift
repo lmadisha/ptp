@@ -48,7 +48,10 @@ final class Siren {
         try? session.setActive(true)
         let format = AVAudioFormat(
             standardFormatWithSampleRate: engine.outputNode.outputFormat(forBus: 0).sampleRate, channels: 1)!
-        let node = Self.makeTone(sampleRate: format.sampleRate)
+        let interval = DetectionConfig.standard.sirenToneInterval
+        let node = Self.makeTone(
+            sampleRate: format.sampleRate,
+            toneSeconds: Double(interval.components.seconds) + Double(interval.components.attoseconds) / 1e18)
         engine.attach(node)
         engine.connect(node, to: engine.mainMixerNode, format: format)
         engine.mainMixerNode.outputVolume = 1
@@ -79,14 +82,14 @@ final class Siren {
     }
 
     /// Nonisolated, because the audio thread calls the render block.
-    private nonisolated static func makeTone(sampleRate: Double) -> AVAudioSourceNode {
+    private nonisolated static func makeTone(sampleRate: Double, toneSeconds: Double) -> AVAudioSourceNode {
         var phase = 0.0
         var elapsed = 0.0
         return AVAudioSourceNode { _, _, frameCount, buffers in
             let output = UnsafeMutableAudioBufferListPointer(buffers)
             for frame in 0..<Int(frameCount) {
-                // Two square-wave tones, alternating every half second: loud and hard to ignore.
-                let hertz = Int(elapsed * 2).isMultiple(of: 2) ? 960.0 : 770.0
+                // Two square-wave tones, alternating every `sirenToneInterval`: loud and hard to ignore.
+                let hertz = Int(elapsed / toneSeconds).isMultiple(of: 2) ? 960.0 : 770.0
                 let sample: Float = phase < .pi ? 0.9 : -0.9
                 phase = (phase + 2 * .pi * hertz / sampleRate).truncatingRemainder(dividingBy: 2 * .pi)
                 elapsed += 1 / sampleRate

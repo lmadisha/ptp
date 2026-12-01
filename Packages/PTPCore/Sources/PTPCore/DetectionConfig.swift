@@ -39,6 +39,8 @@ public struct DetectionConfig: Sendable, Equatable {
     /// The phone sounds its siren only for a live Alarm message from the watch sent less than this long ago
     /// (ADR-0013). Older news may be over already.
     public var sirenFreshness: Duration
+    /// The siren alternates between its two tones this often.
+    public var sirenToneInterval: Duration
 
     public static let standard = DetectionConfig(
         heartbeatInterval: .seconds(1),
@@ -60,6 +62,7 @@ public struct DetectionConfig: Sendable, Equatable {
         signalLossDelay: .seconds(3),
         linkStartupDelay: .seconds(10),
         suspensionGap: .seconds(3),
-        sirenFreshness: .seconds(30)
+        sirenFreshness: .seconds(30),
+        sirenToneInterval: .milliseconds(500)
     )
 }
