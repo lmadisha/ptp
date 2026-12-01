@@ -13,6 +13,23 @@ final class Siren {
     private let engine = AVAudioEngine()
     private var tone: AVAudioSourceNode?
 
+    init() {
+        // A call or another app's audio stops the engine; sound again once the interruption ends.
+        NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            guard type == AVAudioSession.InterruptionType.ended.rawValue else { return }
+            MainActor.assumeIsolated { self?.resume() }
+        }
+    }
+
+    private func resume() {
+        guard isSounding else { return }
+        try? AVAudioSession.sharedInstance().setActive(true)
+        try? engine.start()
+    }
+
     func receive(_ report: WatchReport, live: Bool) {
         if live, report.soundsSiren(at: .now) {
             start()

@@ -14,6 +14,8 @@ Phase 2.2 asks for an iPhone siren while the app is alive: a full-screen alarm a
 5. **Sound.** A generated two-tone square wave (`AVAudioEngine`, no audio file) at full player volume, in a `.playback` session so it sounds with the silent switch on. The app uses the `audio` background mode it already declares.
 
 ## Consequences
+- The context and the live message for one state carry the same stamp. A live copy of the report the context already delivered is let through once, so the siren starts whichever arrives first.
+- An audio interruption (a call) stops the siren's engine; it restarts when the interruption ends, while the Alarm is still showing.
 - Apps can't raise the system volume through public API, so "full volume" means full player volume at the owner's volume setting. Turning the volume up would need a private API, which PTP doesn't use (hard rule 2).
 - The siren only sounds while the app is alive and the message gets through. A thief who runs out of Bluetooth and Wi-Fi range of the watch before the Alarm, or a phone whose app was killed, stays silent. The watch alarm and Mark as Lost remain the main response.
 - `sendMessage` can wake the iOS app in the background. Whether iOS lets a woken app start audio and present the alarm there is unverified until the owner's device drill.

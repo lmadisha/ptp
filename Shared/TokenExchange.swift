@@ -33,6 +33,8 @@ final class TokenExchange: NSObject {
     /// false for the stored application context, which may be old (ADR-0013).
     var onWatchReport: (@MainActor (WatchReport, _ live: Bool) -> Void)?
     private var lastReport: WatchReport?
+    /// The last report a live message carried, so the same Alarm sounds the siren once whichever transport is first.
+    private var lastLiveReport: WatchReport?
 
     private var pendingToken: Data?
     private var pendingHeartbeatID: Data?
@@ -168,7 +170,11 @@ final class TokenExchange: NSObject {
         guard let state = state.flatMap(PTPState.init(rawValue:)) else { return }
         // A watch build from before ADR-0013 sends no stamp; its state counts as new.
         let report = WatchReport(state: state, sentAt: sentAt.map(Date.init(timeIntervalSince1970:)) ?? .now)
-        guard report.isNewer(than: lastReport) else { return }
+        // The context and the live message carry the same stamp. If the context came first, the live copy is
+        // still let through once, or the siren would never start for that Alarm.
+        let liveCopy = live && report == lastReport && report != lastLiveReport
+        guard report.isNewer(than: lastReport) || liveCopy else { return }
+        if live { lastLiveReport = report }
         lastReport = report
         watchState = state
         onWatchReport?(report, live)
