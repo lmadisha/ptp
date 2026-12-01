@@ -119,6 +119,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 ### 2.2 Response
 - [ ] iPhone siren: full-screen alarm and full-volume audio while the app is alive; the owner stops it with Face ID.
 - [ ] Mark as Lost hand-off: open Find Devices on the watch, with a fallback instruction to use icloud.com/find on another device.
+  - Built (#90): watchOS lets no third-party app open Find Devices, so the Lost screen shows four numbered steps to Mark As Lost, then the icloud.com/find fallback (ADR-0014). Not ticked until the owner's drill times it against the 15 s Gate 2 target.
 - [ ] "I have it" stops the alarm and logs the event for tuning.
 
 ### 2.3 Settings and onboarding
@@ -126,6 +127,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
   - Built (#96): alert distances (normal and Event mode, sent to the watch for its next arm), new-area and risky-place prompt toggles, and the place controls (ADR-0016). Still open: siren on/off (after #89). Not ticked until the owner's drill.
 - [ ] Onboarding: pair the watch, ask permissions one at a time with a reason each, ask for 1–3 risky regulars, run a test alarm.
 - [ ] "Export diagnostics": save the alarm log as a file the user can share.
+  - Built (#94): "Export alarm log" on the iPhone opens the share sheet with `ptp-alarm-log.csv`. The reading logs still go through Files. Not ticked until the owner's drill.
 - [ ] Bluetooth-only mode for devices without UWB, labelled as less precise.
 
 ### Gate 2
