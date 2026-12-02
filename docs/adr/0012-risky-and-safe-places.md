@@ -18,5 +18,5 @@ ADR-0003 arms for "risky regulars": places the owner visits often but marks as u
 ## Consequences
 - "Arm on arrival" in the plan becomes "ask on arrival": one tap on the watch.
 - A rounded centre can sit up to about 55 m from where the owner stood; the 150 m circle absorbs it.
-- **Event mode "until home" and auto-disarm at a safe place are not done**: they need the phone to end an event on the watch, which ADR-0008 forbids. They need their own decision.
+- **Event mode "until home" and auto-disarm at a safe place** are decided in ADR-0019: the phone reports the arrival and the watch decides.
 - Chosen places are real locations kept until removed. They never leave the iPhone and are not logged.

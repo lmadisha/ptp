@@ -22,6 +22,7 @@ One file per significant decision. Never edit an accepted ADR's decision. Write 
 | [0016](0016-settings-on-iphone-distances-to-watch.md) | Settings live on the iPhone; the alert distances reach the watch in the context | Proposed |
 | [0017](0017-first-launch-onboarding.md) | First-launch onboarding asks each permission after its reason | Proposed |
 | [0018](0018-bluetooth-only-mode.md) | Bluetooth-only mode is the signal-strength path, detected and labelled | Proposed |
+| [0019](0019-event-ends-at-a-safe-place.md) | An Event ends at a safe place when the phone reports arriving there and the watch agrees | Proposed |
 
 ## Template
 ```markdown

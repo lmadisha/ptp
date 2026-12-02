@@ -28,6 +28,8 @@ import Testing
     #expect(config.eventAlertDistance == 4)
     #expect(config.eventDurations == [.seconds(7200), .seconds(14_400)])
     #expect(config.eventEndGrace == .seconds(900))
+    #expect(config.eventUntilHomeLimit == .seconds(43_200))
+    #expect(config.eventDurations.allSatisfy { $0 < config.eventUntilHomeLimit })
     #expect(config.warningDelay == .seconds(2))
     #expect(config.alarmDelay == .seconds(5))
     #expect(config.alarmRepeatInterval == .seconds(1))

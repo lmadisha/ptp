@@ -15,6 +15,8 @@ struct DisarmedView: View {
                         session.armEvent(for: duration)
                     }
                 }
+                Button("Event until home") { session.armEvent(for: DetectionConfig.standard.eventUntilHomeLimit) }
+                    .accessibilityHint("Ends at a safe place you marked on your iPhone")
                 NavigationLink("Diagnostics") { diagnostics }
             }
         }
@@ -34,7 +36,9 @@ struct ArmedView: View {
         ScrollView {
             VStack {
                 Text("Armed").font(.headline).accessibilityAddTraits(.isHeader)
-                if let end = session.eventEndsAt {
+                if session.isUntilHome {
+                    Text("Event · until home").font(.footnote)
+                } else if let end = session.eventEndsAt {
                     let time = end.formatted(date: .omitted, time: .shortened)
                     Text("Event · ends \(time)").font(.footnote).accessibilityLabel("Event ends at \(time)")
                 }

@@ -34,7 +34,7 @@ WC = WatchConnectivity. BLE = Bluetooth Low Energy heartbeat.
 | `WatchSession` | watchOS | Ticks `PTPStateMachine` on the watch's own clock so it can raise Alarm on signal loss independently of the phone. Restarts the keep-alive when it ends, treats a suspension as link start-up, and restores Alarm and Lost. Runs the Event mode timer: when the event's end time passes it disarms, but only from Armed and, for 15 minutes after the end, only once the phone has answered (ADR-0007 decision 9). The end is a wall-clock time, so changing the watch's clock moves it |
 | `ArmingService` | iOS | Event mode timers, visit learning, new-area prompt, region triggers |
 | `PlaceStore` | iOS | SQLite store of place visits: a rounded grid cell and the arrival day, deleted after `StoreConfig.placeRetention` (60 days) (`Packages/PTPStore`, ADR-0005, ADR-0010). `VisitLearner` in the app, created at launch, feeds it from iOS visit monitoring. On an arrival in an area with fewer than `StoreConfig.newAreaMinVisits` (3) visit days, `VisitLearner` posts the new-area notification; the watch's `NewAreaPrompt` handles its "Arm" action and arms on the watch (ADR-0011) |
-| `PlaceWatcher` | iOS | Risky and safe places the owner marks where they stand, stored rounded in `PTPStore.ChosenPlaceStore` and watched with `CLMonitor`. Entering a risky place posts "Risky place · Arm PTP on your watch?" in the `NEW_AREA` category; safe places post nothing and silence the new-area prompt (ADR-0012) |
+| `PlaceWatcher` | iOS | Risky and safe places the owner marks where they stand, stored rounded in `PTPStore.ChosenPlaceStore` and watched with `CLMonitor`. Entering a risky place posts "Risky place · Arm PTP on your watch?" in the `NEW_AREA` category; safe places post nothing and silence the new-area prompt (ADR-0012). While it is inside a safe place it sends the time it entered, not the place, to the watch in the context, and removes it on leaving (ADR-0019) |
 | `PTPWatchWidget` | watchOS | The quick-arm complication. It shows a fixed icon and links to `ptp://arm`; the watch app restores its saved state and arms in normal mode if Disarmed. No phone involved |
 | `OnboardingView` | iOS | First-launch pages: watch pairing, then Bluetooth, Nearby Interaction, notifications and location, each asked after its reason, risky places and a walk-away test alarm. Bluetooth and ranging start only once it has run (ADR-0017) |
 | `Siren` | iOS | Full-screen alarm and generated two-tone siren on a live, fresh watch Alarm; stopped with Face ID or passcode (ADR-0013) |
@@ -51,7 +51,8 @@ WC = WatchConnectivity. BLE = Bluetooth Low Energy heartbeat.
 | Armed or Warning | Alarm | No signal (UWB or heartbeat) for 3 s; 10 s is allowed between arming and the first signal |
 | Warning or Alarm | Armed | Owner taps "I have it" |
 | Alarm | Lost | Owner taps Mark as Lost |
-| Any except Lost | Disarmed | Owner disarms, Event mode ends, or arrival at a safe place |
+| Any except Lost | Disarmed | Owner disarms |
+| Armed (Event mode) | Disarmed | The event's time ends, or the phone reports being inside a safe place it entered after the event started while the watch hears it with no out-of-range verdict (`endsEventAtSafePlace`, ADR-0019). "Until home" ends at a safe place or after `eventUntilHomeLimit` (12 h) |
 
 Rules the table doesn't show ([ADR-0007](adr/0007-state-machine-signal-rules.md)):
 - If UWB drops out while the heartbeat continues, the last range verdict stands.

@@ -1,3 +1,4 @@
+import Foundation
 import PTPCore
 import Testing
 
@@ -489,4 +490,26 @@ private func warning() -> PTPStateMachine {
     taken.resumeAfterSuspension(at: .seconds(3600))
     #expect(!taken.canEndEvent)
     #expect(taken.tick(at: .seconds(3610)) == .alarm)
+}
+
+@Test func anEventEndsAtASafePlaceOnlyForAnArrivalAfterItStartedWhileThePhoneIsHeard() {
+    let start = Date(timeIntervalSince1970: 1_000)
+    let later = start.addingTimeInterval(60)
+    var machine = armed(.event)
+    // Nothing heard from the phone yet: the arrival waits.
+    #expect(!machine.endsEventAtSafePlace(arrival: later, eventStart: start))
+    machine.observe(sample(1000, 1))
+    #expect(machine.endsEventAtSafePlace(arrival: later, eventStart: start))
+    // An arrival from before the event, none at all (the phone left), or an event with no start never ends it.
+    #expect(!machine.endsEventAtSafePlace(arrival: start.addingTimeInterval(-60), eventStart: start))
+    #expect(!machine.endsEventAtSafePlace(arrival: nil, eventStart: start))
+    #expect(!machine.endsEventAtSafePlace(arrival: later, eventStart: nil))
+}
+
+@Test func aSafePlaceArrivalNeverEndsAWarningOrAnAlarm() {
+    let start = Date(timeIntervalSince1970: 1_000)
+    var machine = warning()
+    #expect(!machine.endsEventAtSafePlace(arrival: start.addingTimeInterval(60), eventStart: start))
+    #expect(machine.tick(at: .seconds(7)) == .alarm)
+    #expect(!machine.endsEventAtSafePlace(arrival: start.addingTimeInterval(60), eventStart: start))
 }
