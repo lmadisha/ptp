@@ -35,6 +35,13 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Visit learning on the iPhone: with Always location, each visit is stored as a rounded grid cell (about 250 m) and its arrival day, and deleted after 60 days. The phone shows how many areas it has learned and can delete them all (`PTPStore.PlaceStore`, ADR-0010, #76).
 - New-area prompt: arriving in an area with fewer than 3 visit days in 60 days posts "New area · Arm PTP on your watch?". Forwarded to the watch, its "Arm" action arms the watch in normal mode. On the phone the same action only opens PTP; the phone never arms the watch (ADR-0011, #78).
 - Risky and safe places: "Mark here as risky" or "Mark here as safe" on the iPhone stores the spot rounded to about 110 m (at most 20). Arriving at a risky place asks on the watch to arm; a safe place never prompts, not even as a new area (ADR-0012, #80).
+- Quick-arm complication (`PTPWatchWidget`): an "Arm PTP" complication for the circular, corner and inline slots. Tapping it opens PTP on the watch and arms in normal mode when Disarmed; otherwise it leaves the state alone (#83).
+- Mark as Lost hand-off: the watch's Lost screen shows four numbered steps to Mark As Lost in Find Devices, then the icloud.com/find fallback. watchOS has no supported way to open Find Devices from another app (ADR-0014, #90).
+- "Export alarm log" on the iPhone: shares the alarm log as `ptp-alarm-log.csv`, with UTC times and one word per event (#94).
+- iPhone Settings screen: normal and Event mode alert distances (sent to the watch, applied at its next arm, clamped to `DetectionConfig` ranges), toggles for the new-area and risky-place prompts, and the place controls (ADR-0016, #96).
+- First-launch onboarding on the iPhone: watch pairing, then Bluetooth, Nearby Interaction, notifications and location, each asked after a page that gives the reason, up to 3 risky places, and a walk-away test alarm. Bluetooth and ranging start only once onboarding has run, and the risky-place monitor no longer makes iOS ask for location at launch (ADR-0017, #98).
+- "I have it" is logged for tuning: the watch queues each tap that ends a Warning or an Alarm, and the iPhone writes an `ihaveit` row to the alarm log (ADR-0015, #92).
+- Bluetooth-only mode: when the iPhone or watch has no UWB, or Nearby Interaction is refused, both apps say "Bluetooth only · less precise" and the watch shows signal strength instead of a distance. Detection is unchanged: signal strength already decides without a distance (ADR-0018, #100).
 
 ### Changed
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).

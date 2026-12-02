@@ -24,7 +24,7 @@ struct ContentView: View {
                     )
                 )
             case .armed:
-                ArmedView(session: session)
+                ArmedView(session: session, bluetoothOnly: ranging.isUnavailable || exchange.peerIsBluetoothOnly)
             case .warning:
                 WarningView(session: session)
             case .alarm:
@@ -33,6 +33,7 @@ struct ContentView: View {
                 LostView(session: session)
             }
         }
+        .onChange(of: ranging.isUnavailable, initial: true) { exchange.publishBluetoothOnly(ranging.isUnavailable) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { session.appBecameActive() }
         }
@@ -46,7 +47,9 @@ struct ContentView: View {
                 readingLog.log(distance: nil, source: .ble, rssi: rssi)
             }
             exchange.onHeartbeatID = { [heartbeat] in heartbeat.expect($0) }
+            exchange.onAlertDistances = { [session] in session.storeAlertDistances(alert: $0, event: $1) }
             session.onStateChange = { [exchange] in exchange.publishState($0) }
+            session.onIHaveIt = { [exchange] in exchange.logIHaveIt(at: $0) }
             exchange.onArmEventRequest = { [session] in
                 // The keep-alive can only start while the app is active. Arming off screen would leave the
                 // watch armed but suspended, with the phone showing "Armed".

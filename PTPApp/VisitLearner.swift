@@ -18,15 +18,7 @@ final class VisitLearner: NSObject, CLLocationManagerDelegate {
     private let store: PlaceStore?
 
     override init() {
-        let folder = URL.applicationSupportDirectory
-        var file = folder.appending(path: "places.sqlite")
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        store = try? PlaceStore(path: file.path, now: .now)
-        try? FileManager.default.setAttributes(
-            [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: file.path)
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        try? file.setResourceValues(values)
+        store = openStore("places.sqlite") { try PlaceStore(path: $0, now: .now) }
 
         super.init()
         // iOS shows the iPhone's actions on a notification it forwards to the watch, so "Arm" is registered here too.
@@ -82,7 +74,9 @@ final class VisitLearner: NSObject, CLLocationManagerDelegate {
             let now = Date.now
             let isNew = isArrival && ((try? store.isNewArea(area, now: now)) ?? false)
             try? store.recordVisit(area: area, arrival: arrival, now: now)
-            if isNew, isInChosenPlace?(latitude, longitude) != true { postNewAreaPrompt() }
+            if isNew, isInChosenPlace?(latitude, longitude) != true, SettingsView.isOn(SettingsView.promptNewAreasKey) {
+                postNewAreaPrompt()
+            }
             areas = (try? store.areaCount()) ?? areas
         }
     }
@@ -103,8 +97,11 @@ final class VisitLearner: NSObject, CLLocationManagerDelegate {
         guard authorized != isLearning else { return }
         if authorized {
             manager.startMonitoringVisits()
-            // Asked once learning runs, also for owners who allowed location before the prompt existed.
-            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+            // Onboarding asks on its own page and "Not now" holds while it runs (ADR-0017); afterwards an owner who
+            // skipped is asked again once learning runs.
+            if UserDefaults.standard.bool(forKey: OnboardingView.finishedKey) {
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+            }
         } else {
             manager.stopMonitoringVisits()
         }

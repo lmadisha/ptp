@@ -34,11 +34,13 @@ public final class AlarmLog {
         try deleteExpired(now: now)
     }
 
-    public func record(_ kind: String, at time: Date) throws {
+    /// `now` is this device's clock, for cleanup. It defaults to `time`, but an event timed by another device
+    /// (the watch's "I have it") must pass it, so a clock far off can't delete current rows.
+    public func record(_ kind: String, at time: Date, now: Date? = nil) throws {
         try database.run(
             "INSERT INTO alarm_event (created_at, kind) VALUES (?, ?)",
             [.real(time.timeIntervalSince1970), .text(kind)])
-        try deleteExpired(now: time)
+        try deleteExpired(now: now ?? time)
     }
 
     /// Newest first.
@@ -47,6 +49,12 @@ public final class AlarmLog {
             guard case .real(let seconds) = $0[0], case .text(let kind) = $0[1] else { return nil }
             return AlarmEvent(time: Date(timeIntervalSince1970: seconds), kind: kind)
         }
+    }
+
+    /// The export the owner shares: a header, then one line per event, oldest first, times in UTC.
+    public static func csv(_ events: [AlarmEvent]) -> String {
+        let lines = events.sorted { $0.time < $1.time }.map { "\($0.time.formatted(.iso8601)),\($0.kind)" }
+        return (["time,event"] + lines).joined(separator: "\n") + "\n"
     }
 
     private func deleteExpired(now: Date) throws {

@@ -114,6 +114,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 - [ ] **Risky regulars and safe places:** region monitoring (iOS allows 20 regions per app); arm on arrival at a risky place, never at a safe one.
   - Built (#80): marked where you stand, watched with `CLMonitor`; a risky place asks on the watch to arm instead of arming by itself (owner's choice, ADR-0012). Not ticked until the owner's drill.
 - [ ] Quick-arm complication on the watch face.
+  - Built (#83): tapping "Arm PTP" opens PTP armed (checked in the Simulator). It shows a fixed icon, not the state. Not ticked until the owner's drill.
 
 ### 2.2 Response
 - [ ] iPhone siren: full-screen alarm and full-volume audio while the app is alive; the owner stops it with Face ID.
@@ -122,13 +123,19 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
     - Vibration in the background isn't guaranteed; pulse it with the siren as best effort.
     - Torch and screen flash work only while PTP is in the foreground. The camera is unavailable in the background, and an app can't light a locked screen.
 - [ ] Mark as Lost hand-off: open Find Devices on the watch, with a fallback instruction to use icloud.com/find on another device.
+  - Built (#90): watchOS lets no third-party app open Find Devices, so the Lost screen shows four numbered steps to Mark As Lost, then the icloud.com/find fallback (ADR-0014). Not ticked until the owner's drill times it against the 15 s Gate 2 target.
 - [ ] "I have it" stops the alarm and logs the event for tuning.
+  - Built (#92): the watch queues each tap that ends a Warning or an Alarm (`transferUserInfo`) and the iPhone logs `ihaveit` (ADR-0015). Not ticked until the owner's drill shows the rows arriving.
 
 ### 2.3 Settings and onboarding
 - [ ] Settings screen: alert distance, arming triggers, risky regulars, safe places, siren on/off, Event mode defaults.
+  - Built (#96): alert distances (normal and Event mode, sent to the watch for its next arm), new-area and risky-place prompt toggles, and the place controls (ADR-0016). Still open: siren on/off (after #89). Not ticked until the owner's drill.
 - [ ] Onboarding: pair the watch, ask permissions one at a time with a reason each, ask for 1–3 risky regulars, run a test alarm.
+  - Built (#98): a one-time iPhone flow; each prompt fires after its page, and the test alarm is a real walk-away alarm whose state the page shows (ADR-0017). Not ticked until the owner's drill.
 - [ ] "Export diagnostics": save the alarm log as a file the user can share.
+  - Built (#94): "Export alarm log" on the iPhone opens the share sheet with `ptp-alarm-log.csv`. The reading logs still go through Files. Not ticked until the owner's drill.
 - [ ] Bluetooth-only mode for devices without UWB, labelled as less precise.
+  - Built (#100): automatic when either device has no UWB or Nearby Interaction is refused; detection is ADR-0009's signal-strength path, labelled on both screens (ADR-0018). Not ticked until the owner's drill.
 
 ### Gate 2
 | Check | Pass |
