@@ -4,7 +4,7 @@ import Observation
 import PTPCore
 
 /// The iPhone siren: a full-screen alarm and a loud two-tone sound while the app is alive (ADR-0013).
-/// It starts only on a live, fresh Alarm from the watch, and stops on the owner's Face ID or passcode,
+/// It starts only on a live, fresh Alarm from the watch, unless the owner turned it off in Settings, and stops on the owner's Face ID or passcode,
 /// or when the watch reports a newer state that isn't Alarm.
 @MainActor
 @Observable
@@ -31,7 +31,7 @@ final class Siren {
     }
 
     func receive(_ report: WatchReport, live: Bool) {
-        if live, report.soundsSiren(at: .now) {
+        if live, report.soundsSiren(at: .now), SettingsView.isOn(SettingsView.sirenKey) {
             start()
         } else if report.state != .alarm {
             stop()

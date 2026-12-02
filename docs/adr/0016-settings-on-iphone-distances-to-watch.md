@@ -19,8 +19,8 @@ Plan 2.3 asks for a settings screen: alert distance, arming triggers, risky regu
    - Without the phone, the watch uses its last copy, or the standard values.
 4. **Arming prompts:** "In new areas" and "At risky places" toggles, both on by default, gate the two notifications. These are phone-only, since the phone posts them.
 5. **Places:** the learn, mark and remove controls move into Settings, unchanged.
-6. **Left out:**
-   - Siren on/off: the siren is in #89, not yet merged. It's a follow-up after #89.
+6. **Siren on/off** (#102, after #89): "Sound a siren on this iPhone", on by default and phone-only. Off, a live Alarm doesn't start the iPhone siren (ADR-0013); the watch alarms either way (hard rule 5).
+7. **Left out:**
    - Event "haptics first": the watch only uses haptics.
    - Event durations: fixed at 2 h and 4 h.
 
