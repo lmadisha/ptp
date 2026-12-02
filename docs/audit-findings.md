@@ -60,6 +60,16 @@ Scope: `Shared/Ranging.swift`, `Shared/TokenExchange.swift`, the labels in `PTPA
 | `yagni` | Considered a separate Bluetooth-only detection path with its own thresholds. | `wontfix`: ADR-0009's signal-strength rule already decides when there is no distance; this change only detects and labels it. |
 | `yagni` | Considered an owner toggle to force Bluetooth-only. | `wontfix` until Gate 0's battery check fails (ADR-0018). |
 | `shrink` | The context flag is sent only when true. | `applied`: an absent key reads as false, so phones with UWB send nothing new. |
+## 2026-11-26 · #88 iPhone siren
+
+Scope: whole repo, mainly `PTPApp/Siren.swift`, `PTPCore/WatchReport.swift` and the stamped state in `Shared/TokenExchange.swift`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A persistent sequence counter for watch states, as ADR-0008 suggested. | `applied`: not built. The paired devices share the clock, so the send time orders states and survives relaunches (ADR-0013). |
+| `native` | A bundled siren audio file. | `applied`: not added. A 30-line `AVAudioSourceNode` square wave; no asset, no pbxproj resource. |
+| `yagni` | A notification or Critical Alert fallback when the app is in the background. | `applied`: not built. Waits on the #88 drill showing what iOS allows a woken app to do. |
+| `yagni` | A separate `SirenService` file for the full-screen view. | `applied`: `SirenView` lives next to its one caller in `ContentView.swift`. |
 
 ## 2026-11-25 · #82 shared store-file setup
 
