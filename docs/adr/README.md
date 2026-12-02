@@ -17,6 +17,11 @@ One file per significant decision. Never edit an accepted ADR's decision. Write 
 | [0011](0011-new-area-prompt-via-notification.md) | The new-area prompt is an iPhone notification the watch answers | Proposed |
 | [0012](0012-risky-and-safe-places.md) | Risky and safe places are marked where you stand and watched with CLMonitor | Proposed |
 | [0013](0013-iphone-siren-on-live-alarm.md) | The iPhone siren sounds only on a live, fresh Alarm from the watch | Proposed |
+| [0014](0014-guided-mark-as-lost-handoff.md) | The Mark as Lost hand-off is guided steps, not a deep link | Proposed |
+| [0015](0015-log-i-have-it-from-the-watch.md) | The watch queues each "I have it" for the phone's alarm log | Proposed |
+| [0016](0016-settings-on-iphone-distances-to-watch.md) | Settings live on the iPhone; the alert distances reach the watch in the context | Proposed |
+| [0017](0017-first-launch-onboarding.md) | First-launch onboarding asks each permission after its reason | Proposed |
+| [0018](0018-bluetooth-only-mode.md) | Bluetooth-only mode is the signal-strength path, detected and labelled | Proposed |
 
 ## Template
 ```markdown
