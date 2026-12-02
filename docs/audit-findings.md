@@ -13,6 +13,7 @@ Scope: the diff. `DetectionConfig.eventUntilHomeLimit`, `safePlaceArrivedAt` in 
 | `reuse` | A new "phone is with the owner" check before ending at a safe place. | `applied`: `PTPStateMachine.canEndEvent`, the same gate a timed event's end already uses (ADR-0007 decision 9). |
 | `yagni` | Safe-place monitoring on the watch. | `applied`: not built. The phone already watches the places; only the arrival time crosses the link (ADR-0019). |
 | `reuse` | Review: an arrival that never expires could end an Event later, away from home. | `applied`: no expiry timer. The phone already gets `CLMonitor` departures, so leaving the last safe place removes the arrival. |
+| `reuse` | Codex: re-marking a safe place as risky left its identifier counted as "inside", so later arrivals were never sent. | `applied`: after a mark, the inside set keeps only stored places, using the `stored` set the monitor clean-up already builds. |
 | `yagni` | Moving `TokenExchange` out of the view so a killed app's background relaunch can send the arrival. | `open`: the arrival is replayed when the app next opens. Moving the link means re-wiring every callback; do it if the Gate 2 drill misses arrivals. |
 
 ## 2026-12-02 · #102 siren on/off

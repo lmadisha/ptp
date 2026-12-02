@@ -151,9 +151,15 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
                 return
             }
             refreshCounts()
-            guard let monitor else { return }
-            // Adding may have replaced a nearby place; stop watching it.
+            // Adding may have replaced a nearby place; stop watching it, and stop counting the phone inside it.
             let stored = Set(((try? store.places()) ?? []).map(identifier(for:)))
+            let wasInside = !insideSafePlaces.isEmpty
+            insideSafePlaces.formIntersection(stored)
+            if wasInside, insideSafePlaces.isEmpty {
+                safePlaceArrival = nil
+                onSafePlaceArrival?(nil)
+            }
+            guard let monitor else { return }
             for old in await monitor.identifiers where !stored.contains(old) {
                 await monitor.remove(old)
             }
