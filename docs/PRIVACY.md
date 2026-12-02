@@ -5,7 +5,7 @@
 ## Data the app stores
 | Data | Why | Where | How long |
 |---|---|---|---|
-| Settings: the two alert distances and whether PTP asks to arm in new areas and at risky places. No location | To work the way you set it up | iPhone app storage; the watch keeps a copy of the alert distances, sent over the WatchConnectivity link (ADR-0016) | Until you delete the app |
+| Settings: the two alert distances, whether PTP asks to arm in new areas and at risky places, and whether the iPhone sounds the siren. No location | To work the way you set it up | iPhone app storage; the watch keeps a copy of the alert distances, sent over the WatchConnectivity link (ADR-0016) | Until you delete the app |
 | Whether you finished onboarding (one yes/no flag) | So the setup pages show only once | UserDefaults on the iPhone | Until you delete the app |
 | Arm mode on the watch (normal or event) | So the watch stays armed and can alarm without the phone if the app restarts | UserDefaults on the watch | Until disarm or marking the phone as lost |
 | The watch's state (one word: disarmed, armed, warning, alarm or lost) and the time the watch sent it | So the iPhone can show what the watch is doing, ignore a late copy of an older state, and sound the siren only for a fresh Alarm (ADR-0013) | Handed to the system's WatchConnectivity link, which keeps the latest value on your iPhone and watch | Replaced on every state change; removed from each device when you delete PTP on that device |

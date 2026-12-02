@@ -8,6 +8,7 @@ struct SettingsView: View {
     static let eventAlertDistanceKey = "eventAlertDistance"
     static let promptNewAreasKey = "promptNewAreas"
     static let promptRiskyPlacesKey = "promptRiskyPlaces"
+    static let sirenKey = "siren"
     private static let config = DetectionConfig.standard
 
     let exchange: TokenExchange
@@ -17,8 +18,9 @@ struct SettingsView: View {
     @AppStorage(eventAlertDistanceKey) private var eventAlertDistance = Double(config.eventAlertDistance)
     @AppStorage(promptNewAreasKey) private var promptNewAreas = true
     @AppStorage(promptRiskyPlacesKey) private var promptRiskyPlaces = true
+    @AppStorage(sirenKey) private var siren = true
 
-    /// A prompt is on unless the owner turned it off.
+    /// A prompt or the siren is on unless the owner turned it off.
     static func isOn(_ key: String) -> Bool {
         UserDefaults.standard.object(forKey: key) as? Bool ?? true
     }
@@ -44,6 +46,14 @@ struct SettingsView: View {
             Section("Ask to arm") {
                 Toggle("In new areas", isOn: $promptNewAreas)
                 Toggle("At risky places", isOn: $promptRiskyPlaces)
+            }
+
+            Section {
+                Toggle("Sound a siren on this iPhone", isOn: $siren)
+            } header: {
+                Text("When the watch alarms")
+            } footer: {
+                Text("The watch alarms either way. The siren sounds only while PTP is running on this iPhone.")
             }
 
             Section {

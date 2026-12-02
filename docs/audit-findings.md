@@ -3,6 +3,15 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-02 · #102 siren on/off
+
+Scope: the diff. `SettingsView.sirenKey` and its toggle, the check in `Siren.receive`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `reuse` | A separate "is the siren on" helper. | `applied`: the existing `SettingsView.isOn(_:)`, which already defaults a missing key to on. |
+| `yagni` | Sending the setting to the watch. | `applied`: not built. Only the iPhone sounds the siren; the watch's alarm never depends on it (hard rule 5). |
+
 ## 2026-11-26 · #90 Mark as Lost hand-off
 
 Scope: `LostView` in `PTPWatch/StateScreens.swift`.
