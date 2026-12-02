@@ -10,6 +10,7 @@ final class WatchSession {
     private static let armModeKey = "armMode"
     private static let latchedKey = "latchedState"
     private static let eventEndKey = "eventEndsAt"
+    private static let eventStartKey = "eventStartedAt"
     private static let alertDistanceKey = "alertDistance"
     private static let eventAlertDistanceKey = "eventAlertDistance"
 
@@ -34,6 +35,16 @@ final class WatchSession {
     private var restored = false
     /// When the running event ends. Wall-clock time, so it survives a restart of the app.
     private(set) var eventEndsAt: Date?
+    private var eventStartedAt: Date?
+    /// Since when the phone has been inside a safe place, nil once it left (ADR-0019). The context brings it again
+    /// after a restart.
+    private var safePlaceArrival: Date?
+    /// An "Until home" event: it ends at a safe place, or at the cap.
+    var isUntilHome: Bool {
+        guard let eventStartedAt, let eventEndsAt else { return false }
+        // Whole seconds: both times come back from stored doubles.
+        return Int64(eventEndsAt.timeIntervalSince(eventStartedAt).rounded()) == config.eventUntilHomeLimit.components.seconds
+    }
     private(set) var secondsToAlarm: Int?
     var threshold: Float {
         armMode == .event ? config.eventAlertDistance : config.alertDistance
@@ -49,14 +60,23 @@ final class WatchSession {
         if isUnprotected { keepAlive.startRuntime() }
     }
 
-    /// Arms in Event mode until `duration` from now. Only the lengths the watch itself offers are accepted,
-    /// so a request from the phone can't ask for anything else.
+    /// Arms in Event mode until `duration` from now, or "Until home" with `eventUntilHomeLimit`. Only the lengths the
+    /// watch itself offers are accepted, so a request from the phone can't ask for anything else.
     func armEvent(for duration: Duration) {
-        guard state == .disarmed, config.eventDurations.contains(duration) else { return }
-        let end = Date.now.addingTimeInterval(TimeInterval(duration.components.seconds))
+        guard state == .disarmed, (config.eventDurations + [config.eventUntilHomeLimit]).contains(duration) else { return }
+        let start = Date.now
+        let end = start.addingTimeInterval(TimeInterval(duration.components.seconds))
+        UserDefaults.standard.set(start.timeIntervalSince1970, forKey: Self.eventStartKey)
         UserDefaults.standard.set(end.timeIntervalSince1970, forKey: Self.eventEndKey)
+        eventStartedAt = start
         eventEndsAt = end
         arm(.event)
+    }
+
+    /// The phone is inside a safe place since `time`, or nil once it left. A fact, not a command: the event ends only
+    /// if the watch agrees (ADR-0019).
+    func safePlaceReached(at time: Date?) {
+        safePlaceArrival = time
     }
 
     /// The owner's alert distances from the phone, kept so the watch arms with them without the phone (ADR-0016).
@@ -166,6 +186,8 @@ final class WatchSession {
             // Zero means no event: `double(forKey:)` also reads the value from a launch argument.
             let end = UserDefaults.standard.double(forKey: Self.eventEndKey)
             eventEndsAt = end > 0 ? Date(timeIntervalSince1970: end) : nil
+            let start = UserDefaults.standard.double(forKey: Self.eventStartKey)
+            eventStartedAt = start > 0 ? Date(timeIntervalSince1970: start) : nil
             // An event that ran out long ago while the app was closed is over, unless an Alarm is still waiting
             // for the owner. One that ran out just now is armed again, so the link is checked before it ends.
             if let eventEndsAt, Date.now.timeIntervalSince(eventEndsAt) > eventEndGrace, latched != "alarm" {
@@ -220,6 +242,8 @@ final class WatchSession {
     /// Soon after the end, the watch first confirms the phone is still there (ADR-0007 decision 9).
     /// Long after, it disarms from Armed without asking.
     private func eventShouldEnd(at now: Date) -> Bool {
+        // At a safe place the event ends only while the watch hears the phone with no out-of-range verdict.
+        if machine.endsEventAtSafePlace(arrival: safePlaceArrival, eventStart: eventStartedAt) { return true }
         guard let eventEndsAt, eventEndsAt <= now else { return false }
         return now.timeIntervalSince(eventEndsAt) > eventEndGrace ? state.allowsAutoDisarm : machine.canEndEvent
     }
@@ -230,9 +254,11 @@ final class WatchSession {
         keepAlive.stop()
         UserDefaults.standard.removeObject(forKey: Self.armModeKey)
         UserDefaults.standard.removeObject(forKey: Self.eventEndKey)
+        UserDefaults.standard.removeObject(forKey: Self.eventStartKey)
         armedAt = nil
         armMode = nil
         eventEndsAt = nil
+        eventStartedAt = nil
         distanceMeters = nil
         rssi = nil
     }

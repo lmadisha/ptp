@@ -16,6 +16,7 @@ final class TokenExchange: NSObject {
     private nonisolated static let iHaveItKey = "iHaveItAt"
     private nonisolated static let alertDistanceKey = "alertDistance"
     private nonisolated static let eventAlertDistanceKey = "eventAlertDistance"
+    private nonisolated static let safePlaceArrivedAtKey = "safePlaceArrivedAt"
 
     private(set) var linkStatus = "Connecting to companion device…"
     private(set) var tokenStatus = "Waiting to exchange tokens…"
@@ -34,6 +35,9 @@ final class TokenExchange: NSObject {
     var onHeartbeatID: (@MainActor (UUID) -> Void)?
     /// Watch only: the owner's alert distances from the phone's Settings, normal then Event mode (ADR-0016).
     var onAlertDistances: (@MainActor (Double?, Double?) -> Void)?
+    /// Watch only: since when the phone has been inside a safe place, nil once it left. A fact for the watch to weigh,
+    /// never a disarm (ADR-0019).
+    var onSafePlaceArrival: (@MainActor (Date?) -> Void)?
     /// The watch owns the session (ADR-0008). This is the last state it reported, which may be stale.
     private(set) var watchState: PTPState? {
         didSet { if watchState != oldValue { onWatchState?(watchState) } }
@@ -57,6 +61,7 @@ final class TokenExchange: NSObject {
     private var pendingState: String?
     private var pendingStateSentAt: Double?
     private var pendingDistances: [Double]?
+    private var pendingSafePlaceArrival: Double?
     private var lastPeerToken: Data?
     private var contextPublished = false
 
@@ -136,6 +141,15 @@ final class TokenExchange: NSObject {
         contextPublished = false
         sendContext()
     }
+
+    /// Since when the phone has been inside one of the owner's safe places, or nil once it left. Which place stays
+    /// on the phone (ADR-0019).
+    func publishSafePlaceArrival(at time: Date?) {
+        guard pendingSafePlaceArrival != time?.timeIntervalSince1970 else { return }
+        pendingSafePlaceArrival = time?.timeIntervalSince1970
+        contextPublished = false
+        sendContext()
+    }
     #endif
 
     func publish(_ token: NIDiscoveryToken) {
@@ -195,6 +209,7 @@ final class TokenExchange: NSObject {
         context[Self.watchStateSentAtKey] = pendingStateSentAt
         context[Self.alertDistanceKey] = pendingDistances?[0]
         context[Self.eventAlertDistanceKey] = pendingDistances?[1]
+        context[Self.safePlaceArrivedAtKey] = pendingSafePlaceArrival
         guard !context.isEmpty else { return }
 
         do {
@@ -228,9 +243,11 @@ final class TokenExchange: NSObject {
         onWatchReport?(report, live)
     }
 
-    private func receiveContext(token: Data?, heartbeatID: Data?, state: String?, sentAt: Double?, distances: [Double?] = []) {
+    private func receiveContext(token: Data?, heartbeatID: Data?, state: String?, sentAt: Double?, distances: [Double?] = [], safePlaceArrival: Double? = nil
+    ) {
         receiveState(state, sentAt: sentAt, live: false)
         if distances.count == 2, distances.contains(where: { $0 != nil }) { onAlertDistances?(distances[0], distances[1]) }
+        onSafePlaceArrival?(safePlaceArrival.map(Date.init(timeIntervalSince1970:)))
         guard token != nil || heartbeatID != nil else { return }
         sendContext()  // the peer exists now, so retry an unpublished context first
         if let heartbeatID, let id = Heartbeat.decodeID(heartbeatID) {
@@ -275,6 +292,7 @@ extension TokenExchange: WCSessionDelegate {
         let sentAt = context[Self.watchStateSentAtKey] as? Double
         let bluetoothOnly = context[Self.bluetoothOnlyKey] as? Bool ?? false
         let distances = [context[Self.alertDistanceKey] as? Double, context[Self.eventAlertDistanceKey] as? Double]
+        let safePlaceArrival = context[Self.safePlaceArrivedAtKey] as? Double
         Task { @MainActor in
             peerIsBluetoothOnly = bluetoothOnly
             updateLinkStatus(reachable: reachable)
@@ -283,7 +301,9 @@ extension TokenExchange: WCSessionDelegate {
                 return
             }
             sendContext()
-            receiveContext(token: token, heartbeatID: heartbeatID, state: state, sentAt: sentAt, distances: distances)
+            receiveContext(
+                token: token, heartbeatID: heartbeatID, state: state, sentAt: sentAt, distances: distances,
+                safePlaceArrival: safePlaceArrival)
         }
     }
 
@@ -306,9 +326,12 @@ extension TokenExchange: WCSessionDelegate {
         let distances = [
             applicationContext[Self.alertDistanceKey] as? Double, applicationContext[Self.eventAlertDistanceKey] as? Double,
         ]
+        let safePlaceArrival = applicationContext[Self.safePlaceArrivedAtKey] as? Double
         Task { @MainActor in
             peerIsBluetoothOnly = bluetoothOnly
-            receiveContext(token: token, heartbeatID: heartbeatID, state: state, sentAt: sentAt, distances: distances)
+            receiveContext(
+                token: token, heartbeatID: heartbeatID, state: state, sentAt: sentAt, distances: distances,
+                safePlaceArrival: safePlaceArrival)
         }
     }
 

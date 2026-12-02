@@ -1,3 +1,5 @@
+import Foundation
+
 /// The raw values are stored on the watch and sent to the phone. Don't rename them.
 public enum PTPState: String, Sendable, Equatable {
     case disarmed, armed, warning, alarm, lost
@@ -39,6 +41,13 @@ public struct PTPStateMachine: Sendable {
     /// out-of-range verdict pending. Only then may the end of an event disarm it (ADR-0007 decision 9).
     public var canEndEvent: Bool {
         state == .armed && !awaitingFirstSignal && overSince == nil
+    }
+
+    /// The phone has been inside a safe place since `arrival` (nil once it left), and that began after the event
+    /// started. The watch must also hear the phone with no out-of-range verdict (ADR-0019).
+    public func endsEventAtSafePlace(arrival: Date?, eventStart: Date?) -> Bool {
+        guard let arrival, let eventStart else { return false }
+        return arrival > eventStart && canEndEvent
     }
 
     private let config: DetectionConfig

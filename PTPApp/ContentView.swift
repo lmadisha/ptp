@@ -77,6 +77,10 @@ struct ContentView: View {
                 .disabled(!canAsk)
                 .accessibilityHint(canAsk ? "Asks your watch to arm for this long" : reason)
             }
+            Button("Event until home") { exchange.requestEvent(for: DetectionConfig.standard.eventUntilHomeLimit) }
+                .buttonStyle(.bordered)
+                .disabled(!canAsk)
+                .accessibilityHint(canAsk ? "Asks your watch to arm until you reach a safe place" : reason)
             if !canAsk || exchange.eventRequestFailed {
                 Text(reason).font(.footnote).multilineTextAlignment(.center)
             }
@@ -97,6 +101,7 @@ struct ContentView: View {
                 updateLiveActivity()
             }
             exchange.onIHaveIt = { [alarmHistory] in alarmHistory.iHaveIt(at: $0) }
+            placeWatcher.onSafePlaceArrival = { [exchange] in exchange.publishSafePlaceArrival(at: $0) }
             #if DEBUG
             // Simulator evidence only: feeds the debug argument's state into the log.
             alarmHistory.watchStateChanged(to: Self.watchState(exchange).flatMap(PTPState.init(rawValue:)))

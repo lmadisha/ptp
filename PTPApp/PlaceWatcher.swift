@@ -13,6 +13,13 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     private(set) var isLocating = false
     /// Why the last "Mark here" saved nothing, shown under the buttons.
     private(set) var markProblem: String?
+    /// Since when the phone has been inside a safe place, or nil once it left them all, for the watch to end an
+    /// Event (ADR-0019). Replayed when set, so an arrival from before, such as a background relaunch's, still goes.
+    var onSafePlaceArrival: ((Date?) -> Void)? {
+        didSet { onSafePlaceArrival?(safePlaceArrival) }
+    }
+    private var safePlaceArrival: Date?
+    private var insideSafePlaces: Set<String> = []
 
     private let manager = CLLocationManager()
     private let config = StoreConfig.standard
@@ -63,17 +70,29 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
             do {
                 for try await event in await monitor.events {
                     guard let self else { return }
-                    guard !isRemoving, event.identifier.hasPrefix("risky-"), event.state == .satisfied,
-                        let places = try? store?.places(),
-                        places.contains(where: { identifier(for: $0) == event.identifier }),
-                        SettingsView.isOn(SettingsView.promptRiskyPlacesKey)
+                    guard !isRemoving, let places = try? store?.places(),
+                        places.contains(where: { identifier(for: $0) == event.identifier })
                     else { continue }
-                    postRiskyPlacePrompt()
+                    if event.identifier.hasPrefix("safe-") {
+                        safePlaceChanged(event.identifier, inside: event.state == .satisfied, at: event.date)
+                    } else if event.state == .satisfied, SettingsView.isOn(SettingsView.promptRiskyPlacesKey) {
+                        postRiskyPlacePrompt()
+                    }
                 }
             } catch {
                 return
             }
         }
+    }
+
+    /// The arrival stands from entering the first safe place until leaving the last, so an old one can't end an
+    /// Event somewhere else later (ADR-0019).
+    private func safePlaceChanged(_ identifier: String, inside: Bool, at date: Date) {
+        let wasInside = !insideSafePlaces.isEmpty
+        if inside { insideSafePlaces.insert(identifier) } else { insideSafePlaces.remove(identifier) }
+        guard wasInside != !insideSafePlaces.isEmpty else { return }
+        safePlaceArrival = wasInside ? nil : date
+        onSafePlaceArrival?(safePlaceArrival)
     }
 
     func mark(_ kind: ChosenPlaceKind) {
@@ -90,6 +109,9 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
         guard !isLocating, !isRemoving, let store, (try? store.deleteAll()) != nil else { return }
         isRemoving = true
         refreshCounts()
+        insideSafePlaces = []
+        safePlaceArrival = nil
+        onSafePlaceArrival?(nil)
         Task { [weak self] in
             guard let self else { return }
             defer { isRemoving = false }

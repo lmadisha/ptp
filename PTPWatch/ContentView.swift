@@ -48,6 +48,7 @@ struct ContentView: View {
             }
             exchange.onHeartbeatID = { [heartbeat] in heartbeat.expect($0) }
             exchange.onAlertDistances = { [session] in session.storeAlertDistances(alert: $0, event: $1) }
+            exchange.onSafePlaceArrival = { [session] in session.safePlaceReached(at: $0) }
             session.onStateChange = { [exchange] in exchange.publishState($0) }
             session.onIHaveIt = { [exchange] in exchange.logIHaveIt(at: $0) }
             exchange.onArmEventRequest = { [session] in

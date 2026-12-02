@@ -29,6 +29,8 @@ public struct DetectionConfig: Sendable, Equatable {
     /// For this long after an event's end the watch first confirms the phone is still there before it disarms.
     /// Later than that it just disarms: the owner has long moved on, and the phone may rightly be elsewhere.
     public var eventEndGrace: Duration
+    /// "Until home" ends at a safe place (ADR-0019) or after this long, so protection never runs unbounded.
+    public var eventUntilHomeLimit: Duration
     public var warningDelay: Duration
     public var alarmDelay: Duration
     /// Gap between alarm haptics.
@@ -63,6 +65,7 @@ public struct DetectionConfig: Sendable, Equatable {
         ownerDistanceStep: 1,
         eventDurations: [.seconds(2 * 60 * 60), .seconds(4 * 60 * 60)],
         eventEndGrace: .seconds(15 * 60),
+        eventUntilHomeLimit: .seconds(12 * 60 * 60),
         warningDelay: .seconds(2),
         alarmDelay: .seconds(5),
         alarmRepeatInterval: .seconds(1),
