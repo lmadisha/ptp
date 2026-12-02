@@ -11,6 +11,7 @@ final class TokenExchange: NSObject {
     private nonisolated static let heartbeatIDKey = "heartbeatID"
     private nonisolated static let bluetoothOnlyKey = "bluetoothOnly"
     private nonisolated static let watchStateKey = "watchState"
+    private nonisolated static let watchStateSentAtKey = "watchStateSentAt"
     private nonisolated static let armEventKey = "armEventSeconds"
     private nonisolated static let iHaveItKey = "iHaveItAt"
     private nonisolated static let alertDistanceKey = "alertDistance"
@@ -39,6 +40,12 @@ final class TokenExchange: NSObject {
     }
     /// A callback, not SwiftUI observation, so it also runs while the phone is locked.
     var onWatchState: (@MainActor (PTPState?) -> Void)?
+    /// Phone only: every report newer than the last one. `live` is true for a message the watch just sent,
+    /// false for the stored application context, which may be old (ADR-0013).
+    var onWatchReport: (@MainActor (WatchReport, _ live: Bool) -> Void)?
+    private var lastReport: WatchReport?
+    /// The last report a live message carried, so the same Alarm sounds the siren once whichever transport is first.
+    private var lastLiveReport: WatchReport?
     /// Phone only: the owner tapped "I have it" on the watch at this time (ADR-0015).
     var onIHaveIt: (@MainActor (Date) -> Void)?
 
@@ -48,6 +55,7 @@ final class TokenExchange: NSObject {
     /// The other device can't range, so there will be no distance (ADR-0018). A label, never needed to alarm.
     private(set) var peerIsBluetoothOnly = false
     private var pendingState: String?
+    private var pendingStateSentAt: Double?
     private var pendingDistances: [Double]?
     private var lastPeerToken: Data?
     private var contextPublished = false
@@ -83,9 +91,16 @@ final class TokenExchange: NSObject {
     /// Fire-and-forget: nothing on the watch waits for the phone to hear this.
     func publishState(_ state: PTPState) {
         guard pendingState != state.rawValue else { return }
+        let sentAt = Date.now.timeIntervalSince1970
         pendingState = state.rawValue
+        pendingStateSentAt = sentAt
         contextPublished = false
         sendContext()
+        // Also live, so the phone can sound its siren (ADR-0013). Never queued: a late alarm is no use.
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isReachable else { return }
+        session.sendMessage(
+            [Self.watchStateKey: state.rawValue, Self.watchStateSentAtKey: sentAt], replyHandler: nil)
     }
 
     /// Queued, not a context: every tap reaches the phone's alarm log in order, also hours later (ADR-0015).
@@ -177,6 +192,7 @@ final class TokenExchange: NSObject {
         context[Self.heartbeatIDKey] = pendingHeartbeatID
         if pendingBluetoothOnly { context[Self.bluetoothOnlyKey] = true }
         context[Self.watchStateKey] = pendingState
+        context[Self.watchStateSentAtKey] = pendingStateSentAt
         context[Self.alertDistanceKey] = pendingDistances?[0]
         context[Self.eventAlertDistanceKey] = pendingDistances?[1]
         guard !context.isEmpty else { return }
@@ -198,8 +214,22 @@ final class TokenExchange: NSObject {
         }
     }
 
-    private func receiveContext(token: Data?, heartbeatID: Data?, state: String?, distances: [Double?] = []) {
-        if let state = state.flatMap(PTPState.init(rawValue:)) { watchState = state }
+    private func receiveState(_ state: String?, sentAt: Double?, live: Bool) {
+        guard let state = state.flatMap(PTPState.init(rawValue:)) else { return }
+        // A watch build from before ADR-0013 sends no stamp; its state counts as new.
+        let report = WatchReport(state: state, sentAt: sentAt.map(Date.init(timeIntervalSince1970:)) ?? .now)
+        // The context and the live message carry the same stamp. If the context came first, the live copy is
+        // still let through once, or the siren would never start for that Alarm.
+        let liveCopy = live && report == lastReport && report != lastLiveReport
+        guard report.isNewer(than: lastReport) || liveCopy else { return }
+        if live { lastLiveReport = report }
+        lastReport = report
+        watchState = state
+        onWatchReport?(report, live)
+    }
+
+    private func receiveContext(token: Data?, heartbeatID: Data?, state: String?, sentAt: Double?, distances: [Double?] = []) {
+        receiveState(state, sentAt: sentAt, live: false)
         if distances.count == 2, distances.contains(where: { $0 != nil }) { onAlertDistances?(distances[0], distances[1]) }
         guard token != nil || heartbeatID != nil else { return }
         sendContext()  // the peer exists now, so retry an unpublished context first
@@ -242,6 +272,7 @@ extension TokenExchange: WCSessionDelegate {
         let token = context[Self.tokenKey] as? Data
         let heartbeatID = context[Self.heartbeatIDKey] as? Data
         let state = context[Self.watchStateKey] as? String
+        let sentAt = context[Self.watchStateSentAtKey] as? Double
         let bluetoothOnly = context[Self.bluetoothOnlyKey] as? Bool ?? false
         let distances = [context[Self.alertDistanceKey] as? Double, context[Self.eventAlertDistanceKey] as? Double]
         Task { @MainActor in
@@ -252,7 +283,7 @@ extension TokenExchange: WCSessionDelegate {
                 return
             }
             sendContext()
-            receiveContext(token: token, heartbeatID: heartbeatID, state: state, distances: distances)
+            receiveContext(token: token, heartbeatID: heartbeatID, state: state, sentAt: sentAt, distances: distances)
         }
     }
 
@@ -270,13 +301,14 @@ extension TokenExchange: WCSessionDelegate {
         let token = applicationContext[Self.tokenKey] as? Data
         let heartbeatID = applicationContext[Self.heartbeatIDKey] as? Data
         let state = applicationContext[Self.watchStateKey] as? String
+        let sentAt = applicationContext[Self.watchStateSentAtKey] as? Double
         let bluetoothOnly = applicationContext[Self.bluetoothOnlyKey] as? Bool ?? false
         let distances = [
             applicationContext[Self.alertDistanceKey] as? Double, applicationContext[Self.eventAlertDistanceKey] as? Double,
         ]
         Task { @MainActor in
             peerIsBluetoothOnly = bluetoothOnly
-            receiveContext(token: token, heartbeatID: heartbeatID, state: state, distances: distances)
+            receiveContext(token: token, heartbeatID: heartbeatID, state: state, sentAt: sentAt, distances: distances)
         }
     }
 
@@ -291,6 +323,12 @@ extension TokenExchange: WCSessionDelegate {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? destination.setResourceValues(values)
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        let state = message[Self.watchStateKey] as? String
+        let sentAt = message[Self.watchStateSentAtKey] as? Double
+        Task { @MainActor in receiveState(state, sentAt: sentAt, live: true) }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
@@ -313,6 +351,7 @@ extension TokenExchange: WCSessionDelegate {
         Task { @MainActor in
             contextPublished = false
             watchState = nil  // a different watch may be paired next
+            lastReport = nil
             isReachable = false
             lastPeerToken = nil
             WCSession.default.activate()

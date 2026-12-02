@@ -42,6 +42,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - First-launch onboarding on the iPhone: watch pairing, then Bluetooth, Nearby Interaction, notifications and location, each asked after a page that gives the reason, up to 3 risky places, and a walk-away test alarm. Bluetooth and ranging start only once onboarding has run, and the risky-place monitor no longer makes iOS ask for location at launch (ADR-0017, #98).
 - "I have it" is logged for tuning: the watch queues each tap that ends a Warning or an Alarm, and the iPhone writes an `ihaveit` row to the alarm log (ADR-0015, #92).
 - Bluetooth-only mode: when the iPhone or watch has no UWB, or Nearby Interaction is refused, both apps say "Bluetooth only · less precise" and the watch shows signal strength instead of a distance. Detection is unchanged: signal strength already decides without a distance (ADR-0018, #100).
+- iPhone siren: a full-screen red alarm and a loud two-tone sound while the app is alive. It starts only on a live Alarm message from the watch younger than `DetectionConfig.sirenFreshness` (30 s), and stops with Face ID or the passcode, or when the watch leaves Alarm. Watch states are now stamped, so a late message can't overwrite a newer state (ADR-0013, #88).
 
 ### Changed
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).
