@@ -21,6 +21,7 @@ Scope: `AlarmLog.csv` in `PTPStore`, `AlarmLogExport` in `PTPApp/AlarmHistory.sw
 | `native` | Writing a temporary file and handing its URL to a share sheet. | `applied`: a `Transferable` with `.suggestedFileName`; `ShareLink` makes the file, and nothing lingers in tmp. |
 | `shrink` | Reading the log into the view on every render to build the share item. | `applied`: the export reads the log only when the owner shares. |
 | `yagni` | Bundling the reading logs into the same export. | `applied`: not built. They're in Files already; add when "Export diagnostics" needs one file. |
+
 ## 2026-11-26 · #96 settings screen
 
 Scope: `SettingsView`, `DetectionConfig.withOwnerDistances`, the distance sync in `TokenExchange`, `WatchSession.arm`.
@@ -31,6 +32,7 @@ Scope: `SettingsView`, `DetectionConfig.withOwnerDistances`, the distance sync i
 | `native` | App-group storage for settings (ADR-0002). | `applied`: the app's own `UserDefaults`; no extension reads them (ADR-0016). |
 | `shrink` | A wrapper type to pass the received context to the main actor. | `applied`: reverted. Two more values are extracted the way the others are; it also keeps the diff off #89's lines. |
 | `yagni` | Applying a new distance mid-session. | `applied`: not built. The watch reads the distances at arm, so the machine never changes threshold under a running verdict. |
+
 ## 2026-11-26 · #98 onboarding
 
 Scope: `PTPApp/OnboardingView.swift`, the onboarding hooks in `PTPApp/ContentView.swift`, and the pairing flags in `Shared/TokenExchange.swift`.
@@ -42,6 +44,7 @@ Scope: `PTPApp/OnboardingView.swift`, the onboarding hooks in `PTPApp/ContentVie
 | `reuse` | Risky-place marking during onboarding. | `applied`: calls `PlaceWatcher.mark(.risky)`; no second marking path. |
 | `yagni` | Considered saving the current page so a relaunch mid-onboarding resumes. | `wontfix`: eight short pages; starting over costs seconds, and iOS remembers answered prompts. |
 | `yagni` | Considered a simulated test alarm triggered from the phone. | `wontfix`: a real walk-away alarm tests the whole path and needs no new message (ADR-0017). |
+
 ## 2026-11-26 · #92 log "I have it"
 
 Scope: `iHaveIt()` in `PTPWatch/WatchSession.swift`, `logIHaveIt` and `didReceiveUserInfo` in `Shared/TokenExchange.swift`, `AlarmHistory`.
@@ -51,6 +54,7 @@ Scope: `iHaveIt()` in `PTPWatch/WatchSession.swift`, `logIHaveIt` and `didReceiv
 | `yagni` | A log-event type with a kind field, for words beyond `ihaveit`. | `applied`: not built. One key holding the time; add a kind when a second event needs the channel. |
 | `native` | Sending the tap in the application context or with `sendMessage`. | `applied`: `transferUserInfo`, the system's queue, delivers every tap in order without retry code. |
 | `shrink` | `AlarmHistory` wrote to the log in two places. | `applied`: one private `record(_:at:)`. |
+
 ## 2026-12-01 · #100 Bluetooth-only mode
 
 Scope: `Shared/Ranging.swift`, `Shared/TokenExchange.swift`, the labels in `PTPApp/ContentView.swift` and `PTPWatch/StateScreens.swift`.
@@ -89,6 +93,14 @@ Scope: whole repo, mainly `PTPWatchWidget/QuickArmWidget.swift` and the `onOpenU
 | `yagni` | An App Group so the complication shows the live state (Armed, Alarm). | `applied`: not built. The complication is a button; add the group when the face should show the state. |
 | `yagni` | A `ptp` URL scheme in the watch Info.plist. | `applied`: not added. Tested in the Simulator: the complication's link reaches the app without it. |
 | `native` | A separate arm path for the complication. | `applied`: reuses `restore()` then `arm(.normal)`, the same two calls as the new-area "Arm" action. |
+
+## 2026-11-25 · #85 siren vibration and flash
+
+Scope: the diff. Docs only: four lines under the 2.2 siren task in `IMPLEMENTATION_PLAN.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A separate plan task for flash and vibration. | `applied`: kept as a sub-bullet of the siren task; they share its trigger and its Face ID stop. |
 
 ## 2026-11-25 · #80 risky and safe places
 
@@ -271,6 +283,7 @@ Scope: whole repo, mainly `PTPCore/DistanceSample.swift`.
 | `yagni` | `DistanceSample` has no user yet. | `open`: the next two plan tasks (smoothing, `PTPStateMachine`) consume it. Delete it if they end up not needing it. |
 | `shrink` | `ReadingRow` and `DistanceSample` both carry a distance, a source and a time. | `open`: when `ReadingLog` is folded into "Export diagnostics", build the row from a sample instead of separate fields. |
 | `delete` | A separate source enum for samples. | `applied`: reused `ReadingSource` and moved it next to `DistanceSample`. |
+
 ## 2026-11-23 · #41 Gate 0 runbook
 
 Scope: whole repo. Docs only.
@@ -315,6 +328,7 @@ Scope: whole repo. Docs only.
 | Tag | Finding | Status |
 |---|---|---|
 | `delete` | The XcodeGen spec was kept outside the repo (#10), so a new agent couldn't regenerate the project. | `applied`: a copy is in `docs/HANDOVER.md`. `PTP.xcodeproj` stays the source of truth. |
+
 ## 2026-11-23 · #30 SQLite instead of SwiftData
 
 Scope: whole repo. Docs only: ADR-0005 plus one-line updates in the plan, architecture, privacy and ADR index.
@@ -322,6 +336,7 @@ Scope: whole repo. Docs only: ADR-0005 plus one-line updates in the plan, archit
 | Tag | Finding | Status |
 |---|---|---|
 | `native` | ADR-0005 uses the system `SQLite3` library rather than a third-party wrapper (for example GRDB). | `applied`: no new dependency. The thin wrapper gets written in Phase 1.3, when the first store needs it. |
+
 ## 2026-11-23 · #29 Live Activity
 
 Scope: whole repo, mainly `ActivityShared/`, `PTPApp/LiveActivityController.swift`, the widget bundle and `Ranging.setReading`.

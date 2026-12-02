@@ -119,6 +119,10 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 ### 2.2 Response
 - [ ] iPhone siren: full-screen alarm and full-volume audio while the app is alive; the owner stops it with Face ID.
   - Built (#88): on a live, fresh Alarm message from the watch (ADR-0013), checked in the Simulator. Full volume means full player volume, since apps can't raise the system volume. Not ticked until the owner's drill.
+  - Also vibrates and flashes, so a phone left behind is easier to find (#85). iOS limits:
+    - Audio plays in the background while the app is alive, even with the silent switch on. It can't force the volume up.
+    - Vibration in the background isn't guaranteed; pulse it with the siren as best effort.
+    - Torch and screen flash work only while PTP is in the foreground. The camera is unavailable in the background, and an app can't light a locked screen.
 - [ ] Mark as Lost hand-off: open Find Devices on the watch, with a fallback instruction to use icloud.com/find on another device.
   - Built (#90): watchOS lets no third-party app open Find Devices, so the Lost screen shows four numbered steps to Mark As Lost, then the icloud.com/find fallback (ADR-0014). Not ticked until the owner's drill times it against the 15 s Gate 2 target.
 - [ ] "I have it" stops the alarm and logs the event for tuning.

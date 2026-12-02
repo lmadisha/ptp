@@ -45,6 +45,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - iPhone siren: a full-screen red alarm and a loud two-tone sound while the app is alive. It starts only on a live Alarm message from the watch younger than `DetectionConfig.sirenFreshness` (30 s), and stops with Face ID or the passcode, or when the watch leaves Alarm. Watch states are now stamped, so a late message can't overwrite a newer state (ADR-0013, #88).
 
 ### Changed
+- The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).
 - Gate 0 is recorded as passed on the owner's device check, with the 4-hour battery figure and the trace files still unrecorded (`docs/IMPLEMENTATION_PLAN.md`, #54).
 - On-device stores (places, alarm log) will use SQLite through the system `SQLite3` library in a `PTPStore` package, not SwiftData (ADR-0005, #30).
 - The iPhone shows the watch's state (Disarmed, Armed, Warning, Alarm, Lost), sent over WatchConnectivity. The watch owns the state; the phone only mirrors it (ADR-0008, #59).
