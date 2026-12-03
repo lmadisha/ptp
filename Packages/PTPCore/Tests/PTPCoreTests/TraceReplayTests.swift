@@ -90,20 +90,23 @@ func replay(
         previous = state
     }
     var nextTick = config.tickInterval
-    func tick(through time: Duration) {
-        while nextTick <= time {
+    func tick(before time: Duration) {
+        while nextTick < time {
             record(machine.tick(at: nextTick), at: nextTick)
             nextTick += config.tickInterval
         }
     }
     for row in rows {
         let time = Duration.milliseconds(row.tMs)
-        tick(through: time)
+        // A sample that lands on a deadline is observed before that moment's tick, as the machine allows.
+        tick(before: time)
+        result.lastRow = time
+        // The watch logs a UWB reading without a distance but doesn't feed it to the machine (WatchSession).
+        guard row.source == .ble || row.distanceMeters != nil else { continue }
         let sample = DistanceSample(meters: row.distanceMeters, source: row.source, time: time, rssi: row.rssi)
         record(machine.observe(sample), at: time)
-        result.lastRow = time
     }
-    tick(through: result.lastRow + silence)
+    tick(before: result.lastRow + silence + .nanoseconds(1))
     return result
 }
 
@@ -173,6 +176,18 @@ private func csv(_ lines: [String]) -> String {
     let lines = stride(from: 0, through: 60_000, by: 1_000).map { "\($0),,ble,background,80,-78" }
     let rows = try #require(readTrace(csv(lines)))
     #expect(replay(rows) == ReplayResult(lastRow: .seconds(60)))
+}
+
+@Test func aSampleOnTheDeadlineKeepsTheWatchArmed() throws {
+    let rows = try #require(readTrace(csv(["0,,ble,background,80,-60", "3000,,ble,background,80,-60"])))
+    #expect(replay(rows).firstAlarm == nil)
+}
+
+@Test func uwbRowsWithoutADistanceAreNotASignal() throws {
+    // The watch logs these when ranging has no distance, but ignores them: the signal is lost at 3 s.
+    let lines = ["0,2.00,uwb,active,90,"] + stride(from: 1_000, through: 4_000, by: 1_000).map { "\($0),,uwb,active,90," }
+    let rows = try #require(readTrace(csv(lines)))
+    #expect(replay(rows).firstAlarm == .seconds(3))
 }
 
 @Test func aTraceWithABadLineDoesNotRead() {
