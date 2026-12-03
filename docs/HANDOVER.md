@@ -1,6 +1,6 @@
 # Handover
 
-For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every rule there still applies. This file adds what isn't written anywhere else: where things stand, what's next, and the practical gotchas. Last updated: 2026-12-03.
+For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every rule there still applies. This file adds what isn't written anywhere else: where things stand, what's next, and the practical gotchas. Last updated: 2026-12-03 (Phase 3 work, #142).
 
 ## Where things stand
 - **Gate 0** closed on 2026-12-03 by the owner's decision (#110). The 4-hour battery run and trace recordings moved into Gate 1.
@@ -18,6 +18,10 @@ For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every
   - Onboarding (#98).
   - Alarm log export (#94).
   - Bluetooth-only mode (#100).
+- **Phase 3** (store readiness, all merged into `develop` on 2026-12-03):
+  - Drafts to finalise after Gates 1 and 2 pass: tester guide (#124), App Store privacy answers (#125), App Review notes (#126), listing copy (#127).
+  - Privacy manifests for both apps (#132), app icon from the logo (#135), UI touch-up with a status hero and the logo red accent (#136; design concept from Google Stitch, reviewed against the HIG).
+  - Pricing: free with an optional tip jar (ADR-0020, #134) and a StoreKit test (`PTPAppTests`, #140).
 - **Open device follow-ups:** #57 (background watch operation) and #67 (signal-strength fallback) still await drills.
 - **Apple Developer portal:**
   - Registered on the owner's team: App Group `group.com.lmadisha.ptp`, and App IDs `com.lmadisha.ptp` and `com.lmadisha.ptp.LiveActivity` (both with App Groups linked), plus `com.lmadisha.ptp.watchkitapp`.
@@ -27,6 +31,8 @@ For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every
 1. **Gate 0 is closed** (2026-12-03, owner's decision, #110). Its unmeasured items, the 4-hour battery run and the trace recordings, moved into Gate 1.
 2. **Gate 1 is being tested** by the owner with [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md). Wait for the results sheet; don't guess. Log it with `/log-field-drill`, and cut traces from the logs with `scripts/cut_trace.py` (see TESTING §2). If the battery run (drill E) fails, follow the plan's fallback (Bluetooth heartbeat only) and re-plan.
 3. **Gate 2 runs alongside** with [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md): several of its drills ride along on Gate 1's 14 days. Log its sheet the same way, then tick the Phase 2 tasks that passed.
+4. **Owner items for Phase 3:** run `TipJarTests` with ⌘U in Xcode and confirm it passes; create the three tip products (`com.lmadisha.ptp.tip.small|medium|large`) in App Store Connect.
+5. **After both gates pass:** finalise the Phase 3 drafts, then open the `develop` → `main` promotion PR (the owner chose to wait for the gates).
 
 ## Device checks the owner still owes
 - [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md) covers detection, daily use, the 4-hour battery run and trace collection.
@@ -62,6 +68,8 @@ Checks still needed alongside the runbooks:
   - `graphify-out/` is gitignored and machine-local.
 
 ## Simulator notes
+- **StoreKit testing:** `xcodebuild test` from the command line does not load `.storekit` files on the iOS 26.3 and 26.5 Simulators (`SKTestSession … SKInternalErrorDomain Code=3`, Apple feedback FB22237318), so `TipJarTests` skips there. Run it with ⌘U in Xcode. Also, apps installed with `simctl` never use the scheme's StoreKit configuration, so the Support PTP section stays hidden in that case.
+- **Demo launch arguments (Debug only):** iPhone `-onboardingFinished YES -demoWatchState armed|alarm|…`; watch `-demoDistance 9` (Warning lasts a few seconds before Alarm, so capture it with a fast `simctl io … screenshot` loop) or `-demoRSSI 90`.
 - **Paired Simulators:** iPhone 17 Pro and Apple Watch Series 11 (46 mm) are paired with `xcrun simctl pair`.
   - WatchConnectivity works between them.
   - `bootstatus` can take up to 5 minutes.
@@ -177,10 +185,7 @@ schemes:
 ```
 
 ## Open audit items
-See `docs/audit-findings.md` (status `open`):
-- the spike status lines and `tokenStatus`, to replace with the Phase 1 screens;
-- `PTPCore.version`, to delete in Phase 1;
-- the `location` background mode, to remove if Phase 2 changes course.
+See `docs/audit-findings.md` (status `open`). The spike status lines, `tokenStatus` and `PTPCore.version` are gone (#122, #136). What remains depends on device logs or a later feature, for example the `location` background mode, to remove if Phase 2 changes course.
 
 ## Owner-only settings, not done
 - **Branch protection** for `main` and `develop`, requiring `CI / test`. For example:
