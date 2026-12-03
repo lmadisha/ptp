@@ -49,6 +49,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Gate 1 runbook (`docs/GATE1_RUNBOOK.md`): device drills and a results sheet for the three Gate 1 checks, plus the 4-hour battery run and trace recordings carried over from Gate 0. Gate 0 is closed in the plan (#110).
 - Trace replay: `TraceReplayTests` runs each fixture in `Packages/PTPCore/Tests/Fixtures/` through `PTPStateMachine` as the watch drives it and checks its expected outcome; a fixture without an expectation fails. `scripts/cut_trace.py` cuts one drill out of a watch log into a fixture with time counted from arming. No fixtures yet: they come from the Gate 1 logs (#112).
 - Gate 2 runbook (`docs/GATE2_RUNBOOK.md`): drills for the four Gate 2 checks and one for each Phase 2 task, with a results sheet and which drills fit around Gate 1. It replaces the Phase 2 per-PR notes in HANDOVER (#114).
+- Draft App Store Connect privacy answers, permission strings, and privacy manifest follow-up (`docs/APP_STORE_PRIVACY.md`, #125).
 
 ### Changed
 - Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).
