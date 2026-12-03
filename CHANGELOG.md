@@ -52,13 +52,16 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ### Changed
 - Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).
+- Refreshed the handover with Gate 0 closure, Phase 1 and 2 status, and links to the device runbooks. Updated resolved audit findings (#118).
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).
 - Gate 0 is recorded as passed on the owner's device check, with the 4-hour battery figure and the trace files still unrecorded (`docs/IMPLEMENTATION_PLAN.md`, #54).
 - On-device stores (places, alarm log) will use SQLite through the system `SQLite3` library in a `PTPStore` package, not SwiftData (ADR-0005, #30).
 - The iPhone shows the watch's state (Disarmed, Armed, Warning, Alarm, Lost), sent over WatchConnectivity. The watch owns the state; the phone only mirrors it (ADR-0008, #59).
 - The Live Activity shows the watch's state above the ranging status and distance, and turns red while the watch reports an Alarm (#61).
+- The alarm log, learned places and chosen places share the version-1 database setup in `PTPStore` (#120).
 
 ### Fixed
+- iPhone alarm log entries use the watch's state timestamp, with receipt time for older watch builds that send no timestamp (#116).
 - The iPhone starts its watch link at launch, not when its screen first shows. A background relaunch for a region event now publishes a safe-place arrival, so an "until home" Event can end then, and a live Alarm that wakes the app reaches the siren and the alarm log. Device drill pending (#108).
 - A Nearby Interaction session that ends, and a heartbeat connection to a phone that isn't serving the heartbeat, are retried after `linkRestartDelay` (2 s) instead of at once, so a link that keeps failing can't spin until the system stops the app (#57).
 - Watch: the keep-alive restarts when it ends, a suspension counts as link start-up instead of signal loss, and Alarm and Lost survive an app restart (ADR-0007 decisions 7 and 8, #51).

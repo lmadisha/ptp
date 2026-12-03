@@ -1,3 +1,5 @@
+import Foundation
+
 /// Retention and place learning settings for the on-device stores (ADR-0005).
 public struct StoreConfig: Sendable, Equatable {
     /// Alarm events older than this are deleted.
@@ -20,4 +22,9 @@ public struct StoreConfig: Sendable, Equatable {
     public var chosenPlaceMaxUncertainty: Double = 100
 
     public static let standard = StoreConfig(alarmLogRetention: .seconds(30 * 24 * 60 * 60))
+}
+
+func seconds(_ duration: Duration) -> TimeInterval {
+    let components = duration.components
+    return TimeInterval(components.seconds) + TimeInterval(components.attoseconds) / 1e18
 }

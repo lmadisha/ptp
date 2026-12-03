@@ -17,23 +17,14 @@ public final class PlaceStore {
     public init(path: String, config: StoreConfig = .standard, now: Date) throws {
         database = try Database(path: path)
         self.config = config
-        retention = Self.seconds(config.placeRetention)
-        learningPeriod = Self.seconds(config.placeLearningPeriod)
+        retention = seconds(config.placeRetention)
+        learningPeriod = seconds(config.placeLearningPeriod)
 
-        switch try database.run("PRAGMA user_version") {
-        case [[.real(0)]]:
-            // Opening again is safe if the first open stopped before writing the version.
-            try database.run(
-                """
+        try database.migrate(
+            toVersion1: """
                 CREATE TABLE IF NOT EXISTS place_visit
                 (id INTEGER PRIMARY KEY, area TEXT NOT NULL, visited_day REAL NOT NULL, UNIQUE (area, visited_day))
                 """)
-            try database.run("PRAGMA user_version = 1")
-        case [[.real(1)]]:
-            break
-        default:
-            throw StoreError(message: "the database was written by a newer version of PTP")
-        }
         try deleteExpired(now: now)
     }
 
@@ -82,10 +73,6 @@ public final class PlaceStore {
 
     public func deleteAll() throws {
         try database.run("DELETE FROM place_visit")
-    }
-
-    private static func seconds(_ duration: Duration) -> TimeInterval {
-        TimeInterval(duration.components.seconds) + TimeInterval(duration.components.attoseconds) / 1e18
     }
 
     private func deleteExpired(now: Date) throws {
