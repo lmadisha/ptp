@@ -1,6 +1,6 @@
 # Privacy
 
-**Summary:** PTP has no servers. Everything it stores stays on your iPhone and Apple Watch, and nothing is sent to us or anyone else.
+**Summary:** PTP has no servers. Everything it stores stays on your iPhone and Apple Watch, and nothing is sent to us or anyone else. Optional tips are processed by Apple through StoreKit.
 
 Both apps ship a privacy manifest declaring no tracking, no collected data and UserDefaults reason `CA92.1`.
 
@@ -36,6 +36,9 @@ Both apps ship a privacy manifest declaring no tracking, no collected data and U
 - Nothing is shared automatically.
 - **Export diagnostics** saves a file on your phone. It goes to the developer only if you choose to send it.
 - **Export alarm log** (iPhone) opens the share sheet with `ptp-alarm-log.csv`: the alarm history's times (UTC) and words, nothing else. PTP sends it nowhere; where it goes is your choice in the share sheet. A copy you save or send is outside PTP's 30-day deletion.
+
+## Optional tips
+Apple processes tips through StoreKit. PTP stores no purchases, receipts or tip state and sends no purchase information to the developer. The developer sees aggregate sales in App Store Connect.
 
 ## Your control
 - Delete all learned places with "Delete learned places" on the iPhone (Settings › Places once settings exist).

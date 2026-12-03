@@ -1,4 +1,5 @@
 import PTPCore
+import StoreKit
 import SwiftUI
 
 /// The owner's settings, kept in the iPhone's UserDefaults. The alert distances also go to the watch, which uses
@@ -14,6 +15,7 @@ struct SettingsView: View {
     let exchange: TokenExchange
     let visitLearner: VisitLearner
     let placeWatcher: PlaceWatcher
+    @State private var tipJar = TipJar()
     @AppStorage(alertDistanceKey) private var alertDistance = Double(config.alertDistance)
     @AppStorage(eventAlertDistanceKey) private var eventAlertDistance = Double(config.eventAlertDistance)
     @AppStorage(promptNewAreasKey) private var promptNewAreas = true
@@ -77,8 +79,30 @@ struct SettingsView: View {
             } footer: {
                 if let problem = placeWatcher.markProblem { Text(problem) }
             }
+
+            if !tipJar.products.isEmpty {
+                Section {
+                    ForEach(tipJar.products) { product in
+                        Button {
+                            Task { await tipJar.buy(product) }
+                        } label: {
+                            LabeledContent(product.displayName, value: product.displayPrice)
+                        }
+                        .disabled(tipJar.isPurchasing)
+                    }
+                } header: {
+                    Text("Support PTP")
+                } footer: {
+                    if tipJar.thanked {
+                        Text("Thank you for supporting PTP.")
+                    } else {
+                        Text("PTP is free. A tip is optional and unlocks nothing.")
+                    }
+                }
+            }
         }
         .navigationTitle("Settings")
+        .task { await tipJar.load() }
         .onChange(of: [alertDistance, eventAlertDistance]) { Self.publishAlertDistances(to: exchange) }
     }
 

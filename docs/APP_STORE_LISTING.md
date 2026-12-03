@@ -28,7 +28,7 @@ alarm,proximity,distance,range,uwb,siren,loss,warning,event,haptic,wireless,stol
 Arm PTP when you head out. If your iPhone goes out of range, your Apple Watch is designed to warn you and guide you to Mark as Lost.
 ```
 
-## Description (1744/4000 characters)
+## Description (1828/4000 characters)
 
 ```text
 Arm PTP on your Apple Watch when you head out. Choose a two-hour, four-hour or until-home Event, or arm manually. While armed and running, the watch is designed to warn you when your iPhone goes out of range and raise an alarm if it stays away. If the link drops, the watch can raise its own alarm without waiting for a message from your iPhone.
@@ -44,6 +44,8 @@ Everything PTP stores stays on your iPhone and Apple Watch. PTP has no servers a
 Requires an iPhone with iOS 18.4 or later and a paired Apple Watch with watchOS 11 or later. Precise distance requires ultra wideband (UWB) on both devices and Nearby Interaction permission. If either device lacks UWB or you decline that permission, PTP uses Bluetooth-only mode. It judges range by signal strength, which is less precise than measuring distance.
 
 Watch alert timing, false alarms and Bluetooth-only behaviour are pending device testing.
+
+PTP is free. Optional tips in Settings support its development and unlock nothing.
 ```
 
 ## Screenshot storyboard
