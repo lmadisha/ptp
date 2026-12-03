@@ -3,6 +3,15 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #144 release review: export compliance and privacy link
+
+Scope: `PTPApp/Info.plist`, `PTPWatch/Info.plist`, `PTPApp/SettingsView.swift`, plus the pre-submission release review.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `native` | A plain SwiftUI `Link` opens the policy in Safari; no in-app web view needed. | `applied` |
+| `delete` | Test-build reading logs and the Diagnostics workout experiment still ship (ADR-0006). | `open`: remove after Gates 1 and 2, which still use them. |
+
 ## 2026-12-03 · #142 handover refresh
 
 Scope: `docs/HANDOVER.md`.

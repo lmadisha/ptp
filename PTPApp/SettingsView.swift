@@ -34,6 +34,9 @@ struct SettingsView: View {
             event: defaults.object(forKey: eventAlertDistanceKey) as? Double ?? Double(config.eventAlertDistance))
     }
 
+    /// Opens in Safari; PTP itself makes no network call (hard rule 1).
+    static let privacyPolicy = URL(string: "https://github.com/lmadisha/ptp/blob/main/docs/PRIVACY.md")!
+
     var body: some View {
         Form {
             Section {
@@ -99,6 +102,10 @@ struct SettingsView: View {
                         Text("PTP is free. A tip is optional and unlocks nothing.")
                     }
                 }
+            }
+
+            Section {
+                Link("Privacy policy", destination: Self.privacyPolicy)
             }
         }
         .navigationTitle("Settings")

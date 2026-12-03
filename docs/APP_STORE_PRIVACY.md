@@ -44,7 +44,7 @@ The table lists the strings in the app plists and the `INFOPLIST_KEY_` build set
 | `NSHealthShareUsageDescription` | Apple Watch | PTP starts a workout session only to keep the watch app running while armed. It doesn't read or save health data. |
 | `NSHealthUpdateUsageDescription` | Apple Watch | PTP starts a workout session only to keep the watch app running while armed. It doesn't read or save health data. |
 
-App Review Guideline 5.1.1 requires an accessible privacy policy link in App Store Connect and in the app, and clear purpose strings. Use the stored-data, sharing, and deletion details in `PRIVACY.md` when reviewing the policy. Check that the location strings also explain the use of marked places before submission. [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/#privacy) · [Privacy](PRIVACY.md) · [ADR-0012](adr/0012-risky-and-safe-places.md)
+App Review Guideline 5.1.1 requires an accessible privacy policy link in App Store Connect and in the app, and clear purpose strings. Settings links to [PRIVACY.md on `main`](https://github.com/lmadisha/ptp/blob/main/docs/PRIVACY.md) (#144); use the same URL in App Store Connect, and promote `develop` to `main` before submission so it shows the current policy. Use the stored-data, sharing, and deletion details in `PRIVACY.md` when reviewing the policy. Check that the location strings also explain the use of marked places before submission. [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/#privacy) · [Privacy](PRIVACY.md) · [ADR-0012](adr/0012-risky-and-safe-places.md)
 
 ## Privacy manifest follow-up
 
