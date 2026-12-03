@@ -1,28 +1,24 @@
 # Handover
 
-For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every rule there still applies. This file adds what isn't written anywhere else: where things stand, what's next, and the practical gotchas. Last updated: 2026-11-23.
+For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every rule there still applies. This file adds what isn't written anywhere else: where things stand, what's next, and the practical gotchas. Last updated: 2026-12-03.
 
 ## Where things stand
-- **Phase 0, task 0.1 (repo and project setup):** all six tasks are done and merged.
-  - the Xcode project with three targets;
-  - the `PTPCore` package;
-  - the App Group `group.com.lmadisha.ptp`;
-  - Info.plist keys (Nearby Interaction, `audio` and `location` background modes, Live Activities);
-  - CI (`.github/workflows/ci.yml`);
-  - minimum versions (iOS 18.4, watchOS 11).
-- **Phase 0, task 0.2 (distance spike):**
-
-  | Task | State |
-  |---|---|
-  | Token exchange over WatchConnectivity (#25, PR #26) | Merged, ticked |
-  | NISession on both devices with live distance (#27, PR #28) | Merged. **Not ticked**: needs a device check |
-  | Live Activity keeps iPhone ranging (#29, PR #34) | Merged. **Not ticked**: needs a device check |
-  | Watch keep-alive: extended runtime + workout session (#35, PR #36) | Merged (spike buttons on the watch). **Not ticked**: device timing needed |
-  | Bluetooth heartbeat as a second signal (#37, PR #38) | Merged (the watch reads, the phone answers). **Not ticked**: device check needed |
-- **Phase 0, task 0.3 (measurement):**
-  - CSV reading log (#39): implemented on `feat/39-reading-log`. Files are `ptp-<phone|watch>-<unix seconds>.diagnostics.csv` in each app's Documents folder; the phone's show in the Files app, and the watch sends its file with "Send logs to phone". Device check needed.
-  - The 4-hour sessions and the trace recordings need the owner.
-- **Storage decision:** ADR-0005 (merged in PR #31) switches on-device stores to SQLite in a `Packages/PTPStore` package. It's **Proposed**, so the owner must accept it.
+- **Gate 0** closed on 2026-12-03 by the owner's decision (#110). The 4-hour battery run and trace recordings moved into Gate 1.
+- **Phase 1** code is built. Task 1.1 trace replay is built (#112) and stays unticked until the Gate 1 logs are added as fixtures.
+- **Phase 2** tasks are built and stay unticked until the owner's drills in [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md):
+  - Event mode (#104, building on #69 and #73).
+  - Visit learning (#76).
+  - New-area prompt and the 14-day learning period (#78, #106).
+  - Risky and safe places (#80).
+  - Quick-arm complication (#83).
+  - iPhone siren (#88).
+  - Mark as Lost hand-off (#90).
+  - "I have it" logging (#92).
+  - Settings and the iPhone siren toggle (#96, #102).
+  - Onboarding (#98).
+  - Alarm log export (#94).
+  - Bluetooth-only mode (#100).
+- **Open device follow-ups:** #57 (background watch operation) and #67 (signal-strength fallback) still await drills.
 - **Apple Developer portal:**
   - Registered on the owner's team: App Group `group.com.lmadisha.ptp`, and App IDs `com.lmadisha.ptp` and `com.lmadisha.ptp.LiveActivity` (both with App Groups linked), plus `com.lmadisha.ptp.watchkitapp`.
   - The team ID is deliberately **not** committed, because the repo is public. The owner sets the team in Xcode for device builds.
@@ -33,37 +29,27 @@ For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every
 3. **Gate 2 runs alongside** with [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md): several of its drills ride along on Gate 1's 14 days. Log its sheet the same way, then tick the Phase 2 tasks that passed.
 
 ## Device checks the owner still owes
-Phase 2's drills (#69 to #108) are now one ordered runbook with a results sheet: [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md). The checks below are the older Phase 0 and 1 ones.
+- [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md) covers detection, daily use, the 4-hour battery run and trace collection.
+- [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md) covers the Phase 2 drills and results sheet.
+- [GATE0_RUNBOOK.md](GATE0_RUNBOOK.md) records the original spike checks.
 
-The full steps, in order, are in [GATE0_RUNBOOK.md](GATE0_RUNBOOK.md). In short:
-- **#25 and #27:** install both apps with the team set. Both screens should show "Peer token received", then "Ranging" with a distance that changes as you walk apart. Note the largest distance before "Peer out of range".
-- **#29:** lock the phone while ranging. The Lock Screen distance should keep updating. Time how long it keeps going.
-- **#35:** on the watch, try "Keep alive: runtime", then "Keep alive: workout", each with the wrist down. Note how long each keeps running.
-- **#37:** the watch shows "Last beat" at about 1 s with the phone locked; it grows when the phone is out of range.
-- **#39:** run both apps for a few minutes, lock the phone, walk away and back. In Files › On My iPhone › PTP the phone's CSV has rows through the locked period. Tap "Send logs to phone" on the watch; its CSV appears in the same folder (a transfer can take a minute).
-- **#49:** on the watch, tap Arm with the phone app running nearby: it stays "Armed". Note how many seconds pass before a distance replaces "No distance reading"; that is the link start-up time, which `linkStartupDelay` (10 s) must cover. Switch the phone to airplane mode (or force-quit the phone app): the watch shows "Alarm" about 3 s later. Tap "I have it", then force-quit the watch app and reopen it: it comes back "Armed" and should stay there once the link is back. Repeat with the wrist down to see whether the alarm still arrives.
-- **#50:** the old watch readings and buttons (#35, #37, #39) are now under Disarmed › Diagnostics. Arm, then walk away from the phone: past 8 m the bar fills, and 2 s later the screen turns amber with one tap on the wrist and a countdown from 5. "I have it" returns to Armed. Let a countdown run out: the screen turns red and the wrist taps about once a second until you tap "I have it", "Mark as Lost" or Disarm. Check that you feel and hear it with the wrist down, and with the watch in silent mode.
-- **#51:** (a) Arm, then lower the wrist for longer than the keep-alive lasts (about 1 h for the runtime session) with the phone nearby. Raise the wrist and open PTP if the watch face shows instead. The watch should be Armed, not Alarm. Note whether it says "Not protected", whether you felt a tap when the keep-alive ended, and whether opening the app clears the line: a restart from the background is expected to fail, so this drill decides whether the runtime session is enough. (b) Arm, lower the wrist until the app is suspended, switch the phone to airplane mode, then raise the wrist: Alarm within about 10 s. (c) Raise an Alarm, force-quit the watch app and reopen it: still Alarm, haptic repeating. (d) Mark as Lost, force-quit and reopen: still the Lost screen.
-- **#57:** the owner reported the watch app stopping after a few minutes and not running in the background. The cause is not confirmed (no device log). After this fix: tap Arm on the watch with the phone app open, lower the wrist for 15 minutes, keep the phone within 2 m. Raise the wrist and open PTP if the watch face shows. The screen can't tell you whether the app was restarted, because a restarted app re-arms itself. Instead tap Disarm, then Diagnostics › "Send logs to phone", and count the `ptp-watch-….diagnostics.csv` files in Files › On My iPhone › PTP: each launch starts a new file, so more than one file for the 15 minutes means the app was restarted, and the file names give the times. Also note the keep-alive line and "Last beat" on Diagnostics. If it stops again, connect the iPhone to the Mac and wait a few minutes so the watch logs sync.
-- **#59:** with both apps open, the iPhone shows "Watch: Disarmed". Tap Arm on the watch: the phone line changes to "Watch: Armed" (it can take a few seconds). Raise an Alarm by walking away past 8 m and letting the Warning run out (airplane mode on the phone won't do here, because it also cuts the link): the phone shows "Watch: Alarm". Repeat the Alarm with the wrist down and the phone app in the background, then open the phone app: does it show Alarm, and how late? Note how long each change takes to appear, and what the phone shows after the watch app is force-quit (it is expected to keep the last state).
-- **#61:** with the phone locked, the Lock Screen activity reads "PTP · Disarmed". Arm on the watch: it reads "PTP · Armed". Raise an Alarm (walk away past 8 m): it turns red and reads "PTP · Alarm". Tap "I have it" on the watch: it goes back to black. Note how long each change takes with the phone locked, and whether red ever stays after the watch has left Alarm.
-- **#65:** the phone shows "Alarm log: N events". Raise an Alarm on the watch with the phone app open: N goes up by one. Tap "I have it": N goes up by one more. Force-quit and reopen the phone app during an Alarm: N must not go up again. Repeat with the phone locked in a pocket, then open the app: were both entries written?
-- **#67 (do these first; they set the thresholds):** install the build, open Disarmed › Diagnostics on the watch and check "Signal: … dBm" shows a number with the phone app open. Then, for each drill, tap Arm, press the Digital Crown so PTP is off screen, and note the clock time you start and stop:
-  1. **Pocket:** phone in a trouser pocket, walk around and sit, 3 minutes. Expected: no tap on the wrist. Note any.
-  2. **Bag:** phone in a bag on your shoulder, 3 minutes. Expected: none.
-  3. **Walk away:** phone on a table, walk 20 m in a straight line, wait 20 s, walk back. Twice. Expected: a tap (Warning), then repeated taps (Alarm). Note how far you were.
-  4. **Other room:** phone on a table, go behind a wall for 1 minute. Expected: taps.
-  5. **Airplane mode:** PTP off screen, switch the phone to airplane mode. Expected: taps within a few seconds. Nothing until you reopen PTP means the app is not alive in the background (#57).
-  6. **Wrist down:** arm, do not press the crown, lower the wrist, walk away. Does it alarm?
-  7. **Warning, then off screen:** with PTP on screen walk to about 9 m until the Warning shows, then press the crown and keep walking. The Alarm must still come.
-  8. **Pocket after "I have it":** if drill 1 or 2 alarmed, tap "I have it" and keep the phone where it was for 2 minutes. Expected: no second alarm.
-  Afterwards open PTP, Disarm, Diagnostics › "Send logs to phone", and copy the `ptp-watch-…` files from Files › On My iPhone › PTP to the Mac. They are raw logs: do not commit them.
+Checks still needed alongside the runbooks:
+
+- **#49:** After a link-loss Alarm, tap "I have it", force-quit and reopen the watch app, and verify it restores normal Armed mode and stays armed once the link returns. Repeat the link-loss check with the wrist lowered.
+- **#50:** Verify the repeating Alarm haptic and sound with the wrist lowered and with the watch in silent mode.
+- **#51:** With the phone nearby, leave the wrist down past the keep-alive limit. Check for the "Not protected" line and a tap when protection stops, then verify reopening clears the line and leaves the watch Armed. Repeat with airplane mode switched on after suspension and check for Alarm within about 10 s of raising the wrist. Force-quit and reopen in Alarm and in Lost to verify each state survives and the Alarm haptic resumes.
+- **#57:** Keep the phone within 2 m for 15 minutes with the watch armed and wrist lowered. Note the keep-alive line and "Last beat" in Diagnostics. Send the watch CSV and check for continuous heartbeat rows in one file. If it stops again, connect the iPhone to the Mac so the watch logs sync.
+- **#59:** Time the iPhone's "Watch:" state as it changes from Disarmed to Armed to Alarm. Repeat the Alarm with the wrist lowered and the phone app in the background. Check the phone's last reported state after force-quitting the watch app.
+- **#61:** With the phone locked, verify the Live Activity shows Disarmed, Armed, then red on Alarm. Tap "I have it" and check that the red clears. Record how long each change takes.
+- **#65:** Check that an Alarm adds one entry, and that reopening the phone app during the same Alarm adds no duplicate. Repeat with the phone locked in a pocket and confirm the Alarm and return to Armed are logged.
+- **#67:** With PTP off screen, keep the phone in a shoulder bag for 3 minutes and check for no alert, then try 1 minute behind a wall and check for an alert. For the 20 m walk-away, wait 20 s and repeat. Also try a walk-away with the wrist lowered without pressing the crown, and press the crown during an on-screen Warning to check that Alarm still follows. If a pocket or bag drill alarms, tap "I have it" and check for no repeat over 2 minutes with the phone still there. Collect the watch logs as in Gate 1.
 
 ## Workflow as actually run (see AGENTS.md for the rules)
 - **Roles:** Claude Opus plans and reviews; **Codex GPT-6.2 Sol implements** (the owner's choice); Claude Haiku captures Simulator evidence.
 - **Codex CLI:** it ships inside the ChatGPT app, already signed in:
   `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex exec -m gpt-6.2-sol -c model_reasoning_effort=medium -s workspace-write [--add-dir <spec dir>] -C <repo> -o <last-msg file> "<prompt>"`
   - Tell it: don't commit, push or switch branches.
+  - Run it with `< /dev/null`. With stdin open (as in a background shell) it prints "Reading additional input from stdin..." and waits forever.
   - **Its sandbox can't run `xcodebuild` or `swift build`**, because Xcode can't write its caches. The reviewer runs every build.
 - **Codex cloud review** (the `chatgpt-codex-connector` bot) runs automatically **only when a PR is opened**.
   - After each push, comment `@codex review`.
@@ -199,4 +185,4 @@ See `docs/audit-findings.md` (status `open`):
 ## Owner-only settings, not done
 - **Branch protection** for `main` and `develop`, requiring `CI / test`. For example:
   `gh api -X PUT repos/lmadisha/ptp/branches/develop/protection -F required_status_checks[strict]=true -f 'required_status_checks[contexts][]=test' -F enforce_admins=false -F required_pull_request_reviews=null -F restrictions=null`
-- **Accepting ADR-0004 and ADR-0005.**
+- **Accepting ADR-0004.** ADR-0005 was accepted on 2026-11-24.
