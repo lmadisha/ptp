@@ -12,6 +12,44 @@ Scope: the diff (`PTPApp/ContentView.swift`, `PTPWatch/StateScreens.swift`, acce
 | `native` | A colour/token file or custom fonts from the Stitch design system. | `applied`: one asset-catalog AccentColor per app plus system colours and SF fonts; no token layer. |
 | `yagni` | Stitch's tab bar (Monitor/Events/Settings). | `applied`: dropped; there is no Events screen to tab to. |
 
+## 2026-12-03 · #135 app icon
+
+Scope: the two `AppIcon.appiconset` folders and `docs/assets/README.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `native` | Per-size icon PNGs or a build-time render script. | `applied`: one 1024 px universal image per target; Xcode makes the sizes. The render steps live in `docs/assets/README.md`. |
+
+## 2026-12-03 · #132 privacy manifest
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Manifests for the two extensions and the packages. | `applied`: not added; none uses a required-reason API (grep checked). |
+
+## 2026-12-03 · #127 App Store listing
+
+Scope: draft listing copy and screenshot storyboard.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate documents for store metadata and screenshot capture. | `applied`: kept the copy, storyboard and gate references in one draft. |
+
+## 2026-12-03 · #126 App Review notes
+
+Scope: `docs/APP_REVIEW_NOTES.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate documents for the reviewer and the owner would duplicate the device setup and alarm flow. | `applied`: one document holds a copyable review block and the shot list. |
+
+## 2026-12-03 · #125 App Store privacy answers
+
+Scope: docs only (`docs/APP_STORE_PRIVACY.md`).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate privacy summaries for reviewers and testers would repeat the existing data inventory. | `applied`: one questionnaire draft links to `docs/PRIVACY.md`. |
+
 ## 2026-12-03 · #124 tester guide
 
 Scope: the one-page TestFlight tester guide.

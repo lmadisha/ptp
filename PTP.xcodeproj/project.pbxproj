@@ -10,6 +10,7 @@
 		1188B7A7CB703AA845D84D42 /* Heartbeat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0C732F363A5835C547BFB /* Heartbeat.swift */; };
 		1188B7A7CB703AA845D84D43 /* ReadingLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0C732F363A5835C547BFC /* ReadingLog.swift */; };
 		15C196EF32ADCB201CE971F2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4FF939DE52093130D66282A0 /* Assets.xcassets */; };
+		403D49B097FA4B39A6011DBD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7E2A65C03C2543DBA06BD0A9 /* PrivacyInfo.xcprivacy */; };
 		1CE6F7745BCD829F06F5D113 /* KeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E91A60E8376CDA1E61000D /* KeepAlive.swift */; };
 		F65947E62B7A4F87BB60D17F /* WatchSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B43F032093F4ECD91A48C0A /* WatchSession.swift */; };
 		D7E42278AF40C56AE0155502 /* NewAreaPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E42278AF40C56AE0155503 /* NewAreaPrompt.swift */; };
@@ -18,6 +19,7 @@
 		350DE470EA194A98E6104FEA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEE1254E228F5E03BB309A86 /* ContentView.swift */; };
 		406898674957C5F469A15939 /* PTPLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9C16D94875D63FC71B21C4C2 /* PTPLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		49B1C5F83A584F1CEC99D55D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FDDF95AB4B898308373648ED /* Assets.xcassets */; };
+		28B32825F20B4095A352C0F2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B0C0FAC9BD3D405AB6C44E26 /* PrivacyInfo.xcprivacy */; };
 		4C431BDC4EA5A020E09DE1F0 /* TokenExchange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F532A2D9DD67A01321558C6 /* TokenExchange.swift */; };
 		4F225B0952B62C14F3E020D9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 614F760EA90091ACA23A0C6A /* ContentView.swift */; };
 		52127AC36FBF895C95C89CBB /* PTPWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1327A94653C126A8DEC47CB8 /* PTPWatchApp.swift */; };
@@ -113,6 +115,7 @@
 		4765CC314E6EBAD6A0D65130 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4F532A2D9DD67A01321558C6 /* TokenExchange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenExchange.swift; sourceTree = "<group>"; };
 		4FF939DE52093130D66282A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7E2A65C03C2543DBA06BD0A9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5F38234BE3163BD8FB020977 /* PTPLiveActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PTPLiveActivity.entitlements; sourceTree = "<group>"; };
 		614F760EA90091ACA23A0C6A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6ECD754A7CB5F75C34EFFC11 /* PTPCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PTPCore; path = Packages/PTPCore; sourceTree = SOURCE_ROOT; };
@@ -145,6 +148,7 @@
 		F0A4AF4C1CDC23382F25EA7A /* HeartbeatSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartbeatSender.swift; sourceTree = "<group>"; };
 		F727274378F79784E341B380 /* HeartbeatReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartbeatReceiver.swift; sourceTree = "<group>"; };
 		FDDF95AB4B898308373648ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B0C0FAC9BD3D405AB6C44E26 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1895625FF2C38FF95114130B /* QuickArmWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickArmWidget.swift; sourceTree = "<group>"; };
 		45157CD7CF84C5BE7D50BFE4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AFCD32751D9C836104BA9A5E /* PTPWatchWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PTPWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -188,6 +192,7 @@
 				EEE1254E228F5E03BB309A86 /* ContentView.swift */,
 				F727274378F79784E341B380 /* HeartbeatReceiver.swift */,
 				D3B8946706855FBA2066EC81 /* Info.plist */,
+				7E2A65C03C2543DBA06BD0A9 /* PrivacyInfo.xcprivacy */,
 				B5E91A60E8376CDA1E61000D /* KeepAlive.swift */,
 				0B43F032093F4ECD91A48C0A /* WatchSession.swift */,
 				D7E42278AF40C56AE0155503 /* NewAreaPrompt.swift */,
@@ -217,6 +222,7 @@
 				614F760EA90091ACA23A0C6A /* ContentView.swift */,
 				F0A4AF4C1CDC23382F25EA7A /* HeartbeatSender.swift */,
 				A301009B857214162AAF4542 /* Info.plist */,
+				B0C0FAC9BD3D405AB6C44E26 /* PrivacyInfo.xcprivacy */,
 				879A82DC70CBBE82E466B936 /* LiveActivityController.swift */,
 				879A82DC70CBBE82E466B937 /* AlarmHistory.swift */,
 				E8F2B3C4D5E6F708192A3B4C /* SettingsView.swift */,
@@ -420,6 +426,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				15C196EF32ADCB201CE971F2 /* Assets.xcassets in Resources */,
+				403D49B097FA4B39A6011DBD /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -428,6 +435,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				49B1C5F83A584F1CEC99D55D /* Assets.xcassets in Resources */,
+				28B32825F20B4095A352C0F2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
