@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #140 StoreKit test
+
+Scope: the `PTPAppTests` target, `TipJarTests` and the scheme's Test action.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Adding app tests to CI. | `wontfix`: the CLI cannot load `.storekit` on iOS 26 Simulators, so CI would only ever skip it. Revisit when Apple fixes FB22237318. |
+
 ## 2026-12-03 · #134 tip jar
 
 Scope: `TipJar`, the Settings section, `Tips.storekit`, the scheme, ADR-0020 and docs.

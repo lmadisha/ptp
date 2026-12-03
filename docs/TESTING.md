@@ -10,6 +10,9 @@ Three layers of testing:
 - Cover every state-machine transition in [ARCHITECTURE.md](ARCHITECTURE.md), with its timing.
 - Use an injected clock. Never call `Date()` or sleep in tests.
 
+## 1a. Tip jar (`PTPAppTests`)
+`TipJarTests` loads the three tips from `PTPApp/Tips.storekit` with `SKTestSession`, buys the smallest and checks the thank-you. Run it with ⌘U in Xcode (PTPApp scheme). From the command line (`xcodebuild test -scheme PTPApp -only-testing:PTPAppTests`) it is skipped: on iOS 26 Simulators the CLI does not sync the `.storekit` file (Apple feedback FB22237318), so StoreKit returns no products.
+
 ## 2. Trace replay
 Recorded distance logs from real devices live in `Packages/PTPCore/Tests/Fixtures/`. Each trace is a CSV with these columns: `t_ms, distance_m, source, app_state, battery_pct, rssi_dbm`.
 

@@ -40,6 +40,16 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "644C770CD42ED914FD5E3D88"
+               BuildableName = "PTPAppTests.xctest"
+               BlueprintName = "PTPAppTests"
+               ReferencedContainer = "container:PTP.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

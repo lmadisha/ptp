@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		571F13938731DF14B212F8CB /* TipJarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A3BBBFF059BE44EB8486EF /* TipJarTests.swift */; };
+		92EF267A4685816058955C6A /* Tips.storekit in Resources */ = {isa = PBXBuildFile; fileRef = CD7045B712134DB5AA552DB6 /* Tips.storekit */; };
 		1188B7A7CB703AA845D84D42 /* Heartbeat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0C732F363A5835C547BFB /* Heartbeat.swift */; };
 		1188B7A7CB703AA845D84D43 /* ReadingLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0C732F363A5835C547BFC /* ReadingLog.swift */; };
 		15C196EF32ADCB201CE971F2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4FF939DE52093130D66282A0 /* Assets.xcassets */; };
@@ -51,6 +53,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		E90DDB78425309E86E4D248B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0746A2EAB413EB4B8B126D65 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 337BE883A0438C56AF0D37A0;
+			remoteInfo = PTPApp;
+		};
 		5FAFECDD787A1E21D3FEB560 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 0746A2EAB413EB4B8B126D65 /* Project object */;
@@ -111,6 +120,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		47A3BBBFF059BE44EB8486EF /* TipJarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarTests.swift; sourceTree = "<group>"; };
+		D22870D1281CB541DFC9F59F /* PTPAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PTPAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1327A94653C126A8DEC47CB8 /* PTPWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTPWatchApp.swift; sourceTree = "<group>"; };
 		22EC6397C3D878282050329F /* PTPWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PTPWatch.entitlements; sourceTree = "<group>"; };
 		4765CC314E6EBAD6A0D65130 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -158,6 +169,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		C49FD5E2AFC158F97EE4ACB3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7C2CD525EC535FB77CECC5A0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -211,6 +229,7 @@
 			isa = PBXGroup;
 			children = (
 				BD4FD2D858C41669F1FE962C /* PTPApp.app */,
+				D22870D1281CB541DFC9F59F /* PTPAppTests.xctest */,
 				9C16D94875D63FC71B21C4C2 /* PTPLiveActivity.appex */,
 				851C2CF80BF665872BF7DA59 /* PTPWatch.app */,
 				AFCD32751D9C836104BA9A5E /* PTPWatchWidget.appex */,
@@ -255,6 +274,7 @@
 				8D9A2EA134F15572211DA1E4 /* ActivityShared */,
 				A98F41F204DCDEA038D2860E /* Packages */,
 				81DD2A70676A0683A70E02A4 /* PTPApp */,
+				3A9627354159FA5405CBAB5C /* PTPAppTests */,
 				0AC46FB841A94CA1D6A3D7F4 /* PTPLiveActivity */,
 				2D9C29AC12694464F5309F4D /* PTPWatch */,
 				98C51384B1ED97854D42D39B /* PTPWatchWidget */,
@@ -290,6 +310,14 @@
 				1895625FF2C38FF95114130B /* QuickArmWidget.swift */,
 			);
 			path = PTPWatchWidget;
+			sourceTree = "<group>";
+		};
+		3A9627354159FA5405CBAB5C /* PTPAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				47A3BBBFF059BE44EB8486EF /* TipJarTests.swift */,
+			);
+			path = PTPAppTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -376,6 +404,24 @@
 			productReference = AFCD32751D9C836104BA9A5E /* PTPWatchWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		644C770CD42ED914FD5E3D88 /* PTPAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E99B3CC405F7140D7953BC5 /* Build configuration list for PBXNativeTarget "PTPAppTests" */;
+			buildPhases = (
+				6A008D9CBF7A0D036DDA5975 /* Sources */,
+				C49FD5E2AFC158F97EE4ACB3 /* Frameworks */,
+				8440DC06BF98B64768ABD195 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4229BC55C02277947267AFCB /* PBXTargetDependency */,
+			);
+			name = PTPAppTests;
+			productName = PTPAppTests;
+			productReference = D22870D1281CB541DFC9F59F /* PTPAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -385,6 +431,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					644C770CD42ED914FD5E3D88 = {
+						TestTargetID = 337BE883A0438C56AF0D37A0;
+					};
 					337BE883A0438C56AF0D37A0 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -418,6 +467,7 @@
 			projectRoot = "";
 			targets = (
 				337BE883A0438C56AF0D37A0 /* PTPApp */,
+				644C770CD42ED914FD5E3D88 /* PTPAppTests */,
 				3647813BBC68CD1F3FBEFACB /* PTPWatch */,
 				6E84B6199E5A7A966BE421D2 /* PTPLiveActivity */,
 				31FDC469AD8686CCA6BAB514 /* PTPWatchWidget */,
@@ -441,6 +491,14 @@
 			files = (
 				49B1C5F83A584F1CEC99D55D /* Assets.xcassets in Resources */,
 				28B32825F20B4095A352C0F2 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8440DC06BF98B64768ABD195 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92EF267A4685816058955C6A /* Tips.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -506,6 +564,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6A008D9CBF7A0D036DDA5975 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				571F13938731DF14B212F8CB /* TipJarTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -523,6 +589,11 @@
 			isa = PBXTargetDependency;
 			target = 31FDC469AD8686CCA6BAB514 /* PTPWatchWidget */;
 			targetProxy = 45CAF8C38FFC7017A48B1B68 /* PBXContainerItemProxy */;
+		};
+		4229BC55C02277947267AFCB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 337BE883A0438C56AF0D37A0 /* PTPApp */;
+			targetProxy = E90DDB78425309E86E4D248B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -818,6 +889,34 @@
 			};
 			name = Release;
 		};
+		870FFCA5C998775E517FC7B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lmadisha.ptp.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PTPApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PTPApp";
+			};
+			name = Debug;
+		};
+		F269FBBD71094EF78C52E33A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lmadisha.ptp.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PTPApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PTPApp";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -865,6 +964,15 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		7E99B3CC405F7140D7953BC5 /* Build configuration list for PBXNativeTarget "PTPAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				870FFCA5C998775E517FC7B3 /* Debug */,
+				F269FBBD71094EF78C52E33A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
