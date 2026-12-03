@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #118 handover refresh
+
+Scope: docs only (`docs/HANDOVER.md`, this file's stale rows).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `delete` | HANDOVER's "where things stand" repeated Phase 0 detail now in the plan. | `applied`: a short state summary that points to the plan and runbooks. |
+
 ## 2026-12-03 · #116 alarm log uses the watch's time
 
 Scope: the diff (`PTPApp/AlarmHistory.swift`, `PTPApp/PTPApp.swift`, `Shared/TokenExchange.swift`).
@@ -214,7 +222,7 @@ Scope: whole repo, mainly `Packages/PTPStore/Sources/PTPStore/PlaceStore.swift` 
 | Tag | Finding | Status |
 |---|---|---|
 | `shrink` | `PlaceStore` repeats `AlarmLog`'s schema-version switch and retention arithmetic, and `VisitLearner` repeats `AlarmHistory`'s file protection and backup exclusion (about 25 lines each). | `open`: two copies; share a helper when a third store arrives (risky and safe places). |
-| `yagni` | `PlaceStore.visitCount(area:now:)` has no caller yet. | `open`: the new-area prompt (next 2.1 task) is its caller. Delete it if that task changes course. |
+| `yagni` | `PlaceStore.visitCount(area:now:)` has no caller yet. | `applied (#78)`: the new-area prompt calls `PlaceStore.isNewArea`, which uses `visitCount`. |
 | `shrink` | `VisitLearner.init(now:)` took a date nobody passed. | `applied`: plain `init()`. |
 | `yagni` | A row per cell with a running count and a last-visit time, beside the per-visit rows. | `applied`: not built. A `COUNT(*)` over per-day rows answers the question. |
 
@@ -345,7 +353,7 @@ Scope: whole repo, mainly `PTPCore/PTPStateMachine.swift` and `DetectionConfig`.
 | `delete` | The architecture names a `DetectionEngine` type between the smoother and the state machine. | `applied`: not built. The state machine owns the smoother; ARCHITECTURE.md says so. |
 | `yagni` | No hysteresis around the alert distance. | `open`: add it only if real traces show Armed and Warning flapping (ADR-0007). |
 | `yagni` | `ArmMode` has two cases chosen by the caller, not a free threshold. | `applied`: the two distances stay in `DetectionConfig`. A user-set alert distance (Phase 2.3 settings) will need a third route. |
-| `shrink` | `PTPStateMachine` isn't wired into `Ranging` or any screen. | `open`: tasks 1.2 and 1.3. |
+| `shrink` | `PTPStateMachine` isn't wired into `Ranging` or any screen. | `applied (#49)`: the watch screen feeds ranging and heartbeat samples through `WatchSession` to `PTPStateMachine`. |
 
 ## 2026-11-24 · #45 moving-median smoothing
 
@@ -354,7 +362,7 @@ Scope: whole repo, mainly `PTPCore/MedianSmoother.swift` and `DetectionConfig`.
 | Tag | Finding | Status |
 |---|---|---|
 | `shrink` | The smoother sorts its window on every sample. | `wontfix`: the window holds about ten readings at UWB rates. Marked with a `ponytail:` comment; switch to an ordered insert only if profiling on the watch says so. |
-| `yagni` | `MedianSmoother` has no user yet. | `open`: `PTPStateMachine` (next task) reads its output. |
+| `yagni` | `MedianSmoother` has no user yet. | `applied (#47)`: `PTPStateMachine` uses the smoother for distance readings. |
 | `yagni` | A reading that arrives out of time order is judged against the newest time seen. | `applied`: one `max`, no reordering buffer. |
 
 ## 2026-11-23 · #43 DistanceSample
@@ -363,7 +371,7 @@ Scope: whole repo, mainly `PTPCore/DistanceSample.swift`.
 
 | Tag | Finding | Status |
 |---|---|---|
-| `yagni` | `DistanceSample` has no user yet. | `open`: the next two plan tasks (smoothing, `PTPStateMachine`) consume it. Delete it if they end up not needing it. |
+| `yagni` | `DistanceSample` has no user yet. | `applied (#45)`: `MedianSmoother.add` takes a `DistanceSample`. |
 | `shrink` | `ReadingRow` and `DistanceSample` both carry a distance, a source and a time. | `open`: when `ReadingLog` is folded into "Export diagnostics", build the row from a sample instead of separate fields. |
 | `delete` | A separate source enum for samples. | `applied`: reused `ReadingSource` and moved it next to `DistanceSample`. |
 
@@ -374,7 +382,7 @@ Scope: whole repo. Docs only.
 | Tag | Finding | Status |
 |---|---|---|
 | `shrink` | The log is read with two `awk` commands in the runbook, not a script or a Swift tool. | `applied`: Gate 0 is run a handful of times. Write a tool only if Phase 3's weekly log reviews need one. |
-| `delete` | HANDOVER.md keeps a short list of the device checks next to the runbook. | `open`: delete the list once Gate 0 is logged in `docs/drills/`. |
+| `delete` | HANDOVER.md keeps a short list of the device checks next to the runbook. | `applied (#118)`: HANDOVER links to the runbooks and keeps the checks they do not cover. |
 
 ## 2026-11-23 · #39 CSV reading log
 
