@@ -3,6 +3,12 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #146 App Store Connect setup docs
+
+Scope: docs only.
+
+Lean: nothing to delete or simplify.
+
 ## 2026-12-03 · #144 release review: export compliance and privacy link
 
 Scope: `PTPApp/Info.plist`, `PTPWatch/Info.plist`, `PTPApp/SettingsView.swift`, plus the pre-submission release review.
