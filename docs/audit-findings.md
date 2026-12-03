@@ -12,6 +12,36 @@ Scope: `TipJar`, the Settings section, `Tips.storekit`, the scheme, ADR-0020 and
 | `yagni` | Persisting a "has tipped" flag or tip history. | `applied`: not stored; the thank-you lasts until Settings closes. |
 | `native` | A receipt check or server validation. | `applied`: StoreKit 2's `VerificationResult` only. |
 
+## 2026-12-03 · #132 privacy manifest
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Manifests for the two extensions and the packages. | `applied`: not added; none uses a required-reason API (grep checked). |
+
+## 2026-12-03 · #127 App Store listing
+
+Scope: draft listing copy and screenshot storyboard.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate documents for store metadata and screenshot capture. | `applied`: kept the copy, storyboard and gate references in one draft. |
+
+## 2026-12-03 · #126 App Review notes
+
+Scope: `docs/APP_REVIEW_NOTES.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate documents for the reviewer and the owner would duplicate the device setup and alarm flow. | `applied`: one document holds a copyable review block and the shot list. |
+
+## 2026-12-03 · #125 App Store privacy answers
+
+Scope: docs only (`docs/APP_STORE_PRIVACY.md`).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate privacy summaries for reviewers and testers would repeat the existing data inventory. | `applied`: one questionnaire draft links to `docs/PRIVACY.md`. |
+
 ## 2026-12-03 · #124 tester guide
 
 Scope: the one-page TestFlight tester guide.

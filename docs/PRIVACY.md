@@ -2,6 +2,8 @@
 
 **Summary:** PTP has no servers. Everything it stores stays on your iPhone and Apple Watch, and nothing is sent to us or anyone else. Optional tips are processed by Apple through StoreKit.
 
+Both apps ship a privacy manifest declaring no tracking, no collected data and UserDefaults reason `CA92.1`.
+
 ## Data the app stores
 | Data | Why | Where | How long |
 |---|---|---|---|
