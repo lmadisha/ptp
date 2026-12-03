@@ -21,19 +21,11 @@ public final class ChosenPlaceStore {
         database = try Database(path: path)
         self.config = config
 
-        switch try database.run("PRAGMA user_version") {
-        case [[.real(0)]]:
-            try database.run(
-                """
+        try database.migrate(
+            toVersion1: """
                 CREATE TABLE IF NOT EXISTS chosen_place
                 (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, latitude REAL NOT NULL, longitude REAL NOT NULL)
                 """)
-            try database.run("PRAGMA user_version = 1")
-        case [[.real(1)]]:
-            break
-        default:
-            throw StoreError(message: "the database was written by a newer version of PTP")
-        }
     }
 
     @discardableResult

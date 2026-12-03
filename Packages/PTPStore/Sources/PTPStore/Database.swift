@@ -30,6 +30,20 @@ final class Database {
         sqlite3_close(handle)
     }
 
+    /// Creates the version-1 schema on a new file and refuses a file from a newer PTP. `IF NOT EXISTS` in the SQL
+    /// keeps a crash before the version is written from breaking later opens.
+    func migrate(toVersion1 createSQL: String) throws {
+        switch try run("PRAGMA user_version") {
+        case [[.real(0)]]:
+            try run(createSQL)
+            try run("PRAGMA user_version = 1")
+        case [[.real(1)]]:
+            break
+        default:
+            throw StoreError(message: "the database was written by a newer version of PTP")
+        }
+    }
+
     /// Runs one statement and returns its rows. Values are always bound, never spliced into the SQL.
     /// A column that isn't text is read as a number, so NULL comes back as 0: keep columns `NOT NULL`.
     @discardableResult

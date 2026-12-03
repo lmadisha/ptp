@@ -56,6 +56,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - On-device stores (places, alarm log) will use SQLite through the system `SQLite3` library in a `PTPStore` package, not SwiftData (ADR-0005, #30).
 - The iPhone shows the watch's state (Disarmed, Armed, Warning, Alarm, Lost), sent over WatchConnectivity. The watch owns the state; the phone only mirrors it (ADR-0008, #59).
 - The Live Activity shows the watch's state above the ranging status and distance, and turns red while the watch reports an Alarm (#61).
+- The alarm log, learned places and chosen places share the version-1 database setup in `PTPStore` (#120).
 
 ### Fixed
 - The iPhone starts its watch link at launch, not when its screen first shows. A background relaunch for a region event now publishes a safe-place arrival, so an "until home" Event can end then, and a live Alarm that wakes the app reaches the siren and the alarm log. Device drill pending (#108).

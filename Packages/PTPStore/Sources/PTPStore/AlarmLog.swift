@@ -14,23 +14,13 @@ public final class AlarmLog {
     /// `path` is the database file, or `:memory:` for tests. Old events are deleted on opening.
     public init(path: String, config: StoreConfig = .standard, now: Date) throws {
         database = try Database(path: path)
-        let components = config.alarmLogRetention.components
-        retention = TimeInterval(components.seconds) + TimeInterval(components.attoseconds) / 1e18
+        retention = seconds(config.alarmLogRetention)
 
-        switch try database.run("PRAGMA user_version") {
-        case [[.real(0)]]:
-            // IF NOT EXISTS: a crash before the version is written must not break every later open.
-            try database.run(
-                """
+        try database.migrate(
+            toVersion1: """
                 CREATE TABLE IF NOT EXISTS alarm_event
                 (id INTEGER PRIMARY KEY, created_at REAL NOT NULL, kind TEXT NOT NULL)
                 """)
-            try database.run("PRAGMA user_version = 1")
-        case [[.real(1)]]:
-            break
-        default:
-            throw StoreError(message: "the database was written by a newer version of PTP")
-        }
         try deleteExpired(now: now)
     }
 

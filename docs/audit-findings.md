@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #120 store schema helper
+
+Scope: the diff (`Database`, `AlarmLog`, `PlaceStore`, `ChosenPlaceStore`, `StoreConfig`, and docs).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A migration framework with numbered steps. | `applied`: not built; one version-1 helper, add steps with the first schema change. |
+
 ## 2026-12-03 · #114 Gate 2 runbook
 
 Scope: docs only (`docs/GATE2_RUNBOOK.md`, HANDOVER, the plan, TESTING).
@@ -205,7 +213,7 @@ Scope: whole repo, mainly `Packages/PTPStore/Sources/PTPStore/PlaceStore.swift` 
 
 | Tag | Finding | Status |
 |---|---|---|
-| `shrink` | `PlaceStore` repeats `AlarmLog`'s schema-version switch and retention arithmetic, and `VisitLearner` repeats `AlarmHistory`'s file protection and backup exclusion (about 25 lines each). | `open`: two copies; share a helper when a third store arrives (risky and safe places). |
+| `shrink` | `PlaceStore` repeats `AlarmLog`'s schema-version switch and retention arithmetic, and `VisitLearner` repeats `AlarmHistory`'s file protection and backup exclusion (about 25 lines each). | `applied (#120)`: all three stores use `Database.migrate(toVersion1:)`. `AlarmLog` and `PlaceStore` share the retention duration conversion. `openStore` already shared file protection and backup exclusion. |
 | `yagni` | `PlaceStore.visitCount(area:now:)` has no caller yet. | `open`: the new-area prompt (next 2.1 task) is its caller. Delete it if that task changes course. |
 | `shrink` | `VisitLearner.init(now:)` took a date nobody passed. | `applied`: plain `init()`. |
 | `yagni` | A row per cell with a running count and a last-visit time, beside the per-visit rows. | `applied`: not built. A `COUNT(*)` over per-day rows answers the question. |
