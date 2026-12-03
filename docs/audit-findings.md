@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #126 App Review notes
+
+Scope: `docs/APP_REVIEW_NOTES.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate documents for the reviewer and the owner would duplicate the device setup and alarm flow. | `applied`: one document holds a copyable review block and the shot list. |
+
 ## 2026-12-03 · #125 App Store privacy answers
 
 Scope: docs only (`docs/APP_STORE_PRIVACY.md`).
