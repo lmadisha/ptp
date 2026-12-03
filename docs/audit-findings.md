@@ -3,6 +3,19 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #108 watch link at launch
+
+Scope: the diff (`PTPApp/PTPApp.swift`, `PTPApp/ContentView.swift`, `PTPApp/Siren.swift`, docs).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Considered an `AppLink` holder type for the exchange, alarm history and siren. | `wontfix`: three objects built and wired in `PTPApp.init` need no type of their own. |
+| review | Moving the Live Activity's watch-state update to `.onChange` could miss it while the phone is locked (#61 made it a callback for that). | `applied`: the view chains its update onto the `PTPApp` callback. |
+| review | iOS may refuse to start audio in a background launch, leaving the siren screen silent when PTP is opened. | `applied`: `Siren.resume()` runs when PTP comes to the front. Whether audio starts in the background is in the #108 drill. |
+| review | A launch before the first unlock may read no settings and send the default alert distances. | `applied`: the view publishes them again; unchanged values aren't resent. |
+| review | In a background launch the first context can go out without the token or the Bluetooth-only flag. | `wontfix`: the view's ranging sends a full context once PTP opens; the flag is only a label and never affects alarming. |
+| review | CHANGELOG stated device behaviour as fact. | `applied`: says the device drill is pending. |
+
 ## 2026-12-03 · #106 new-area learning period
 
 Scope: the diff (`PlaceStore`, `StoreConfig`, their tests, ADR-0011 and docs).
@@ -28,7 +41,7 @@ Scope: the diff. `DetectionConfig.eventUntilHomeLimit`, `safePlaceArrivedAt` in 
 | `yagni` | Safe-place monitoring on the watch. | `applied`: not built. The phone already watches the places; only the arrival time crosses the link (ADR-0019). |
 | `reuse` | Review: an arrival that never expires could end an Event later, away from home. | `applied`: no expiry timer. The phone already gets `CLMonitor` departures, so leaving the last safe place removes the arrival. |
 | `reuse` | Codex: re-marking a safe place as risky left its identifier counted as "inside", so later arrivals were never sent. | `applied`: after a mark, the inside set keeps only stored places, using the `stored` set the monitor clean-up already builds. |
-| `yagni` | Moving `TokenExchange` out of the view so a killed app's background relaunch can send the arrival. | `open`: the arrival is replayed when the app next opens. Moving the link means re-wiring every callback; do it if the Gate 2 drill misses arrivals. |
+| `yagni` | Moving `TokenExchange` out of the view so a killed app's background relaunch can send the arrival. | `applied` in #108: the link is wired and started in `PTPApp`, ahead of the Gate 2 drill. |
 
 ## 2026-12-02 · #102 siren on/off
 
