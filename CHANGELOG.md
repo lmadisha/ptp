@@ -51,6 +51,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Gate 2 runbook (`docs/GATE2_RUNBOOK.md`): drills for the four Gate 2 checks and one for each Phase 2 task, with a results sheet and which drills fit around Gate 1. It replaces the Phase 2 per-PR notes in HANDOVER (#114).
 
 ### Changed
+- Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).
 - Refreshed the handover with Gate 0 closure, Phase 1 and 2 status, and links to the device runbooks. Updated resolved audit findings (#118).
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).
 - Gate 0 is recorded as passed on the owner's device check, with the 4-hour battery figure and the trace files still unrecorded (`docs/IMPLEMENTATION_PLAN.md`, #54).

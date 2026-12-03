@@ -19,7 +19,6 @@ final class TokenExchange: NSObject {
     private nonisolated static let safePlaceArrivedAtKey = "safePlaceArrivedAt"
 
     private(set) var linkStatus = "Connecting to companion device…"
-    private(set) var tokenStatus = "Waiting to exchange tokens…"
     /// True while the other device's app can receive a message right now.
     private(set) var isReachable = false
     private(set) var isPaired = false
@@ -158,7 +157,6 @@ final class TokenExchange: NSObject {
         pendingToken = try? NSKeyedArchiver.archivedData(
             withRootObject: token, requiringSecureCoding: true)
         guard pendingToken != nil else {
-            tokenStatus = "Token not sent yet"
             return
         }
         sendContext()
@@ -213,21 +211,8 @@ final class TokenExchange: NSObject {
         context[Self.safePlaceArrivedAtKey] = pendingSafePlaceArrival
         guard !context.isEmpty else { return }
 
-        do {
-            try session.updateApplicationContext(context)
-            contextPublished = true
-            if pendingToken != nil { tokenStatus = "Token sent" }
-        } catch {
-            guard pendingToken != nil else { return }
-            switch (error as? WCError)?.code {
-            case .watchAppNotInstalled:
-                tokenStatus = "Token not sent yet: watch app not installed"
-            case .companionAppNotInstalled:
-                tokenStatus = "Token not sent yet: companion app not installed"
-            default:
-                tokenStatus = "Token not sent yet"
-            }
-        }
+        // On failure `contextPublished` stays false, so the next peer event resends the context.
+        if (try? session.updateApplicationContext(context)) != nil { contextPublished = true }
     }
 
     private func receiveState(_ state: String?, sentAt: Double?, live: Bool) {
@@ -265,10 +250,8 @@ final class TokenExchange: NSObject {
         guard let token = try? NSKeyedUnarchiver.unarchivedObject(
             ofClass: NIDiscoveryToken.self, from: data)
         else {
-            tokenStatus = "Could not read peer discovery token"
             return
         }
-        tokenStatus = "Peer token received"
         onPeerToken?(token)
     }
 }

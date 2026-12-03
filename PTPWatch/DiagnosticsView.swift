@@ -11,7 +11,7 @@ struct DiagnosticsView: View {
     var body: some View {
         ScrollView {
             VStack {
-                Text("Phone Theft Prevention — setup build · core \(PTPCore.version)")
+                Text("Phone Theft Prevention — setup build")
                     .font(.footnote)
                     .multilineTextAlignment(.center)
                 Text(exchange.linkStatus).font(.footnote)
