@@ -37,7 +37,7 @@ struct ContentView: View {
     private var main: some View {
         VStack {
             Text("PTP").font(.largeTitle).bold()
-            Text("Phone Theft Prevention — setup build · core \(PTPCore.version)")
+            Text("Phone Theft Prevention — setup build")
                 .font(.footnote)
                 .multilineTextAlignment(.center)
             Text(exchange.linkStatus).font(.footnote)

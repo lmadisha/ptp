@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #122 spike leftovers
+
+Scope: `TokenExchange`, the `PTPCore` version enum and test, and the iPhone and watch setup subtitles.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `delete` | `tokenStatus` and `PTPCore.version`. | `applied` |
+
 ## 2026-12-03 · #114 Gate 2 runbook
 
 Scope: docs only (`docs/GATE2_RUNBOOK.md`, HANDOVER, the plan, TESTING).
@@ -282,7 +290,7 @@ Scope: whole repo, mainly `Shared/TokenExchange.swift`.
 | `yagni` | Arm and Disarm buttons on the phone, sent to the watch as requests. | `applied`: not built. Comes with Event mode (2.1). |
 | `yagni` | A separate sync service and a Codable snapshot type. | `applied`: one string key in the application context `TokenExchange` already publishes. |
 | `stdlib` | Hand-written strings for the stored arm mode and latched state. | `applied`: `String` raw values on `PTPState` and `ArmMode`. |
-| `shrink` | `TokenExchange` now carries tokens, the heartbeat ID, logs and state; the architecture doc calls it `PairingService`. | `open`: rename when the phone starts sending requests. |
+| `shrink` | `TokenExchange` now carries tokens, the heartbeat ID, logs and state; the architecture doc calls it `PairingService`. | `wontfix`: ARCHITECTURE.md names `TokenExchange` as today's `PairingService`. A rename is churn with no reader gain. |
 
 ## 2026-11-24 · #57 ranging restart loop
 
@@ -326,7 +334,7 @@ Scope: whole repo, mainly `PTPWatch/WatchSession.swift` and `PTPWatch/ContentVie
 | `yagni` | A keep-alive mode setting (runtime or workout). | `applied`: one call to `startRuntime()`. Change the line when Gate 0 picks the mode. |
 | `yagni` | A stored, user-set threshold on the watch. | `applied`: only the arm mode is stored; distances come from `DetectionConfig`. Add a stored value with Settings (2.3). |
 | `yagni` | A separate "waiting for link" state after arming. | `applied`: one flag in `PTPStateMachine` and one delay in `DetectionConfig` (ADR-0007 decision 5). |
-| `shrink` | The setup screen still carries the manual keep-alive buttons next to Arm, and they can stop the keep-alive while armed. | `open`: they go behind a Diagnostics link in #50 and leave with the reading log after Gate 0. |
+| `shrink` | The setup screen still carries the manual keep-alive buttons next to Arm, and they can stop the keep-alive while armed. | `applied (#50)`: behind Diagnostics. They leave with the reading log. |
 
 ## 2026-11-24 · #47 state machine
 
@@ -428,7 +436,7 @@ Scope: whole repo, mainly the new `Shared/Ranging.swift` (about 110 lines) and t
 | Tag | Finding | Status |
 |---|---|---|
 | `delete` | `TokenExchange` owned an `NISession` only to get a token. | `applied`: `Ranging` now owns the session, and `TokenExchange` is WatchConnectivity only (`publish(_:)`, `onPeerToken`). That's one owner per framework. |
-| `yagni` | `tokenStatus` is still computed but no longer shown on screen. | `open`: show it again if device testing needs it, otherwise delete it when the Phase 1 screens replace the spike lines. |
+| `yagni` | `tokenStatus` is still computed but no longer shown on screen. | `applied (#122)`: deleted. |
 
 ## 2026-11-23 · #25 discovery-token exchange
 
@@ -460,7 +468,7 @@ Scope: whole repo. Change is a 1-key `PTPApp/Info.plist` and build-setting keys 
 | Tag | Finding | Status |
 |---|---|---|
 | `native` | `PTPApp/Info.plist` exists only for `UIBackgroundModes`. Xcode's `INFOPLIST_KEY_*` settings can't hold an array. | `applied`: kept the file to that single key, and every other key stays a generated build setting. |
-| `yagni` | The `location` background mode is declared before any location code exists (it arrives in Phase 2). | `open`: the plan lists it in task 0.1. Remove it if Phase 2 changes course, because App Review rejects background modes that aren't used. |
+| `yagni` | The `location` background mode is declared before any location code exists (it arrives in Phase 2). | `applied (#76, #80)`: used by `VisitLearner` and `PlaceWatcher`. |
 
 ## 2026-11-23 · #17 App Group
 
@@ -474,7 +482,7 @@ Scope: whole repo, mainly `Packages/PTPCore` and the two `ContentView` files.
 
 | Tag | Finding | Status |
 |---|---|---|
-| `yagni` | `PTPCore.version` exists only to prove the package links and runs in both apps. | `open`: delete it, and its use in the `ContentView` subtitles, once Phase 1 adds real `PTPCore` types for the apps to use. |
+| `yagni` | `PTPCore.version` exists only to prove the package links and runs in both apps. | `applied (#122)`: deleted with its test and the subtitle text. |
 
 ## 2026-11-23 · #11 branch-flow docs
 
