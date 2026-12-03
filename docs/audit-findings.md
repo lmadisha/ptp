@@ -3,6 +3,12 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #132 privacy manifest
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Manifests for the two extensions and the packages. | `applied`: not added; none uses a required-reason API (grep checked). |
+
 ## 2026-12-03 · #122 spike leftovers
 
 Scope: `TokenExchange`, the `PTPCore` version enum and test, and the iPhone and watch setup subtitles.
