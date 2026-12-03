@@ -41,23 +41,24 @@ Same split: drills 1–5 with PTP on screen, 6–10 off screen.
 
 ## C. Airplane mode mid-session (10 drills)
 1. Phone on the table next to you with PTP open. Arm the watch, then press the Digital Crown so PTP is off screen.
-2. On the iPhone, open Control Center and turn on **Airplane Mode**. **Check that the Bluetooth icon turns off too.** iOS remembers if you once turned Bluetooth back on in airplane mode. If it stays on, tap it off: the drill needs both radios off.
+2. On the iPhone, open Control Center and turn on **Airplane Mode**. **Check that the Bluetooth icon turns off too.** iOS remembers if you once turned Bluetooth back on in airplane mode, and the Control Center button keeps Apple Watch connected even when it looks off. If the icon stays on, go to **Settings › Bluetooth** and switch it off there: the drill needs both radios really off. Record which way you did it.
 3. Expected: the watch goes straight to **Alarm** (red, repeating taps), about 3 s after the radios go off. Record the seconds and the screen you got (Alarm, Warning or nothing).
-4. Turn Airplane Mode off and wait for the watch to show a distance before the next drill.
+4. Turn Airplane Mode off (and Bluetooth back on in Settings, if you used it), and wait for the watch to show a distance before the next drill.
 
 ## D. Two weeks of daily use (false alarms)
 For 14 days, arm whenever you go out: tap **Arm**, an **Event**, or the complication. Use the phone as you normally would: pocket, bag, table, car.
 - **Every unexpected wrist tap or Alarm:** note the date, time, where the phone was (which pocket, bag, table), whether PTP was on screen, and whether it was a Warning or an Alarm. Tap **I have it** as usual: the app logs that tap with its time.
 - **Real alerts don't count** as false (you really left the phone), but note them too.
 - At the end of each week, on the iPhone tap **Export alarm log** and send me the CSV.
-- **Pass:** at most 1 false Alarm per week. A Warning you cancel with "I have it" before it becomes an Alarm is noted but doesn't count.
+- **Pass:** under 1 false Alarm per week averaged over the two weeks, so **at most 1 false Alarm in the whole 14 days**. A Warning you cancel with "I have it" before it becomes an Alarm is noted but doesn't count.
 
 ## E. 4-hour battery run (carried from Gate 0)
 Run at least once. Run it on a second watch model too if you have one (the plan asks for two).
 1. Charge the watch to 100% and note the time.
 2. Arm, press the crown, and live normally for 4 hours with the phone with you.
-3. Note the battery % at the start and after 4 hours, and whether PTP was still armed (open it: Armed, not "Not protected").
-4. **Pass:** under 15% used.
+3. Note the battery % at the start and after 4 hours. **Don't open PTP during the 4 hours.** Opening it restarts a stopped keep-alive and clears "Not protected", so the screen at the end can't prove it stayed armed.
+4. Right after, send the logs (see below) and tell me the start and end times. I check that the watch log has readings through the whole 4 hours in one file: each launch starts a new file, so a gap or a second file means protection stopped.
+5. **Pass:** under 15% used **and** continuous readings for the full 4 hours.
 
 ## Logs for the trace files
 After each session (A, B, C, one day of D, and E):
@@ -77,8 +78,8 @@ A. Walk away       | # | clock time | PTP on screen? | seconds to tap | Alarm fo
                    |10 |            | no             |                |
 B. Grab and go     | # | clock time | PTP on screen? | seconds to tap | siren sounded?
                    ...
-C. Airplane mode   | # | clock time | Bluetooth off? | seconds to Alarm | screen shown
+C. Airplane mode   | # | clock time | Bluetooth off how? (icon / Settings) | seconds to Alarm | screen shown
                    ...
 D. False alarms    | date | time | phone where | PTP on screen? | Warning/Alarm | notes
-E. Battery         | watch | start % | after 4 h % | still armed?
+E. Battery         | watch | start time | start % | end time | after 4 h % | logs sent?
 ```
