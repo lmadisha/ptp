@@ -47,6 +47,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Event mode "until home" on the watch and the iPhone, capped at 12 h, and every Event ends when the iPhone reports arriving at a safe place while the watch still hears it. The iPhone sends only the arrival time, never a disarm (ADR-0019, #104).
 - The new-area prompt treats every place as new for the first 14 days of learning, except the owner's safe places such as home and work (`StoreConfig.placeLearningPeriod`, ADR-0011, #106).
 - Gate 1 runbook (`docs/GATE1_RUNBOOK.md`): device drills and a results sheet for the three Gate 1 checks, plus the 4-hour battery run and trace recordings carried over from Gate 0. Gate 0 is closed in the plan (#110).
+- Trace replay: `TraceReplayTests` runs each fixture in `Packages/PTPCore/Tests/Fixtures/` through `PTPStateMachine` as the watch drives it and checks its expected outcome; a fixture without an expectation fails. `scripts/cut_trace.py` cuts one drill out of a watch log into a fixture with time counted from arming. No fixtures yet: they come from the Gate 1 logs (#112).
 
 ### Changed
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).
