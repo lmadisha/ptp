@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #135 app icon
+
+Scope: the two `AppIcon.appiconset` folders and `docs/assets/README.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `native` | Per-size icon PNGs or a build-time render script. | `applied`: one 1024 px universal image per target; Xcode makes the sizes. The render steps live in `docs/assets/README.md`. |
+
 ## 2026-12-03 · #132 privacy manifest
 
 | Tag | Finding | Status |

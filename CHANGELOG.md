@@ -54,6 +54,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Draft App Review notes and an 80-second demo video shot list (`docs/APP_REVIEW_NOTES.md`, #126).
 - Draft App Store Connect privacy answers, permission strings, and privacy manifest follow-up (`docs/APP_STORE_PRIVACY.md`, #125).
 - Draft TestFlight tester guide (`docs/TESTER_GUIDE.md`): setup, arming, false-alarm reports and diagnostics export (#124).
+- App icon for iPhone and Apple Watch from `docs/assets/icon-simple.svg`: one 1024 px sRGB PNG per target, no alpha (#135).
 
 ### Changed
 - Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).
