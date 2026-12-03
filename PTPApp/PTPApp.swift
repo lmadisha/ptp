@@ -21,7 +21,7 @@ struct PTPApp: App {
         // the view. Every callback is set before the link starts, so nothing it delivers at once is dropped.
         learner.isInChosenPlace = watcher.contains(latitude:longitude:)
         exchange.onWatchReport = { siren.receive($0, live: $1) }
-        exchange.onWatchState = { alarmHistory.watchStateChanged(to: $0) }
+        exchange.onWatchState = { alarmHistory.watchStateChanged(to: $0, at: exchange.lastReport?.sentAt ?? .now) }
         exchange.onIHaveIt = { alarmHistory.iHaveIt(at: $0) }
         watcher.onSafePlaceArrival = { exchange.publishSafePlaceArrival(at: $0) }
         exchange.publishHeartbeatID(Self.heartbeatID)

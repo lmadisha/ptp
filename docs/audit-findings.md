@@ -11,6 +11,14 @@ Scope: docs only (`docs/HANDOVER.md`, this file's stale rows).
 |---|---|---|
 | `delete` | HANDOVER's "where things stand" repeated Phase 0 detail now in the plan. | `applied`: a short state summary that points to the plan and runbooks. |
 
+## 2026-12-03 · #116 alarm log uses the watch's time
+
+Scope: the diff (`PTPApp/AlarmHistory.swift`, `PTPApp/PTPApp.swift`, `Shared/TokenExchange.swift`).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | A new callback or a `WatchReport` parameter on `onWatchState` to carry the time. | `applied`: not built. `lastReport` is set before `watchState`, so the existing callback reads it. |
+
 ## 2026-12-03 · #114 Gate 2 runbook
 
 Scope: docs only (`docs/GATE2_RUNBOOK.md`, HANDOVER, the plan, TESTING).
@@ -257,7 +265,7 @@ Scope: whole repo, mainly `PTPApp/AlarmHistory.swift`.
 |---|---|---|
 | `yagni` | A screen listing past alarms. | `applied`: not built. One count line; the list comes with settings and export (2.3). |
 | `yagni` | A separate database-location service with an app-group container. | `applied`: one file in Application Support. Move it only if the widget ever reads it. |
-| `shrink` | Entries are stamped when the phone hears of a change, and two Alarms the phone never saw apart are logged as one. | `open`: needs an alarm time or sequence number from the watch; do it with `sendMessage` for alarm events (2.2). |
+| `shrink` | Entries are stamped when the phone hears of a change, and two Alarms the phone never saw apart are logged as one. | `partly fixed (#116)`: rows carry the watch's stamp. Two Alarms the phone never saw apart still log as one and need a sequence number. |
 | `shrink` | `AlarmHistory` counts by reading every event after each write. | `open`: fine for a 30-day log; add a `COUNT(*)` query if it ever shows up in a profile. |
 
 ## 2026-11-24 · #63 PTPStore alarm log
