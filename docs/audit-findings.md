@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #127 App Store listing
+
+Scope: draft listing copy and screenshot storyboard.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate documents for store metadata and screenshot capture. | `applied`: kept the copy, storyboard and gate references in one draft. |
+
 ## 2026-12-03 · #126 App Review notes
 
 Scope: `docs/APP_REVIEW_NOTES.md`.
