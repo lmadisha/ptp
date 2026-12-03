@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #110 close Gate 0, Gate 1 runbook
+
+Scope: docs only (`docs/GATE1_RUNBOOK.md`, the plan, HANDOVER, TESTING).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `reuse` | Considered a timing feature in the app for the drills. | `wontfix`: a helper's stopwatch or a video does it, and the watch logs already have the times. |
+
 ## 2026-12-03 · #108 watch link at launch
 
 Scope: the diff (`PTPApp/PTPApp.swift`, `PTPApp/ContentView.swift`, `PTPApp/Siren.swift`, docs).
