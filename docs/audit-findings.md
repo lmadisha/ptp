@@ -3,6 +3,12 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #132 privacy manifest
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Manifests for the two extensions and the packages. | `applied`: not added; none uses a required-reason API (grep checked). |
+
 ## 2026-12-03 · #127 App Store listing
 
 Scope: draft listing copy and screenshot storyboard.
