@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #125 App Store privacy answers
+
+Scope: docs only (`docs/APP_STORE_PRIVACY.md`).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate privacy summaries for reviewers and testers would repeat the existing data inventory. | `applied`: one questionnaire draft links to `docs/PRIVACY.md`. |
+
 ## 2026-12-03 · #124 tester guide
 
 Scope: the one-page TestFlight tester guide.
