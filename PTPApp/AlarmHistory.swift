@@ -5,6 +5,7 @@ import PTPCore
 import PTPStore
 
 /// Writes the alarm log on the iPhone (ADR-0005). The log is only as complete as the state the watch reports (ADR-0008).
+/// State times come from the watch's stamp (ADR-0013), with receipt time used for watch builds that send none.
 @MainActor
 @Observable
 final class AlarmHistory {
@@ -23,11 +24,11 @@ final class AlarmHistory {
         last = events.lazy.compactMap { PTPState(rawValue: $0.kind) }.first
     }
 
-    func watchStateChanged(to state: PTPState?) {
+    func watchStateChanged(to state: PTPState?, at time: Date = .now) {
         guard let state else { return }
         defer { last = state }
         guard let entry = state.alarmLogEntry(after: last) else { return }
-        record(entry, at: .now)
+        record(entry, at: time)
     }
 
     /// The owner's "I have it" on the watch, timed by the watch: a Warning or an Alarm they say was false.

@@ -47,7 +47,8 @@ final class TokenExchange: NSObject {
     /// Phone only: every report newer than the last one. `live` is true for a message the watch just sent,
     /// false for the stored application context, which may be old (ADR-0013).
     var onWatchReport: (@MainActor (WatchReport, _ live: Bool) -> Void)?
-    private var lastReport: WatchReport?
+    /// The latest accepted watch report, available when `onWatchState` runs (ADR-0013).
+    private(set) var lastReport: WatchReport?
     /// The last report a live message carried, so the same Alarm sounds the siren once whichever transport is first.
     private var lastLiveReport: WatchReport?
     /// Phone only: the owner tapped "I have it" on the watch at this time (ADR-0015).
