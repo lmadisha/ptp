@@ -2,16 +2,14 @@ import PTPCore
 import SwiftUI
 
 struct ContentView: View {
-    private static let heartbeatID = UUID()
-
     @Environment(\.scenePhase) private var scenePhase
-    @State private var exchange = TokenExchange()
     @State private var ranging = Ranging()
     @State private var liveActivity = LiveActivityController()
-    @State private var alarmHistory = AlarmHistory()
-    @State private var siren = Siren()
-    @State private var heartbeat = HeartbeatSender(sessionID: ContentView.heartbeatID)
+    @State private var heartbeat = HeartbeatSender(sessionID: PTPApp.heartbeatID)
     @AppStorage(OnboardingView.finishedKey) private var onboarded = false
+    let exchange: TokenExchange
+    let alarmHistory: AlarmHistory
+    let siren: Siren
     let visitLearner: VisitLearner
     let placeWatcher: PlaceWatcher
     private let readingLog = ReadingLog.shared
@@ -95,13 +93,14 @@ struct ContentView: View {
             }
             ranging.onSample = { [readingLog] in readingLog.log(distance: $0, source: .uwb) }
             heartbeat.onBeat = { [readingLog] in readingLog.log(distance: nil, source: .ble) }
-            exchange.onWatchReport = { [siren] in siren.receive($0, live: $1) }
-            exchange.onWatchState = { [alarmHistory] in
-                alarmHistory.watchStateChanged(to: $0)
+            // A callback, not `.onChange`, so the Lock Screen turns red while the phone is locked. `PTPApp` logs it.
+            let logWatchState = exchange.onWatchState
+            exchange.onWatchState = {
+                logWatchState?($0)
                 updateLiveActivity()
             }
-            exchange.onIHaveIt = { [alarmHistory] in alarmHistory.iHaveIt(at: $0) }
-            placeWatcher.onSafePlaceArrival = { [exchange] in exchange.publishSafePlaceArrival(at: $0) }
+            // Again here: a launch before the first unlock may have read no settings. Unchanged values aren't resent.
+            SettingsView.publishAlertDistances(to: exchange)
             #if DEBUG
             // Simulator evidence only: feeds the debug argument's state into the log.
             alarmHistory.watchStateChanged(to: Self.watchState(exchange).flatMap(PTPState.init(rawValue:)))
@@ -111,11 +110,8 @@ struct ContentView: View {
                 siren.receive(WatchReport(state: .alarm, sentAt: .now), live: true)
             }
             #endif
-            exchange.publishHeartbeatID(Self.heartbeatID)
-            SettingsView.publishAlertDistances(to: exchange)
             // Before onboarding, its pages start these so iOS asks for each permission after its reason.
             if onboarded { ranging.start(exchange: exchange) }
-            exchange.start()
             if onboarded { heartbeat.start() }
         }
         .fullScreenCover(isPresented: .constant(!onboarded)) {
@@ -128,6 +124,7 @@ struct ContentView: View {
             guard scenePhase == .active else { return }
             liveActivity.start()
             updateLiveActivity()
+            siren.resume()
         }
     }
 }

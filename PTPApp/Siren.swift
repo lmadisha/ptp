@@ -24,7 +24,8 @@ final class Siren {
         }
     }
 
-    private func resume() {
+    /// Also called when PTP comes to the front: iOS may refuse to start audio in a background launch.
+    func resume() {
         guard isSounding else { return }
         try? AVAudioSession.sharedInstance().setActive(true)
         try? engine.start()
