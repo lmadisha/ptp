@@ -26,9 +26,9 @@ Write down as you go: iPhone model and iOS version, watch model and watchOS vers
 
    | Screen | Expect |
    |---|---|
-   | iPhone | "Watch link: paired · app installed · reachable", then "Ranging" and a distance |
-   | iPhone | "Heartbeat: answering" |
-   | iPhone | "Log: N rows", with N climbing |
+   | iPhone | A distance on the main screen, with "Watch link: paired · app installed · reachable" and "Ranging" under **Diagnostics** |
+   | iPhone | "Heartbeat: answering" under **Diagnostics** |
+   | iPhone | "Log: N rows" under **Diagnostics** on the main screen, with N climbing |
    | Watch | "iPhone link: reachable", then "Ranging" and a distance |
    | Watch | "Heartbeat: receiving" and "Last beat" staying near 1 second |
    | Watch | "Log: N rows", with N climbing |

@@ -125,7 +125,7 @@ Volume up, silent switch on. PTP open on both devices.
 6. Settings › **Sound a siren on this iPhone** off, then repeat step 1: the watch alarms, the iPhone stays quiet with no red screen. Turn it back on.
 
 ### T7. "I have it" is logged (home session)
-Note "Alarm log: N events" on the iPhone.
+Note "Alarm log: N events" on the iPhone (under **Diagnostics**).
 1. Arm, walk away until the Warning, tap **I have it**: N goes up by 1.
 2. Raise an Alarm and tap **I have it**: N goes up by 3 (alarm, ihaveit, armed).
 3. Close the phone app, raise a Warning, tap **I have it**, then reopen the phone app: N goes up by 1.
