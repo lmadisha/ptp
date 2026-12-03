@@ -169,7 +169,9 @@ Steps and a results sheet: [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md). It also has the
 - [ ] App Review notes that explain the safety use of background runtime, with a short demo video.
 - [ ] App Store listing: screenshots, description, and a clear statement that the app does not lock the phone itself.
 - [x] Pricing decision — free + optional tip jar (ADR-0020, #134).
-- [ ] Create the three tip products in App Store Connect (owner).
+- [x] Create the three tip products in App Store Connect (owner): app record and tips created as drafts (#146).
+- [ ] Sign the Paid Apps Agreement in App Store Connect after updating the legal entity details (owner). Tips can't load in a release build until it's signed.
+- [ ] Add a review screenshot of the purchase sheet to each tip and submit the tips with version 1.0 (owner).
 
 ### Gate 3
 | Check | Pass |

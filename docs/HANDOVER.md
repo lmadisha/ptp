@@ -31,7 +31,7 @@ For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every
 1. **Gate 0 is closed** (2026-12-03, owner's decision, #110). Its unmeasured items, the 4-hour battery run and the trace recordings, moved into Gate 1.
 2. **Gate 1 is being tested** by the owner with [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md). Wait for the results sheet; don't guess. Log it with `/log-field-drill`, and cut traces from the logs with `scripts/cut_trace.py` (see TESTING §2). If the battery run (drill E) fails, follow the plan's fallback (Bluetooth heartbeat only) and re-plan.
 3. **Gate 2 runs alongside** with [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md): several of its drills ride along on Gate 1's 14 days. Log its sheet the same way, then tick the Phase 2 tasks that passed.
-4. **Owner items for Phase 3:** run `TipJarTests` with ⌘U in Xcode and confirm it passes; create the three tip products (`com.lmadisha.ptp.tip.small|medium|large`) in App Store Connect.
+4. **Owner items for Phase 3:** run `TipJarTests` with ⌘U in Xcode and confirm it passes. The App Store Connect app record exists (Apple ID 6842663517, SKU `ptp-ios`) and the three tips are drafts. Update the legal entity details and sign the Paid Apps Agreement in App Store Connect. Tips can't load in a release build until it's signed. Add a review screenshot of the purchase sheet to each tip and submit the tips with version 1.0.
 5. **After both gates pass:** finalise the Phase 3 drafts, then open the `develop` → `main` promotion PR (the owner chose to wait for the gates).
 
 ## Device checks the owner still owes
