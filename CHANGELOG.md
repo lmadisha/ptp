@@ -59,6 +59,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `PTPAppTests` target with a StoreKit test for the tip jar: load three tips, buy one, see the thank-you. It runs from Xcode; the command line skips it because of an iOS 26 Simulator StoreKit bug (#140).
 
 ### Changed
+- HANDOVER refreshed for the Phase 3 work: status, owner items (⌘U tip test, App Store Connect products), StoreKit CLI testing gotcha, demo launch arguments, and the resolved audit items (#142).
 - UI touch-up: the iPhone main screen is a list with a status hero (watch state, distance), a "Start an event" section, Settings and export rows, and the link, ranging, heartbeat and log lines under a Diagnostics disclosure. Event rows dim when the phone can't ask. Watch state screens get SF Symbols, a large distance readout and prominent "Arm" and "I have it" buttons. Both apps use the logo red #D62839 as accent colour. Runbooks and the tester guide point to the new places (#136).
 - Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).
 - Refreshed the handover with Gate 0 closure, Phase 1 and 2 status, and links to the device runbooks. Updated resolved audit findings (#118).

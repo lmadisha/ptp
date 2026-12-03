@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #142 handover refresh
+
+Scope: `docs/HANDOVER.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `delete` | The "Open audit items" list named items already removed in #122 and #136. | `applied`: replaced with a pointer to `audit-findings.md`. |
+
 ## 2026-12-03 · #140 StoreKit test
 
 Scope: the `PTPAppTests` target, `TipJarTests` and the scheme's Test action.
