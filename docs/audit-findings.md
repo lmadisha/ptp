@@ -12,6 +12,23 @@ Scope: `TipJar`, the Settings section, `Tips.storekit`, the scheme, ADR-0020 and
 | `yagni` | Persisting a "has tipped" flag or tip history. | `applied`: not stored; the thank-you lasts until Settings closes. |
 | `native` | A receipt check or server validation. | `applied`: StoreKit 2's `VerificationResult` only. |
 
+## 2026-12-03 · #136 UI touch-up
+
+Scope: the diff (`PTPApp/ContentView.swift`, `PTPWatch/StateScreens.swift`, accent colours, runbooks).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `native` | A colour/token file or custom fonts from the Stitch design system. | `applied`: one asset-catalog AccentColor per app plus system colours and SF fonts; no token layer. |
+| `yagni` | Stitch's tab bar (Monitor/Events/Settings). | `applied`: dropped; there is no Events screen to tab to. |
+
+## 2026-12-03 · #135 app icon
+
+Scope: the two `AppIcon.appiconset` folders and `docs/assets/README.md`.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `native` | Per-size icon PNGs or a build-time render script. | `applied`: one 1024 px universal image per target; Xcode makes the sizes. The render steps live in `docs/assets/README.md`. |
+
 ## 2026-12-03 · #132 privacy manifest
 
 | Tag | Finding | Status |

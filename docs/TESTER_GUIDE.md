@@ -15,7 +15,7 @@ Open PTP on both devices. On the iPhone, tap **Get started** and follow the Blue
 ## Arm for an outing
 
 - **Manual.** Tap **Arm** on the watch, or add **Arm PTP** to your watch face and tap it.
-- **Event mode.** Choose **Event 2 hours**, **Event 4 hours** or **Event until home** on the watch or on the iPhone with PTP open on your disarmed watch. In iPhone **Settings**, use **Mark here as safe** at home. Events can end at a marked safe place. **Event until home** has a 12-hour cap.
+- **Event mode.** Choose **Event 2 hours**, **Event 4 hours** or **Event until home** on the watch or under **Start an event** on the iPhone with PTP open on your disarmed watch. In iPhone **Settings**, use **Mark here as safe** at home. Events can end at a marked safe place. **Event until home** has a 12-hour cap.
 - **Place prompts.** Use **Mark here as risky** in iPhone **Settings** to flag a place. If **New area** or **Risky place** appears on the watch, tap **Arm** there.
 
 ## Respond to an alert

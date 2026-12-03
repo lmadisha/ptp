@@ -55,8 +55,10 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Draft App Store Connect privacy answers, permission strings, and privacy manifest follow-up (`docs/APP_STORE_PRIVACY.md`, #125).
 - Draft TestFlight tester guide (`docs/TESTER_GUIDE.md`): setup, arming, false-alarm reports and diagnostics export (#124).
 - Optional tip jar: a "Support PTP" section in iPhone Settings with three StoreKit 2 consumable tips that unlock nothing, hidden when the products don't load. `PTPApp/Tips.storekit` for Simulator testing. PTP stays free (ADR-0020, #134).
+- App icon for iPhone and Apple Watch from `docs/assets/icon-simple.svg`: one 1024 px sRGB PNG per target, no alpha (#135).
 
 ### Changed
+- UI touch-up: the iPhone main screen is a list with a status hero (watch state, distance), a "Start an event" section, Settings and export rows, and the link, ranging, heartbeat and log lines under a Diagnostics disclosure. Event rows dim when the phone can't ask. Watch state screens get SF Symbols, a large distance readout and prominent "Arm" and "I have it" buttons. Both apps use the logo red #D62839 as accent colour. Runbooks and the tester guide point to the new places (#136).
 - Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).
 - Refreshed the handover with Gate 0 closure, Phase 1 and 2 status, and links to the device runbooks. Updated resolved audit findings (#118).
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).

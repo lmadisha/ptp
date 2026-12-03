@@ -35,55 +35,94 @@ struct ContentView: View {
     }
 
     private var main: some View {
-        VStack {
-            Text("PTP").font(.largeTitle).bold()
-            Text("Phone Theft Prevention — setup build")
-                .font(.footnote)
+        let state = Self.watchState(exchange)
+        let watchState = state.flatMap(PTPState.init(rawValue:))
+        let (symbol, tint) = Self.watchStatusAppearance(watchState)
+        // The phone can ask the watch to arm, never to disarm (ADR-0008).
+        let canAsk = exchange.isReachable && watchState == .disarmed
+        let reason =
+            exchange.eventRequestFailed
+            ? "The watch didn't get the request. Open PTP on your watch and try again."
+            : watchState == .disarmed || watchState == nil
+                ? "Open PTP on your watch to start an event from here."
+                : "An event can be started when the watch is disarmed."
+
+        return List {
+            Section {
+                VStack(spacing: 8) {
+                    Image(systemName: symbol)
+                        .font(.system(size: 56))
+                        .foregroundStyle(tint)
+                        .accessibilityHidden(true)
+                    Text("Watch: \(state?.capitalized ?? "no state received")")
+                        .font(.title2.bold())
+                    Text(ranging.distanceMeters.map { String(format: "%.1f m", $0) } ?? "—")
+                        .font(.system(.largeTitle, design: .rounded).monospacedDigit().bold())
+                    Text("Your watch alarms if your iPhone is left behind.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    if ranging.isUnavailable || exchange.peerIsBluetoothOnly {
+                        Text("Bluetooth only · less precise. PTP judges by signal strength, so it may warn later, or while the phone is close.")
+                            .font(.footnote).foregroundStyle(.orange)
+                    }
+                }
                 .multilineTextAlignment(.center)
-            Text(exchange.linkStatus).font(.footnote)
-            Text(ranging.state).font(.footnote)
-            if ranging.isUnavailable || exchange.peerIsBluetoothOnly {
-                Text("Bluetooth only · less precise. PTP judges by signal strength, so it may warn later, or while the phone is close.")
-                    .font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center)
-            }
-            Text(ranging.distanceMeters.map { String(format: "%.1f m", $0) } ?? "—")
-            Text(heartbeat.state).font(.footnote)
-            Text("Watch: \(Self.watchState(exchange)?.capitalized ?? "no state received")").font(.footnote)
-            Text("Log: \(readingLog.rows) rows").font(.footnote)
-            Text("Alarm log: \(alarmHistory.count) events").font(.footnote)
-            ShareLink("Export alarm log", item: AlarmLogExport(), preview: SharePreview("PTP alarm log"))
-                .font(.footnote)
-                .disabled(alarmHistory.count == 0)
-            NavigationLink("Settings") {
-                SettingsView(exchange: exchange, visitLearner: visitLearner, placeWatcher: placeWatcher)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical)
+                .accessibilityElement(children: .combine)
             }
 
-            // The phone can ask the watch to arm, never to disarm (ADR-0008).
-            let watchState = Self.watchState(exchange).flatMap(PTPState.init(rawValue:))
-            let canAsk = exchange.isReachable && watchState == .disarmed
-            let reason =
-                exchange.eventRequestFailed
-                ? "The watch didn't get the request. Open PTP on your watch and try again."
-                : watchState == .disarmed || watchState == nil
-                    ? "Open PTP on your watch to start an event from here."
-                    : "An event can be started when the watch is disarmed."
-            ForEach(DetectionConfig.standard.eventDurations, id: \.self) { duration in
-                Button("Event \(duration.formatted(.units(allowed: [.hours], width: .wide)))") {
-                    exchange.requestEvent(for: duration)
+            Section {
+                ForEach(DetectionConfig.standard.eventDurations, id: \.self) { duration in
+                    Button {
+                        exchange.requestEvent(for: duration)
+                    } label: {
+                        Label("Event \(duration.formatted(.units(allowed: [.hours], width: .wide)))", systemImage: "timer")
+                            .foregroundStyle(canAsk ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                    }
+                    .disabled(!canAsk)
+                    .accessibilityHint(canAsk ? "Asks your watch to arm for this long" : reason)
                 }
-                .buttonStyle(.bordered)
-                .disabled(!canAsk)
-                .accessibilityHint(canAsk ? "Asks your watch to arm for this long" : reason)
-            }
-            Button("Event until home") { exchange.requestEvent(for: DetectionConfig.standard.eventUntilHomeLimit) }
-                .buttonStyle(.bordered)
+                Button {
+                    exchange.requestEvent(for: DetectionConfig.standard.eventUntilHomeLimit)
+                } label: {
+                    Label("Event until home", systemImage: "house")
+                        .foregroundStyle(canAsk ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                }
                 .disabled(!canAsk)
                 .accessibilityHint(canAsk ? "Asks your watch to arm until you reach a safe place" : reason)
-            if !canAsk || exchange.eventRequestFailed {
-                Text(reason).font(.footnote).multilineTextAlignment(.center)
+            } header: {
+                Text("Start an event")
+            } footer: {
+                if !canAsk || exchange.eventRequestFailed {
+                    Text(reason).font(.footnote)
+                }
+            }
+
+            Section {
+                NavigationLink {
+                    SettingsView(exchange: exchange, visitLearner: visitLearner, placeWatcher: placeWatcher)
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+                ShareLink("Export alarm log", item: AlarmLogExport(), preview: SharePreview("PTP alarm log"))
+                    .disabled(alarmHistory.count == 0)
+            }
+
+            Section {
+                DisclosureGroup("Diagnostics") {
+                    Group {
+                        Text(exchange.linkStatus)
+                        Text(ranging.state)
+                        Text(heartbeat.state)
+                        Text("Log: \(readingLog.rows) rows")
+                        Text("Alarm log: \(alarmHistory.count) events")
+                    }
+                    .font(.footnote)
+                }
             }
         }
-        .padding()
+        .navigationTitle("PTP")
         .fullScreenCover(isPresented: Binding(get: { siren.isSounding }, set: { _ in })) {
             SirenView(siren: siren)
         }
@@ -127,6 +166,17 @@ struct ContentView: View {
             siren.resume()
         }
     }
+
+    private static func watchStatusAppearance(_ state: PTPState?) -> (symbol: String, tint: Color) {
+        switch state {
+        case nil: ("applewatch.slash", .secondary)
+        case .disarmed: ("shield", .secondary)
+        case .armed: ("checkmark.shield.fill", .green)
+        case .warning: ("exclamationmark.shield.fill", .orange)
+        case .alarm: ("exclamationmark.shield.fill", .accentColor)
+        case .lost: ("iphone.slash", .accentColor)
+        }
+    }
 }
 
 /// Full screen while the siren sounds. Only the owner's Face ID or passcode, or the watch, stops it.
@@ -142,13 +192,13 @@ private struct SirenView: View {
             Button("Stop siren") { Task { await siren.stopAsOwner() } }
                 .buttonStyle(.borderedProminent)
                 .tint(.white)
-                .foregroundStyle(.red)
+                .foregroundStyle(Color.accentColor)
                 .accessibilityHint("Asks for Face ID or the passcode")
         }
         .padding()
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.red)
+        .background(Color.accentColor)
         .interactiveDismissDisabled()
     }
 }

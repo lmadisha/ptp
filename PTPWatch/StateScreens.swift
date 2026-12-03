@@ -8,16 +8,30 @@ struct DisarmedView: View {
     var body: some View {
         ScrollView {
             VStack {
-                Text("Disarmed").font(.headline).accessibilityAddTraits(.isHeader)
+                Label("Disarmed", systemImage: "shield")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Button("Arm") { session.arm(.normal) }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color.accentColor)
                 ForEach(DetectionConfig.standard.eventDurations, id: \.self) { duration in
-                    Button("Event \(duration.formatted(.units(allowed: [.hours], width: .wide)))") {
+                    Button {
                         session.armEvent(for: duration)
+                    } label: {
+                        Label("Event \(duration.formatted(.units(allowed: [.hours], width: .wide)))", systemImage: "timer")
                     }
                 }
-                Button("Event until home") { session.armEvent(for: DetectionConfig.standard.eventUntilHomeLimit) }
-                    .accessibilityHint("Ends at a safe place you marked on your iPhone")
-                NavigationLink("Diagnostics") { diagnostics }
+                Button {
+                    session.armEvent(for: DetectionConfig.standard.eventUntilHomeLimit)
+                } label: {
+                    Label("Event until home", systemImage: "house")
+                }
+                .accessibilityHint("Ends at a safe place you marked on your iPhone")
+                NavigationLink {
+                    diagnostics
+                } label: {
+                    Label("Diagnostics", systemImage: "wrench.and.screwdriver")
+                }
             }
         }
     }
@@ -35,7 +49,10 @@ struct ArmedView: View {
 
         ScrollView {
             VStack {
-                Text("Armed").font(.headline).accessibilityAddTraits(.isHeader)
+                Label("Armed", systemImage: "checkmark.shield.fill")
+                    .font(.headline)
+                    .foregroundStyle(.green)
+                    .accessibilityAddTraits(.isHeader)
                 if session.isUntilHome {
                     Text("Event · until home").font(.footnote)
                 } else if let end = session.eventEndsAt {
@@ -47,6 +64,7 @@ struct ArmedView: View {
                     Text(session.rssi.map { "Signal \($0) dBm" } ?? "No signal reading yet").font(.footnote)
                 } else {
                     Text(distanceText ?? "—")
+                        .font(.system(size: 40, weight: .semibold, design: .rounded).monospacedDigit())
                         .accessibilityLabel("Distance")
                         .accessibilityValue(Text(distanceText ?? "Unavailable"))
                     if distance == nil {
@@ -55,6 +73,7 @@ struct ArmedView: View {
                             .font(.footnote)
                     }
                     ProgressView(value: progress)
+                        .tint(.green)
                         .accessibilityLabel("Distance relative to alert threshold")
                         .accessibilityValue(Text(progress.formatted(.percent.precision(.fractionLength(0)))))
                 }
@@ -64,6 +83,7 @@ struct ArmedView: View {
                 Button("Disarm") { session.disarm() }
             }
         }
+        .containerBackground(Color.green.opacity(0.3).gradient, for: .navigation)
     }
 }
 
@@ -75,16 +95,23 @@ struct WarningView: View {
 
         ScrollView {
             VStack {
-                Text("Warning").font(.headline).accessibilityAddTraits(.isHeader)
+                Label("Warning", systemImage: "exclamationmark.shield.fill")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text(distanceText ?? "—")
+                    .font(.system(size: 40, weight: .semibold, design: .rounded).monospacedDigit())
                     .accessibilityLabel("Distance")
                     .accessibilityValue(Text(distanceText ?? "Unavailable"))
                 if let seconds = session.secondsToAlarm {
                     Text("Alarm in \(seconds) s")
+                        .font(.title3.bold())
                         .accessibilityLabel("Time until alarm")
                         .accessibilityValue(Text(Duration.seconds(seconds).formatted(.units(allowed: [.seconds]))))
                 }
                 Button("I have it") { session.iHaveIt() }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.white)
+                    .foregroundStyle(.orange)
             }
         }
         .containerBackground(Color.orange.gradient, for: .navigation)
@@ -97,14 +124,19 @@ struct AlarmView: View {
     var body: some View {
         ScrollView {
             VStack {
-                Text("Alarm").font(.headline).accessibilityAddTraits(.isHeader)
+                Label("Alarm", systemImage: "exclamationmark.shield.fill")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 // First, where Warning has it: a tap that lands as the screen changes must not mark the phone lost.
                 Button("I have it") { session.iHaveIt() }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.white)
+                    .foregroundStyle(Color.accentColor)
                 Button("Mark as Lost") { session.markAsLost() }
                 Button("Disarm") { session.disarm() }
             }
         }
-        .containerBackground(Color.red.gradient, for: .navigation)
+        .containerBackground(Color.accentColor.gradient, for: .navigation)
     }
 }
 
