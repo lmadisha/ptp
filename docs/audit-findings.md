@@ -230,8 +230,6 @@ Scope: whole repo, mainly `Packages/PTPStore/Sources/PTPStore/PlaceStore.swift` 
 | Tag | Finding | Status |
 |---|---|---|
 | `shrink` | `PlaceStore` repeats `AlarmLog`'s schema-version switch and retention arithmetic, and `VisitLearner` repeats `AlarmHistory`'s file protection and backup exclusion (about 25 lines each). | `applied (#120)`: all three stores use `Database.migrate(toVersion1:)`. `AlarmLog` and `PlaceStore` share the retention duration conversion. `openStore` already shared file protection and backup exclusion. |
-| `yagni` | `PlaceStore.visitCount(area:now:)` has no caller yet. | `open`: the new-area prompt (next 2.1 task) is its caller. Delete it if that task changes course. |
-| `shrink` | `PlaceStore` repeats `AlarmLog`'s schema-version switch and retention arithmetic, and `VisitLearner` repeats `AlarmHistory`'s file protection and backup exclusion (about 25 lines each). | `open`: two copies; share a helper when a third store arrives (risky and safe places). |
 | `yagni` | `PlaceStore.visitCount(area:now:)` has no caller yet. | `applied (#78)`: the new-area prompt calls `PlaceStore.isNewArea`, which uses `visitCount`. |
 | `shrink` | `VisitLearner.init(now:)` took a date nobody passed. | `applied`: plain `init()`. |
 | `yagni` | A row per cell with a running count and a last-visit time, beside the per-visit rows. | `applied`: not built. A `COUNT(*)` over per-day rows answers the question. |
