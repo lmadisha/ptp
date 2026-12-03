@@ -11,6 +11,14 @@ Scope: docs only (`docs/APP_STORE_PRIVACY.md`).
 |---|---|---|
 | `yagni` | Separate privacy summaries for reviewers and testers would repeat the existing data inventory. | `applied`: one questionnaire draft links to `docs/PRIVACY.md`. |
 
+## 2026-12-03 · #124 tester guide
+
+Scope: the one-page TestFlight tester guide.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Separate guides for iPhone and watch testers would duplicate setup and diagnostics steps. | `applied`: both devices are covered in one guide. |
+
 ## 2026-12-03 · #122 spike leftovers
 
 Scope: `TokenExchange`, the `PTPCore` version enum and test, and the iPhone and watch setup subtitles.
