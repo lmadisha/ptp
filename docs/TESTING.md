@@ -48,7 +48,7 @@ Run these before each phase gate, on at least two watch models:
 | 4 h armed, normal use | 2 | Under 15% watch battery |
 | Club or crowd simulation, phone in pocket | 3 sessions | No false alarm |
 
-For Gate 0, see [GATE0_RUNBOOK.md](GATE0_RUNBOOK.md) (closed 2026-12-03). For Gate 1, follow [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md): it has the exact drills, the 4-hour sessions and the trace recordings.
+For Gate 0, see [GATE0_RUNBOOK.md](GATE0_RUNBOOK.md) (closed 2026-12-03). For Gate 1, follow [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md): it has the exact drills, the 4-hour sessions and the trace recordings. For Gate 2 and the Phase 2 task drills, follow [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md).
 
 Log each drill in `docs/drills/YYYY-MM-DD.md`: device models, OS versions, results, notes.
 

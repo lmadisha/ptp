@@ -151,6 +151,8 @@ Steps and a results sheet: [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md). It also carries
 | Event mode auto-disarms at home | 10 out of 10 |
 | App still works if location permission is refused | Event mode and manual arming work |
 
+Steps and a results sheet: [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md). It also has the drill each Phase 2 task waits for.
+
 ---
 
 ## Phase 3 — Beta and launch (weeks 10–12)

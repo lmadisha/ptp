@@ -3,6 +3,14 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #114 Gate 2 runbook
+
+Scope: docs only (`docs/GATE2_RUNBOOK.md`, HANDOVER, the plan, TESTING).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | HANDOVER and the runbook both held the Phase 2 drills. | `applied`: the per-PR notes left HANDOVER; it points to the runbook. |
+
 ## 2026-12-03 · #112 trace replay
 
 Scope: the diff (`ReadingRow.swift`, `TraceReplayTests.swift`, `scripts/cut_trace.py`, docs).
