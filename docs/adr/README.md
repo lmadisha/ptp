@@ -23,6 +23,7 @@ One file per significant decision. Never edit an accepted ADR's decision. Write 
 | [0017](0017-first-launch-onboarding.md) | First-launch onboarding asks each permission after its reason | Proposed |
 | [0018](0018-bluetooth-only-mode.md) | Bluetooth-only mode is the signal-strength path, detected and labelled | Proposed |
 | [0019](0019-event-ends-at-a-safe-place.md) | An Event ends at a safe place when the phone reports arriving there and the watch agrees | Proposed |
+| [0020](0020-free-app-with-storekit-tip-jar.md) | PTP is free, with an optional StoreKit 2 tip jar that unlocks nothing | Proposed |
 
 ## Template
 ```markdown

@@ -50,6 +50,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Trace replay: `TraceReplayTests` runs each fixture in `Packages/PTPCore/Tests/Fixtures/` through `PTPStateMachine` as the watch drives it and checks its expected outcome; a fixture without an expectation fails. `scripts/cut_trace.py` cuts one drill out of a watch log into a fixture with time counted from arming. No fixtures yet: they come from the Gate 1 logs (#112).
 - Gate 2 runbook (`docs/GATE2_RUNBOOK.md`): drills for the four Gate 2 checks and one for each Phase 2 task, with a results sheet and which drills fit around Gate 1. It replaces the Phase 2 per-PR notes in HANDOVER (#114).
 - Draft TestFlight tester guide (`docs/TESTER_GUIDE.md`): setup, arming, false-alarm reports and diagnostics export (#124).
+- Optional tip jar: a "Support PTP" section in iPhone Settings with three StoreKit 2 consumable tips that unlock nothing, hidden when the products don't load. `PTPApp/Tips.storekit` for Simulator testing. PTP stays free (ADR-0020, #134).
 
 ### Changed
 - Removed the unused token exchange status and the spike-era core version from the setup subtitles (#122).

@@ -168,7 +168,8 @@ Steps and a results sheet: [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md). It also has the
 - [ ] Privacy nutrition labels: precise location used on-device only, not linked to identity, not collected.
 - [ ] App Review notes that explain the safety use of background runtime, with a short demo video.
 - [ ] App Store listing: screenshots, description, and a clear statement that the app does not lock the phone itself.
-- [ ] Pricing decision (see open questions in the design doc).
+- [x] Pricing decision — free + optional tip jar (ADR-0020, #134).
+- [ ] Create the three tip products in App Store Connect (owner).
 
 ### Gate 3
 | Check | Pass |

@@ -3,6 +3,15 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #134 tip jar
+
+Scope: `TipJar`, the Settings section, `Tips.storekit`, the scheme, ADR-0020 and docs.
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Persisting a "has tipped" flag or tip history. | `applied`: not stored; the thank-you lasts until Settings closes. |
+| `native` | A receipt check or server validation. | `applied`: StoreKit 2's `VerificationResult` only. |
+
 ## 2026-12-03 · #124 tester guide
 
 Scope: the one-page TestFlight tester guide.
