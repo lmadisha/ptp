@@ -80,6 +80,7 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
   - Alarm → Armed: owner taps "I have it"
 - [x] Every timing and threshold lives in a `DetectionConfig` struct, never hard-coded.
 - [ ] Unit tests that replay the Phase 0 trace files and assert the expected state at each moment.
+  - Built (#112): `TraceReplayTests` replays every fixture and checks its outcome (first Warning and Alarm times against TESTING.md §2), and `scripts/cut_trace.py` makes fixtures from watch logs. Not ticked until the Gate 1 logs are in as fixtures.
 
 ### 1.2 Watch app
 - [x] Armed screen: live distance, threshold bar, Disarm button.

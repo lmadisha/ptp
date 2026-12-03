@@ -3,6 +3,16 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #112 trace replay
+
+Scope: the diff (`ReadingRow.swift`, `TraceReplayTests.swift`, `scripts/cut_trace.py`, docs).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `yagni` | Considered a `TraceReplay` type in `PTPCore` and a fixture manifest file. | `wontfix`: only the tests replay traces, so the replay and the expectations live in the test file. |
+| `native` | Considered SwiftPM resources for the fixtures. | `wontfix`: `#filePath` finds `Tests/Fixtures` without a `Package.swift` change. |
+| `shortcut` | The replay ticks without pause, so a suspended app is not modelled (`ponytail:` comment). | `open`: add it if a Gate 1 log shows a suspension that matters. |
+
 ## 2026-12-03 · #110 close Gate 0, Gate 1 runbook
 
 Scope: docs only (`docs/GATE1_RUNBOOK.md`, the plan, HANDOVER, TESTING).

@@ -23,6 +23,15 @@ Each trace has an expected outcome:
 | `airplane-mode.csv` | Alarm 3 s after the last signal (the app notices it up to one `tickInterval`, 0.5 s, later) |
 | `bag-noise.csv` | No Alarm |
 
+**Adding a trace** (from a Gate 1 drill, say):
+1. Cut the drill out of the raw watch log. `--start` is when the watch was armed, `--mark` the separation from the results sheet:
+   `scripts/cut_trace.py ptp-watch-….diagnostics.csv --start 14:02:10 --end 14:02:55 --mark 14:02:31 -o Packages/PTPCore/Tests/Fixtures/table-walk-away.csv`
+   For a signal-loss drill, end at the last reading before the silence. The fixture keeps the six columns, with time counted from arming; the raw log stays out of the repo.
+2. Add its expectation to `traces` in `Packages/PTPCore/Tests/PTPCoreTests/TraceReplayTests.swift`, using the separation offset the script printed. A fixture without one fails the suite.
+3. Run `swift test --package-path Packages/PTPCore`. The replay prints a table (expected, result, first Warning, first Alarm) for the PR.
+
+The replay drives the state machine as the watch does: arm at 0, each row as a sample, a tick every `tickInterval`. It doesn't model a suspended app.
+
 **Rules:**
 - Any change to `DetectionConfig` must keep all traces passing.
 - A new false alarm found in beta becomes a new trace.

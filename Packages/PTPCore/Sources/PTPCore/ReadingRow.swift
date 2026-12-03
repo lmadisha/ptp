@@ -30,4 +30,15 @@ public struct ReadingRow: Sendable, Equatable {
         let signal = rssi.map { String($0) } ?? ""
         return "\(tMs),\(distance),\(source.rawValue),\(appState),\(battery),\(signal)"
     }
+
+    /// Reads a line written by `csvLine`. Older logs without the `rssi_dbm` column still read.
+    public init?(csvLine: Substring) {
+        let fields = csvLine.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+        guard (5...6).contains(fields.count), let tMs = Int64(fields[0]),
+            let source = ReadingSource(rawValue: fields[2])
+        else { return nil }
+        self.init(
+            tMs: tMs, distanceMeters: Float(fields[1]), source: source, appState: fields[3],
+            batteryPercent: Int(fields[4]), rssi: fields.count == 6 ? Int(fields[5]) : nil)
+    }
 }
