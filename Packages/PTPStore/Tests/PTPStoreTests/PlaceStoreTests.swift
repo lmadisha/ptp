@@ -5,6 +5,13 @@ import Testing
 private let day: TimeInterval = 86_400
 private let start = Date(timeIntervalSince1970: 1_800_057_600)
 
+/// The standard rules without the first-weeks learning period, to test the visit threshold on its own.
+private var learned: StoreConfig {
+    var config = StoreConfig.standard
+    config.placeLearningPeriod = .zero
+    return config
+}
+
 @Test func placeAreaFloorsCoordinatesToTheGrid() {
     #expect(PlaceStore.area(latitude: -0.0001, longitude: 0.0026) == "-1:1")
     #expect(PlaceStore.area(latitude: -0.0024, longitude: 0.0049) == "-1:1")
@@ -53,7 +60,7 @@ private let start = Date(timeIntervalSince1970: 1_800_057_600)
 
 @Test(arguments: [0, 1, 2, 3])
 func newAreaRequiresThreeEarlierVisitDaysToBecomeFamiliar(visitDays: Int) throws {
-    let store = try PlaceStore(path: ":memory:", now: start)
+    let store = try PlaceStore(path: ":memory:", config: learned, now: start)
     for offset in 0..<visitDays {
         let arrival = start + day * Double(offset)
         try store.recordVisit(area: "0:0", arrival: arrival, now: arrival)
@@ -74,13 +81,47 @@ func newAreaRequiresThreeEarlierVisitDaysToBecomeFamiliar(visitDays: Int) throws
 }
 
 @Test func newAreaUsesConfiguredVisitThreshold() throws {
-    var config = StoreConfig.standard
+    var config = learned
     config.newAreaMinVisits = 1
     let store = try PlaceStore(path: ":memory:", config: config, now: start)
 
     #expect(try store.isNewArea("0:0", now: start))
     try store.recordVisit(area: "0:0", arrival: start, now: start)
     #expect(try !store.isNewArea("0:0", now: start + day))
+}
+
+@Test func standardLearningPeriodIsTwoWeeks() {
+    #expect(StoreConfig.standard.placeLearningPeriod == .seconds(14 * 86_400))
+}
+
+@Test func everyAreaIsNewUntilTheLearningPeriodFromTheFirstVisitDayEnds() throws {
+    let store = try PlaceStore(path: ":memory:", now: start)
+    #expect(try store.isInLearningPeriod(now: start))
+    for offset in 0..<5 {
+        let arrival = start + day * Double(offset)
+        try store.recordVisit(area: "0:0", arrival: arrival, now: arrival)
+    }
+
+    #expect(try store.isNewArea("0:0", now: start + 14 * day - 1))
+    #expect(try !store.isNewArea("0:0", now: start + 14 * day))
+    #expect(try store.isNewArea("1:0", now: start + 14 * day))
+}
+
+@Test func aVisitPastTheRetentionNoLongerEndsTheLearningPeriodBeforeItIsPruned() throws {
+    let store = try PlaceStore(path: ":memory:", now: start)
+    try store.recordVisit(area: "0:0", arrival: start, now: start)
+
+    #expect(try !store.isInLearningPeriod(now: start + 60 * day))
+    #expect(try store.isInLearningPeriod(now: start + 60 * day + 1))
+}
+
+@Test func deletingLearnedPlacesStartsTheLearningPeriodAgain() throws {
+    let store = try PlaceStore(path: ":memory:", now: start)
+    try store.recordVisit(area: "0:0", arrival: start, now: start)
+    #expect(try !store.isInLearningPeriod(now: start + 20 * day))
+
+    try store.deleteAll()
+    #expect(try store.isInLearningPeriod(now: start + 20 * day))
 }
 
 @Test func aRepeatedReportForTheSameAreaAndDayCountsOnce() throws {
