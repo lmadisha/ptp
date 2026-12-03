@@ -8,6 +8,8 @@ public struct StoreConfig: Sendable, Equatable {
     public var placeGridDegrees: Double = 0.0025
     /// Minimum distinct visit days within retention for an area to be familiar.
     public var newAreaMinVisits: Int = 3
+    /// From the earliest stored visit day, how long every area counts as new (ADR-0003, ADR-0011).
+    public var placeLearningPeriod: Duration = .seconds(14 * 24 * 60 * 60)
     /// Decimal places retained for chosen-place coordinates.
     public var chosenPlaceDecimals: Int = 3
     /// Radius of a chosen place in metres.

@@ -5,6 +5,7 @@ public final class PlaceStore {
     private let database: Database
     private let config: StoreConfig
     private let retention: TimeInterval
+    private let learningPeriod: TimeInterval
 
     public static func area(latitude: Double, longitude: Double, config: StoreConfig = .standard) -> String {
         let latitudeIndex = Int(floor(latitude / config.placeGridDegrees))
@@ -16,8 +17,8 @@ public final class PlaceStore {
     public init(path: String, config: StoreConfig = .standard, now: Date) throws {
         database = try Database(path: path)
         self.config = config
-        let components = config.placeRetention.components
-        retention = TimeInterval(components.seconds) + TimeInterval(components.attoseconds) / 1e18
+        retention = Self.seconds(config.placeRetention)
+        learningPeriod = Self.seconds(config.placeLearningPeriod)
 
         switch try database.run("PRAGMA user_version") {
         case [[.real(0)]]:
@@ -56,8 +57,21 @@ public final class PlaceStore {
         return Int(count)
     }
 
+    /// Every area is new while learning is in its first `placeLearningPeriod`, counted from the earliest stored
+    /// visit day, because a few days of visits say little. Safe places are left out by the caller (ADR-0011).
     public func isNewArea(_ area: String, now: Date) throws -> Bool {
-        try visitCount(area: area, now: now) < config.newAreaMinVisits
+        try isInLearningPeriod(now: now) || visitCount(area: area, now: now) < config.newAreaMinVisits
+    }
+
+    /// An empty store is in it, so deleting learned places starts the period again. Only visits within the
+    /// retention count, like `visitCount`, also before they are pruned.
+    public func isInLearningPeriod(now: Date) throws -> Bool {
+        let seconds = now.timeIntervalSince1970
+        let rows = try database.run(
+            "SELECT COALESCE(MIN(visited_day), ?) FROM place_visit WHERE visited_day >= ?",
+            [.real(seconds), .real(seconds - retention)])
+        guard case .real(let first)? = rows.first?.first else { return true }
+        return seconds - first < learningPeriod
     }
 
     public func areaCount() throws -> Int {
@@ -68,6 +82,10 @@ public final class PlaceStore {
 
     public func deleteAll() throws {
         try database.run("DELETE FROM place_visit")
+    }
+
+    private static func seconds(_ duration: Duration) -> TimeInterval {
+        TimeInterval(duration.components.seconds) + TimeInterval(duration.components.attoseconds) / 1e18
     }
 
     private func deleteExpired(now: Date) throws {

@@ -45,6 +45,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - iPhone siren: a full-screen red alarm and a loud two-tone sound while the app is alive. It starts only on a live Alarm message from the watch younger than `DetectionConfig.sirenFreshness` (30 s), and stops with Face ID or the passcode, or when the watch leaves Alarm. Watch states are now stamped, so a late message can't overwrite a newer state (ADR-0013, #88).
 - Siren on/off in iPhone Settings: "Sound a siren on this iPhone", on by default. Off, a live Alarm from the watch leaves the iPhone quiet; the watch still alarms (ADR-0016, #102).
 - Event mode "until home" on the watch and the iPhone, capped at 12 h, and every Event ends when the iPhone reports arriving at a safe place while the watch still hears it. The iPhone sends only the arrival time, never a disarm (ADR-0019, #104).
+- The new-area prompt treats every place as new for the first 14 days of learning, except the owner's safe places such as home and work (`StoreConfig.placeLearningPeriod`, ADR-0011, #106).
 
 ### Changed
 - The planned iPhone siren (2.2) also vibrates and flashes, with the iOS limits noted: no torch or screen flash in the background, and background vibration is best effort (#85).

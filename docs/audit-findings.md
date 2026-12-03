@@ -3,6 +3,20 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-03 · #106 new-area learning period
+
+Scope: the diff (`PlaceStore`, `StoreConfig`, their tests, ADR-0011 and docs).
+
+| Tag | Finding | Status |
+|---|---|---|
+| `shrink` | `placeRetention` and `placeLearningPeriod` both convert a `Duration` to seconds. | `applied`: one private `seconds(_:)` helper. |
+| `yagni` | Considered storing an install or "learning started" date. | `wontfix`: the earliest stored visit day already marks it, and deleting places resets it with no new data. |
+| review | `isInLearningPeriod` took `MIN` over rows not yet pruned, unlike `visitCount`. | `applied`: the query keeps only rows within the retention; test added. |
+| review | ADR said a gap longer than the 60-day retention restarts learning; it is 46 days (60 − 14), and UTC days make the period 13 to 14 days. | `applied`: ADR-0011 and HANDOVER corrected. |
+| review | `VisitLearner.isLearning` (Always granted) and the store's learning period shared a name. | `applied`: the store's is `isInLearningPeriod`. |
+| review | A home not marked safe now prompts on every arrival for two weeks, not three times. Onboarding asks only for risky places. | `open`: noted in ADR-0011 and the #106 drill; revisit if owners forget to mark home. |
+| review | ADR-0011's two "Rejected" bullets sit under the notification-permission decision. | `open`: pre-existing layout, not changed here. |
+
 ## 2026-12-02 · #104 Event until home
 
 Scope: the diff. `DetectionConfig.eventUntilHomeLimit`, `safePlaceArrivedAt` in `TokenExchange`, the safe-place branch in `PlaceWatcher`, the event end in `WatchSession`, the two "Event until home" buttons.
