@@ -14,6 +14,9 @@ final class TipJar {
     private(set) var thanked = false
     private(set) var isPurchasing = false
 
+    /// Starts the listener. Called at launch: StoreKit emits unfinished transactions once, right after launch.
+    static func listen() { _ = transactionUpdates }
+
     // Keep listening after Settings closes so delayed tips can still finish.
     private static let transactionUpdates = Task { @MainActor in
         for await update in Transaction.updates {
@@ -24,7 +27,6 @@ final class TipJar {
     }
 
     func load() async {
-        _ = Self.transactionUpdates
         let availableProducts = try? await Product.products(for: Self.productIDs)
         products = (availableProducts ?? []).sorted { $0.price < $1.price }
     }

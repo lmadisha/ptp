@@ -12,6 +12,7 @@ struct PTPApp: App {
     @State private var siren: Siren
 
     init() {
+        TipJar.listen()
         let learner = VisitLearner()
         let watcher = PlaceWatcher()
         let exchange = TokenExchange()
