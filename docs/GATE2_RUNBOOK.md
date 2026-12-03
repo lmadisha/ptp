@@ -17,7 +17,7 @@ Exact steps for the owner to run on real devices. They answer the four Gate 2 ch
 | 2.2 Mark as Lost hand-off | see G1 | G1 |
 | 2.2 "I have it" is logged | as described | T7 |
 | 2.3 Settings | as described | T8 |
-| 2.3 Onboarding | no prompt before its page | T9 |
+| 2.3 Onboarding | no prompt before its page; the test alarm is received | T9 |
 | 2.3 Export alarm log | as described | T10 |
 | 2.3 Bluetooth-only mode | Warning, then Alarm, without UWB | T11 |
 
@@ -30,7 +30,7 @@ Gate 1's drill D has you armed every day for 14 days, so several drills here rid
 - **One separate session, not on a day you count for drill D:** G4 and T11. Both change permissions; T11 changes how detection works. Put the permissions back afterwards.
 
 ## 0. Set up (once)
-1. Use the build you installed for Gate 1. If you did Gate 1's setup, onboarding is done: note on the results sheet whether any iOS prompt appeared before its onboarding page (T9).
+1. Use the build you installed for Gate 1. If you did Gate 1's setup, onboarding is done. Note whether any iOS prompt appeared before its onboarding page, and whether you ran or skipped the test alarm (T9).
 2. On the iPhone, open PTP › **Settings**:
    - Tap **Learn places** and allow location. iOS offers "While Using App" first. Later it asks on its own whether to keep allowing PTP in the background: choose **Change to Always Allow**. If the button reads "Allow location “Always” in Settings", tap it and choose **Always**.
    - At home, tap **Mark here as safe**. Do the same at work if you want it to count as safe.
@@ -48,7 +48,7 @@ Place names on the results sheet are enough ("café", "station"). Never write ad
 2. Walk away past 15 m until the watch alarms (red, repeating taps).
 3. Start a stopwatch at the first Alarm tap (or film it, as in Gate 1).
 4. On the watch tap **Mark as Lost** and follow the four steps on screen: press the Digital Crown, open Find Devices, tap your iPhone.
-5. Stop the stopwatch when the iPhone's **Mark As Lost** option shows on the watch. Back out of Find Devices, open PTP and tap **I have it**, then **Disarm**.
+5. Stop the stopwatch when the iPhone's **Mark As Lost** option shows on the watch. Back out of Find Devices and open PTP: it shows the Lost screen. Tap **Done** to return to Disarmed.
 6. Record the seconds, and any step whose wording doesn't match what your watchOS shows.
 
 **Pass:** under 15 s in all 10.
@@ -135,8 +135,15 @@ Note "Alarm log: N events" on the iPhone.
 2. Disarm. Close the watch app, set Normal back to **8 m**, open the watch app and arm: back to 8 m.
 3. Event mode distance: set it to 3 m, start **Event 2 hours**, walk away: the Warning comes at about 3 m. Set it back to 4 m.
 
-### T9. Onboarding (from your Gate 1 setup)
-Record whether any iOS prompt came before its own onboarding page, and whether onboarding showed again after a relaunch (it shouldn't).
+### T9. Onboarding (last, after every other drill)
+If in your Gate 1 setup you finished onboarding with the test alarm (the page read "Alarm received"), record that and the two notes below, and skip the reinstall.
+
+Otherwise, at the very end of Gate 2: reinstalling deletes your learned places, marked places and alarm log, so do it only once everything else is recorded.
+1. Delete PTP from the iPhone and install the same build again. Onboarding shows on first launch.
+2. Tap through every page. On **Try an alarm**, open PTP on the watch, tap **Arm**, put the phone down and walk away: the watch warns, then alarms, and the phone page reads **Alarm received**. Tap **I have it** and **Disarm** on the watch, then **Done** on the phone.
+3. Relaunch PTP: onboarding must not show again.
+
+Record whether any iOS prompt came before its own onboarding page, whether "Alarm received" showed, and whether onboarding showed again after a relaunch.
 
 ### T10. Export alarm log (home session, after T6–T7)
 Tap **Export alarm log** › Save to Files. Open `ptp-alarm-log.csv`: a `time,event` header, then one line per event, oldest first, times in UTC. Don't send it to me if it holds anything you'd rather keep; the event names and times are enough on the sheet.
@@ -169,7 +176,7 @@ T5. Complication    | opens Armed __ | seconds to open __
 T6. Siren           | 1 __ | 2 __ | 3 __ | 4 __ | 5 __ | 6 __
 T7. I have it log   | +1 __ | +3 __ | +1 later __
 T8. Settings        | 5 m __ | back to 8 m __ | Event 3 m __
-T9. Onboarding      | early prompt? __ | showed again? __
+T9. Onboarding      | early prompt? __ | Alarm received __ (Gate 1 setup or reinstall) | showed again? __
 T10. Export         | file as described __
 T11. Bluetooth-only | label both screens __ | Warning at about __ m | pocket no alarm __
 ```
