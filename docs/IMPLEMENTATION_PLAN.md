@@ -103,6 +103,15 @@ PTP — Phone Theft Prevention is an iPhone + Apple Watch app. It alerts the own
 
 Steps and a results sheet: [GATE1_RUNBOOK.md](GATE1_RUNBOOK.md). It also carries Gate 0's 4-hour battery run and the trace recordings.
 
+**Closed (2026-12-04), owner's decision (#148).** The owner reports drills A–C passed and daily use so far without a false alarm ([docs/drills/2026-12-04.md](drills/2026-12-04.md)). No results sheet or logs came with it, so:
+- **Not measured:**
+  - the median time to alert;
+  - the 14 days of drill D (the runbook was one day old);
+  - the trace recordings.
+  Plan task 1.1 stays open until fixtures exist.
+- **Battery missed:** 20% in 4 h armed against the under-15% line, and the watch was dead at about 6 h. The owner notes this watch may drain faster than usual. The cause of the 6 h depletion and a 4 h run under 15% are tracked in #149.
+- **The Bluetooth-only fallback** in Gate 0 is not taken for a 5-point miss. It stays the option if #149 can't bring the drain down.
+
 ---
 
 ## Phase 2 — Arming, response and settings (weeks 7–9)
