@@ -3,6 +3,12 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-04 · #148 close Gate 1
+
+Scope: docs only (drill log, the plan, HANDOVER).
+
+Lean: nothing to cut.
+
 ## 2026-12-03 · #146 App Store Connect setup docs
 
 Scope: docs only.

@@ -57,6 +57,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - Optional tip jar: a "Support PTP" section in iPhone Settings with three StoreKit 2 consumable tips that unlock nothing, hidden when the products don't load. `PTPApp/Tips.storekit` for Simulator testing. PTP stays free (ADR-0020, #134).
 - App icon for iPhone and Apple Watch from `docs/assets/icon-simple.svg`: one 1024 px sRGB PNG per target, no alpha (#135).
 - `PTPAppTests` target with a StoreKit test for the tip jar: load three tips, buy one, see the thank-you. It runs from Xcode; the command line skips it because of an iOS 26 Simulator StoreKit bug (#140).
+- Gate 1 drill log (`docs/drills/2026-12-04.md`): the owner's report. Gate 1 is closed by the owner's decision with the battery miss (20% in 4 h, dead at about 6 h) tracked in #149 (#148).
 
 ### Changed
 - HANDOVER refreshed for the Phase 3 work: status, owner items (⌘U tip test, App Store Connect products), StoreKit CLI testing gotcha, demo launch arguments, and the resolved audit items (#142).
