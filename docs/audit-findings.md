@@ -3,6 +3,10 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-07 · #151 App Store screenshot mockups
+
+The approved artwork links from the existing listing storyboard. The mockups add no renderer, generated assets at build time, or runtime dependency. No new over-engineering findings.
+
 ## 2026-12-04 · #148 close Gate 1
 
 Scope: docs only (drill log, the plan, HANDOVER).
