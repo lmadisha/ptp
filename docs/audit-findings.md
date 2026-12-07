@@ -10,6 +10,10 @@ Scope: `Signing.xcconfig`, project base configuration and version, `.gitignore`,
 - `shrink` A `Local.xcconfig.example` file only held one line. Folded into the `Signing.xcconfig` comment. **applied**
 - `Signing.xcconfig` stays: Xcode fails on a missing base configuration file, so the optional `#include?` needs a committed wrapper.
 
+## 2026-12-07 · #151 App Store screenshot mockups
+
+The approved artwork links from the existing listing storyboard. The mockups add no renderer, generated assets at build time, or runtime dependency. No new over-engineering findings.
+
 ## 2026-12-04 · #148 close Gate 1
 
 Scope: docs only (drill log, the plan, HANDOVER).
