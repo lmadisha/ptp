@@ -28,6 +28,7 @@ For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every
   - The team ID is deliberately **not** committed, because the repo is public. The owner sets it in a git-ignored `Local.xcconfig`, included by `Signing.xcconfig` (#153). Don't set it in Xcode's Signing tab.
   - Not in the list above: `com.lmadisha.ptp.watchkitapp.widget`. Automatic signing should create it on the first archive.
   - Versions, tags, archiving and upload: [RELEASE.md](RELEASE.md).
+- **First TestFlight build** (2026-12-07, owner): PTP 1.0.0 (build 1) uploaded to App Store Connect from `32c2ba2` on the #153 branch, before merge and without a tag. Apple confirmed receipt and is processing it for TestFlight. The next upload needs build 2 or higher.
 
 ## Next tasks, in order
 1. **Gate 0 is closed** (2026-12-03, owner's decision, #110). Its unmeasured items, the 4-hour battery run and the trace recordings, moved into Gate 1.
