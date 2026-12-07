@@ -1,4 +1,4 @@
-Draft (#127): finalise after Gates 1 and 2 pass.
+Draft (#127, #151). Finalise after Gate 2 and the physical-device listing captures.
 
 # App Store listing
 
@@ -61,9 +61,15 @@ Use the current release candidate with test data. Keep captions outside the app 
 | 5 | See the iPhone alarm | iPhone [`SirenView`](../PTPApp/ContentView.swift) shows “PTP alarm” and “Stop siren”. | **Real devices.** Capture the foreground view after a live watch alarm in the Gate 2 siren drill. |
 | 6 | Set your alert distance | iPhone [`SettingsView`](../PTPApp/SettingsView.swift) shows distance controls for Normal and Event mode. | **Simulator is suitable** for the static controls. Use the default settings and frame the Alert distance section. |
 
+### Draft artwork
+
+The approved concepts use flat ivory and charcoal backgrounds, a red accent, and short headlines above the device. The [light warning concept](app-store-mockups/light-warning-concept.png) and [dark alarm concept](app-store-mockups/dark-alarm-concept.png) are layout references with illustrated Watch UI. Use the running app's UI when building the final cards.
+
+The simulator cards for [#151](https://github.com/lmadisha/ptp/issues/151) demonstrate the layout. They show the Watch separation warning with an injected distance, the alarm, and the restored Mark as Lost guidance. The iPhone siren card uses the existing debug launch option. The paired iPhone simulator left its Event controls disabled, so the draft Event card uses the enabled two- and four-hour controls on the Watch. The release storyboard above calls for the enabled iPhone controls from the device drill.
+
 ## Sources and release checks
 
 - Watch warnings and independent alarm logic follow [ADR-0007](adr/0007-state-machine-signal-rules.md), [ADR-0008](adr/0008-watch-owns-session-state.md) and [`WatchSession`](../PTPWatch/WatchSession.swift). The [Gate 1 runbook](GATE1_RUNBOOK.md) covers separation, signal loss, false alarms, battery and traces. Alert speed, reliability and battery life are pending.
 - [ADR-0001](adr/0001-no-programmatic-lock.md) rules out locking the phone. [ADR-0014](adr/0014-guided-mark-as-lost-handoff.md) specifies the guided steps. Hand-off timing is pending. [ADR-0013](adr/0013-iphone-siren-on-live-alarm.md) specifies the siren limits.
 - [Privacy](PRIVACY.md) and [ADR-0002](adr/0002-local-only-data.md) describe local storage and user-directed sharing. [ADR-0004](adr/0004-detection-uwb-plus-ble.md) and [ADR-0018](adr/0018-bluetooth-only-mode.md) describe the requirements and Bluetooth fallback.
-- The [implementation plan](IMPLEMENTATION_PLAN.md) and [Gate 2 runbook](GATE2_RUNBOOK.md) track device checks for Event mode, place prompts, the hand-off, siren, settings and Bluetooth-only mode. Arrival prompts and Event auto-disarm at a safe place are pending device checks. Finalise the copy and choose release captures after both gates pass.
+- The [implementation plan](IMPLEMENTATION_PLAN.md) and [Gate 2 runbook](GATE2_RUNBOOK.md) track device checks for Event mode, place prompts, the hand-off, siren, settings and Bluetooth-only mode. Arrival prompts and Event auto-disarm at a safe place are pending device checks. Finalise the copy and choose release captures after the remaining device checks.
