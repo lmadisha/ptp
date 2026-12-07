@@ -56,16 +56,18 @@ Use the current release candidate with test data. Keep captions outside the app 
 |---|---|---|---|
 | 1 | See a separation warning | Apple Watch [`WarningView`](../PTPWatch/StateScreens.swift) shows the distance, alarm countdown and “I have it”. | **Real devices.** Capture during a Gate 1 walk-away drill on a UWB pair while a distance is visible. |
 | 2 | Respond from your watch | Apple Watch [`AlarmView`](../PTPWatch/StateScreens.swift) shows “I have it” and “Mark as Lost”. | **Real devices.** Capture the alarm from the Gate 1 drill. |
-| 3 | Get steps to mark it lost | Apple Watch [`LostView`](../PTPWatch/StateScreens.swift) gives the Find Devices steps and a fallback. | **Real devices.** Capture PTP's guidance after tapping “Mark as Lost” in the Gate 2 hand-off drill. Frame the Find Devices instruction legibly. |
-| 4 | Choose an Event duration | iPhone [`ContentView`](../PTPApp/ContentView.swift) shows the Event choices. | **Real devices.** Capture the enabled choices with PTP open on a paired, disarmed watch during the Gate 2 Event drill. |
+| 3 | Get steps to mark it lost | Apple Watch [`LostView`](../PTPWatch/StateScreens.swift) gives the Find Devices steps and a fallback. | **Real devices.** Capture PTP's guidance after tapping “Mark as Lost” in the Gate 2 hand-off drill. Frame the Find Devices steps and the entire Done button. Scroll if needed and keep the instructions legible. |
+| 4 | Choose an event duration | iPhone [`ContentView`](../PTPApp/ContentView.swift) shows the Event choices. | **Real devices.** Capture the enabled choices with PTP open on a paired, disarmed watch during the Gate 2 Event drill. |
 | 5 | See the iPhone alarm | iPhone [`SirenView`](../PTPApp/ContentView.swift) shows “PTP alarm” and “Stop siren”. | **Real devices.** Capture the foreground view after a live watch alarm in the Gate 2 siren drill. |
 | 6 | Set your alert distance | iPhone [`SettingsView`](../PTPApp/SettingsView.swift) shows distance controls for Normal and Event mode. | **Simulator is suitable** for the static controls. Use the default settings and frame the Alert distance section. |
 
 ### Draft artwork
 
-The approved concepts use flat ivory and charcoal backgrounds, a red accent, and short headlines above the device. The [light warning concept](app-store-mockups/light-warning-concept.png) and [dark alarm concept](app-store-mockups/dark-alarm-concept.png) are style references with illustrated Watch UI that the app does not show, such as a Dismiss button. They are not for submission. Build the final cards from the running app's UI and use the storyboard captions exactly.
+The approved concepts use flat ivory and charcoal backgrounds, a red accent, and short headlines above the device. The landscape Stitch PNGs are internal colour and typography references with illustrated Watch controls, including a Dismiss button. Keep these concepts out of the App Store screenshot submission. [Light warning concept](app-store-mockups/light-warning-concept.png) · [Dark alarm concept](app-store-mockups/dark-alarm-concept.png)
 
-The simulator cards for [#151](https://github.com/lmadisha/ptp/issues/151) demonstrate the layout. They show the Watch separation warning with an injected distance, the alarm, and the restored Mark as Lost guidance. The iPhone siren card uses the existing debug launch option. The paired iPhone simulator left its Event controls disabled, so the draft Event card uses the enabled two- and four-hour controls on the Watch. The release storyboard above calls for the enabled iPhone controls from the device drill.
+Build the final cards from the running app's UI and use the storyboard captions exactly. Check that the status-bar clocks are consistent across the final cards.
+
+The portrait simulator cards are layout references. They show the Watch separation warning with an injected distance, the alarm, and the restored Mark as Lost guidance. The iPhone siren card uses the existing debug launch option. The paired iPhone simulator left its Event controls disabled, so the draft Event card uses the enabled two- and four-hour controls on the Watch. The release storyboard above calls for the enabled iPhone controls from the device drill. [#151](https://github.com/lmadisha/ptp/issues/151)
 
 ## Sources and release checks
 
