@@ -25,7 +25,10 @@ For the next AI agent (or human) picking up PTP. Read **AGENTS.md** first; every
 - **Open device follow-ups:** #57 (background watch operation) and #67 (signal-strength fallback) still await drills.
 - **Apple Developer portal:**
   - Registered on the owner's team: App Group `group.com.lmadisha.ptp`, and App IDs `com.lmadisha.ptp` and `com.lmadisha.ptp.LiveActivity` (both with App Groups linked), plus `com.lmadisha.ptp.watchkitapp`.
-  - The team ID is deliberately **not** committed, because the repo is public. The owner sets the team in Xcode for device builds.
+  - The team ID is deliberately **not** committed, because the repo is public. The owner sets it in a git-ignored `Local.xcconfig`, included by `Signing.xcconfig` (#153). Don't set it in Xcode's Signing tab.
+  - Not in the list above: `com.lmadisha.ptp.watchkitapp.widget`. Automatic signing should create it on the first archive.
+  - Versions, tags, archiving and upload: [RELEASE.md](RELEASE.md).
+- **First TestFlight build** (2026-12-07, owner): PTP 1.0.0 (build 1) uploaded to App Store Connect from `32c2ba2` on the #153 branch, before merge and without a tag. Apple confirmed receipt and is processing it for TestFlight. The next upload needs build 2 or higher.
 
 ## Next tasks, in order
 1. **Gate 0 is closed** (2026-12-03, owner's decision, #110). Its unmeasured items, the 4-hour battery run and the trace recordings, moved into Gate 1.
@@ -102,13 +105,16 @@ options:
     -c 'Delete :CFBundleShortVersionString'
     -c 'Delete :CFBundleVersion'
     /ABSOLUTE/PATH/TO/ptp/PTPApp/Info.plist
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
 settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     CODE_SIGN_STYLE: Automatic
     GENERATE_INFOPLIST_FILE: YES
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   PTPCore:

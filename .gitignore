@@ -45,3 +45,6 @@ diagnostics/
 
 # Graphify knowledge graph (rebuilt locally after each merge)
 graphify-out/
+
+# Local signing team (see Signing.xcconfig)
+Local.xcconfig

@@ -3,6 +3,13 @@
 Results of each `ponytail-audit` run (over-engineering only). Newest first.
 Status: `applied` (fixed in that change), `open`, `wontfix` (with reason).
 
+## 2026-12-07 · #153 release prep
+
+Scope: `Signing.xcconfig`, project base configuration and version, `.gitignore`, release docs.
+
+- `shrink` A `Local.xcconfig.example` file only held one line. Folded into the `Signing.xcconfig` comment. **applied**
+- `Signing.xcconfig` stays: Xcode fails on a missing base configuration file, so the optional `#include?` needs a committed wrapper.
+
 ## 2026-12-07 · #151 App Store screenshot mockups
 
 The approved artwork links from the existing listing storyboard. The mockups add no renderer, generated assets at build time, or runtime dependency. No new over-engineering findings.

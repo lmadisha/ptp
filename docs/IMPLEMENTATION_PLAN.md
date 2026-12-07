@@ -169,6 +169,7 @@ Steps and a results sheet: [GATE2_RUNBOOK.md](GATE2_RUNBOOK.md). It also has the
 **Goal:** real-world tuning, then App Store approval.
 
 ### 3.1 TestFlight beta
+- First build: 1.0.0 (1) uploaded 2026-12-07 from `32c2ba2` (#153), processing for TestFlight. Untagged beta build; the store release follows [RELEASE.md](RELEASE.md).
 - [ ] About 20 testers who commute or go out often, on a mix of watch models.
 - [ ] A one-page tester guide: how to arm, how to report a false alarm, how to export diagnostics.
 - [ ] Weekly review of exported logs; tune `DetectionConfig` defaults.
