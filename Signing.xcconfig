@@ -1,0 +1,6 @@
+// Signing for device builds and App Store archives (docs/RELEASE.md).
+// The team ID is not committed because the repo is public. Create a git-ignored
+// Local.xcconfig next to this file containing one line:
+//   DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// Without it, builds still work unsigned, as in CI.
+#include? "Local.xcconfig"
